@@ -12,8 +12,8 @@ A comprehensive, reusable design system reference built for IDEO digital product
 
 ## 🌐 Live Interactive Demos
 
-* **GitHub Pages:** [https://akshayashokanpothan.github.io/meld-design-system/](https://akshayashokanpothan.github.io/meld-design-system/)
-* **Direct Web View (jsDelivr / raw.githack):** [https://raw.githack.com/akshayashokanpothan/meld-design-system/main/index.html](https://raw.githack.com/akshayashokanpothan/meld-design-system/main/index.html)
+* **Live site (Vercel):** [https://meldbyideo.vercel.app/](https://meldbyideo.vercel.app/)
+* **Repository:** [https://github.com/ideo-gfx/meld-design-system](https://github.com/ideo-gfx/meld-design-system)
 
 ---
 
@@ -65,7 +65,7 @@ Meld brings together five unified design system modules in a single interactive 
 Clone the repository and open `index.html` in any modern web browser:
 
 ```bash
-git clone https://github.com/akshayashokanpothan/meld-design-system.git
+git clone https://github.com/ideo-gfx/meld-design-system.git
 cd meld-design-system
 # Open in browser:
 start index.html

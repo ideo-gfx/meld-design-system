@@ -19063,7 +19063,7 @@ body.is-landing .wrap,
       </button>
     </div>
 
-    <a href="https://github.com/akshayashokanpothan/meld-design-system" target="_blank" rel="noopener noreferrer" class="fluent-util-btn fluent-gh-btn" aria-label="GitHub Repository">
+    <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="fluent-util-btn fluent-gh-btn" aria-label="GitHub Repository">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
       <span>GitHub</span>
     </a>
@@ -56860,6 +56860,31 @@ cdInit();
   const CHANGELOG_FALLBACK = {
     "entries":  [
                     {
+                        "id":  "repo-and-live-url-migration-v1127",
+                        "version":  "1.12.7",
+                        "date":  "2026-11-30",
+                        "timestamp":  "15:05:00 IST",
+                        "category":  "docs",
+                        "title":  "Repository and live site moved to ideo-gfx and Vercel",
+                        "summary":  "Pointed every GitHub link at ideo-gfx/meld-design-system and named https://meldbyideo.vercel.app/ as the live site.",
+                        "description":  "Meld now lives in the ideo-gfx/meld-design-system repository and deploys to Vercel at https://meldbyideo.vercel.app/. The README, the header, sidebar and footer GitHub buttons, and the Governance release-management copy now point at the new home.",
+                        "changes":  [
+                            "README live demo now links to https://meldbyideo.vercel.app/ and the clone command uses ideo-gfx/meld-design-system.",
+                            "Header, navigation rail and footer GitHub buttons point at github.com/ideo-gfx/meld-design-system.",
+                            "Governance > Release Management copy and clone snippet reference the new repository."
+                        ],
+                        "affectedAreas":  [
+                            "README.md",
+                            "Global header & navigation rail (GitHub links)",
+                            "Governance > Release Management",
+                            "Changelog (changelog.json)"
+                        ],
+                        "commitMessage":  "docs: point repo links at ideo-gfx/meld-design-system and Vercel live site",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "feedback-pattern-behavior-sync-v1127",
                         "version":  "1.12.7",
                         "date":  "2026-11-30",
@@ -58255,11 +58280,11 @@ cdInit();
 
       <!-- Floating Footer: Full Metadata in Expanded | Compact GitHub Icon in Collapsed -->
       <div class="side-footer fluent-sidebar-footer">
-        <a href="https://github.com/akshayashokanpothan/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-footer-gh-link f2-footer-expanded-only">
+        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-footer-gh-link f2-footer-expanded-only">
           <span>Meld by IDEO &middot; v1.12.7</span>
           <span class="f2-footer-ext">GitHub &#8599;</span>
         </a>
-        <a href="https://github.com/akshayashokanpothan/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.7)" aria-label="GitHub Repository">
+        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.7)" aria-label="GitHub Repository">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
       </div>
@@ -60638,7 +60663,7 @@ button:focus { outline: none; }</code></pre></div>
         </article>
 
         <article class="mx-sec">
-          ${secHead('gov-releases', 9, 'Release Management', 'Single-branch production release discipline for akshayashokanpothan/meld-design-system.')}
+          ${secHead('gov-releases', 9, 'Release Management', 'Single-branch production release discipline for ideo-gfx/meld-design-system.')}
           <p class="m">Every release updates <code>changelog.json</code> (and in-memory fallback), bumps version labels across sidebar/header/footer, passes all regression suites, synchronizes <code>index.html</code> and <code>ideo-typography.html</code>, and commits with Conventional Commits (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>).</p>
         </article>
 
@@ -60758,7 +60783,7 @@ MeldLogo({ variant: 'primary', size: 28 })</code></pre></div>
         <article class="mx-sec">
           ${secHead('dev-getting-started', 2, 'Getting Started', 'Clone and inspect the real Meld repository locally in under 60 seconds.')}
           <pre><code># 1. Clone the official Meld by IDEO repository
-git clone https://github.com/akshayashokanpothan/meld-design-system.git
+git clone https://github.com/ideo-gfx/meld-design-system.git
 cd meld-design-system
 
 # 2. Serve locally with any static HTTP server (so changelog.json &amp; assets resolve cleanly)

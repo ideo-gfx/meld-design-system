@@ -1028,7 +1028,7 @@ button:focus { outline: none; }</code></pre></div>
         </article>
 
         <article class="mx-sec">
-          ${secHead('gov-releases', 9, 'Release Management', 'Single-branch production release discipline for akshayashokanpothan/meld-design-system.')}
+          ${secHead('gov-releases', 9, 'Release Management', 'Single-branch production release discipline for ideo-gfx/meld-design-system.')}
           <p class="m">Every release updates <code>changelog.json</code> (and in-memory fallback), bumps version labels across sidebar/header/footer, passes all regression suites, synchronizes <code>index.html</code> and <code>ideo-typography.html</code>, and commits with Conventional Commits (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>).</p>
         </article>
 
@@ -1148,7 +1148,7 @@ MeldLogo({ variant: 'primary', size: 28 })</code></pre></div>
         <article class="mx-sec">
           ${secHead('dev-getting-started', 2, 'Getting Started', 'Clone and inspect the real Meld repository locally in under 60 seconds.')}
           <pre><code># 1. Clone the official Meld by IDEO repository
-git clone https://github.com/akshayashokanpothan/meld-design-system.git
+git clone https://github.com/ideo-gfx/meld-design-system.git
 cd meld-design-system
 
 # 2. Serve locally with any static HTTP server (so changelog.json &amp; assets resolve cleanly)

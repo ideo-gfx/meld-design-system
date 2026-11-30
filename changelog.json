@@ -1,6 +1,32 @@
 ﻿{
     "entries":  [
                     {
+                        "id":  "repo-and-live-url-migration-v1127",
+                        "version":  "1.12.7",
+                        "date":  "2026-11-30",
+                        "timestamp":  "15:05:00 IST",
+                        "category":  "docs",
+                        "title":  "Repository and live site moved to ideo-gfx and Vercel",
+                        "summary":  "Pointed every GitHub link at ideo-gfx/meld-design-system and named https://meldbyideo.vercel.app/ as the live site.",
+                        "description":  "Meld now lives in the ideo-gfx/meld-design-system repository and deploys to Vercel at https://meldbyideo.vercel.app/. The README, the header, sidebar and footer GitHub buttons, and the Governance release-management copy now point at the new home.",
+                        "changes":  [
+                            "README live demo now links to https://meldbyideo.vercel.app/ and the clone command uses ideo-gfx/meld-design-system.",
+                            "Header, navigation rail and footer GitHub buttons point at github.com/ideo-gfx/meld-design-system.",
+                            "Governance > Release Management copy and clone snippet reference the new repository."
+                        ],
+                        "affectedAreas":  [
+                            "README.md",
+                            "assets/js/meld-expansion-modules.js",
+                            "Global header & navigation rail (GitHub links)",
+                            "Governance > Release Management",
+                            "Changelog (changelog.json)"
+                        ],
+                        "commitMessage":  "docs: point repo links at ideo-gfx/meld-design-system and Vercel live site",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "feedback-pattern-behavior-sync-v1127",
                         "version":  "1.12.7",
                         "date":  "2026-11-30",
