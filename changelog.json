@@ -1,0 +1,929 @@
+﻿{
+    "entries":  [
+                    {
+                        "id":  "feedback-pattern-behavior-sync-v1127",
+                        "version":  "1.12.7",
+                        "date":  "2026-11-30",
+                        "timestamp":  "14:30:00 IST",
+                        "category":  "fix",
+                        "title":  "Feedback & System Status: variant, state and viewport behavior fixes (UXD-200)",
+                        "summary":  "Success, Error, Warning, Skeleton Loading and Toast Notifications now behave consistently across every variant structure, interaction state and viewport in the Pattern Explorer playground.",
+                        "description":  "Audited all 17 Feedback and System Status patterns across 3 variants x 4 states x 4 viewports. Rebuilt the Success, Error, Warning, Skeleton and Toast renderers so each variant has its own structure, each state is visible in every variant, in-preview actions keep the Interaction State dropdown in sync, and toasts run a real countdown.",
+                        "changes":  [
+                            "In-preview actions (Dismiss, Retry, Show Details, Acknowledge, Simulate Loaded, toast dismiss/expiry) now update the Interaction State dropdown and status bar instead of leaving them on a stale state.",
+                            "Success Feedback: Banner, Summary Card and Receipt Pill are structurally distinct; With Next Action Receipt adds a View Release Notes action in every variant; Auto-Saved Quiet State uses neutral styling and quiet copy; pill no longer wraps its Copy ID button.",
+                            "Error Feedback: Blocking card shows a failed-checks list; Compact callout now shows Diagnostics Expanded; Read-Only Lockout shows a 403 view-only message with Request Edit Access instead of an unexplained disabled Retry.",
+                            "Warning Feedback: Caution Card has usage stats, Compact Strip is a single-line deprecation notice, Escalated (98%) changes title, badge and copy, and Risk Acknowledged & Dismissed collapses to a restorable line.",
+                            "Skeleton Loading: loaded content now matches each skeleton's geometry (cards, table rows, article) so there is no layout jump; slow-connection state shows a visible notice with Retry; reduced-motion state is labelled; screen-reader loading status added.",
+                            "Toast Notifications: real auto-dismiss countdown with pause on toggle, hover or focus; error toasts persist until dismissed; Top-Center variant anchors at the top; Expanded Queue adds Clear All; info toasts use info styling; error and info spawn buttons added; full-width toasts on mobile.",
+                            "Status icons use --color-text-inverse so glyphs keep contrast on light status fills in Dark theme.",
+                            "Bumped platform version to v1.12.7."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Feedback and System Status (PAT_FEEDBACK)",
+                            "Pattern Explorer playground state sync",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.7)"
+                        ],
+                        "commitMessage":  "fix(patterns): sync feedback pattern variants, states and viewports (UXD-200)",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
+                        "id":  "claude-figma-mcp-source-of-truth-v1126",
+                        "version":  "1.12.6",
+                        "date":  "2026-11-27",
+                        "timestamp":  "09:40:00 IST",
+                        "category":  "docs",
+                        "title":  "Comprehensive Master Source of Truth Specification for Claude & Figma MCP",
+                        "summary":  "Created the authoritative Meld Design System Source of Truth (MELD_SOURCE_OF_TRUTH.md) and W3C Design Tokens JSON (tokens/meld-tokens.json) optimized for Claude ingestion and Model Context Protocol (MCP) design generation in Figma.",
+                        "description":  "Introduced the master, single source of truth specification bridging Meld by IDEO (v1.12.6) with next-generation AI workflows. Fully documents all 11 modules, complete token dictionaries with normalized 0.0-1.0 RGB values for Figma APIs, exact Space Grotesk typography scales, 100+ component variant contracts, 125 UX patterns, 64 responsive template architectures across 5 standard viewports, and WCAG 2.2 AA accessibility standards. Features a dedicated Figma MCP guide detailing variable collection setups (Primitives & Semantics across Light/Dark modes), Auto-Layout constraints, component set naming conventions, executable assembly recipes, and a copy-pasteable Claude system prompt.",
+                        "changes":  [
+                                        "Authored Master Source of Truth specification (MELD_SOURCE_OF_TRUTH.md) covering all 11 modules, tokens, component contracts, patterns, and templates.",
+                                        "Exported machine-readable W3C Design Tokens format (tokens/meld-tokens.json) compatible with Figma Tokens / Tokens Studio, Style Dictionary, and MCP variable sync.",
+                                        "Provided normalized Figma RGB mappings ({r, g, b}) for all brand, surface, text, border, and status tokens.",
+                                        "Documented complete Auto-Layout and sizing constraints (layoutMode, primaryAxisSizingMode, counterAxisSizingMode, layoutAlign: 'STRETCH', layoutGrow: 1) for key components and all 64 templates.",
+                                        "Added concrete Figma MCP recipes for Buttons, Inputs, Collapsible Floating Navigation Rail, and Dashboard assemblies.",
+                                        "Packaged ready-to-use Claude MCP System Prompt for Claude Projects, Claude Desktop, and Cursor/Windsurf environments.",
+                                        "Saved brain artifact meld_design_system_source_of_truth.md for direct inspection.",
+                                        "Bumped platform version to v1.12.6 across metadata and changelog."
+                                    ],
+                        "affectedAreas":  [
+                                              "Master Documentation (MELD_SOURCE_OF_TRUTH.md)",
+                                              "Design Tokens (tokens/meld-tokens.json)",
+                                              "Platform Artifacts (meld_design_system_source_of_truth.md)",
+                                              "Changelog (changelog.json)",
+                                              "Platform Version Badges (v1.12.6)"
+                                          ],
+                        "commitMessage":  "feat(docs): create comprehensive Claude and Figma MCP source of truth specification",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                                        {
+                        "id":  "brand-kit-logo-single-source-of-truth-v1125",
+                        "version":  "1.12.5",
+                        "date":  "2026-11-24",
+                        "timestamp":  "19:00:00 IST",
+                        "category":  "fix",
+                        "title":  "MELD by IDEO Brand Kit \u0026 Logo Integration as Single Source of Truth",
+                        "summary":  "Integrated official MELD by IDEO logo assets from the brand kit as the single source of truth across the platform, including light/dark variants, standalone symbol for favicons and compact navigation rail, and exact vector paths and gradients.",
+                        "description":  "Replaced all legacy and approximate logo constructions with the official vector assets from the approved MELD by IDEO Brand Kit. Fully adopted the single source of truth architecture: (1) Light logo lockup (#171721/#5D5866) on light surfaces; (2) Dark logo lockup (#F8F7FA/#D5D1DC) on dark surfaces; (3) Original multi-plane cool-to-warm gradient (#9CE8F2 -\u003e #69B8E8 -\u003e #5367C8 -\u003e #7646A8, #594FC0 -\u003e #9744A8 -\u003e #D64F9B, #D45B9F -\u003e #F2A0BD), proportions, and Space Grotesk letter-spacing strictly preserved; (4) Official standalone symbol deployed for adaptive favicons (favicon.svg, multi-frame favicon.ico, Apple touch icons) and compact floating navigation rail (~68px); (5) Zero approximation—all paths and stops sourced directly from brand kit SVGs; and (6) \u0027by IDEO\u0027 endorsement maintained across all full brand lockups.",
+                        "changes":  [
+                                        "Integrated official brand kit vector assets into assets/brand/ (MELD_horizontal_light.svg, MELD_horizontal_dark.svg, MELD_stacked_light.svg, MELD_stacked_dark.svg, MELD_symbol_light.svg, MELD_symbol_dark.svg, and monochrome variants).",
+                                        "Replaced legacy SVG symbols (#meld-mark-light, #meld-mark-dark, #meld-mark-mono) in sprite defs with authentic 3-plane vector geometry and precise gradient definitions.",
+                                        "Added #meld-logo-light, #meld-logo-dark, #meld-stacked-light, #meld-stacked-dark symbols to central SVG sprite.",
+                                        "Updated window.MeldLogo helper to support \u0027primary\u0027, \u0027horizontal\u0027, \u0027stacked\u0027, \u0027compact\u0027, and \u0027symbol\u0027 variants with automated light/dark theme switching.",
+                                        "Updated collapsible floating navigation rail: renders official standalone symbol in compact rail mode (~68px) and full brand lockup with \u0027by IDEO\u0027 in expanded mode (~268px).",
+                                        "Updated utility header, mobile header, and platform footer with authentic standalone symbol and brand lockup.",
+                                        "Generated multi-resolution favicon.ico (16/32/48px), favicon-*.png, and apple-touch-icon.png from official brand kit symbol PNG, and updated favicon.svg with exact vector symbol.",
+                                        "Updated Module 08 (Brand Assets \u0026 Iconography) showcase with direct inspection cards for primary horizontal, stacked, and standalone symbol assets.",
+                                        "Bumped platform version to v1.12.5 across all headers, footers, rails, and metadata."
+                                    ],
+                        "affectedAreas":  [
+                                              "Brand Assets \u0026 Favicons (assets/brand/, assets/icons/, favicon.svg, favicon.ico)",
+                                              "Global Navigation Shell \u0026 Collapsible Floating Rail (~68px / ~268px)",
+                                              "Utility Header \u0026 Mobile Header Brand Lockups",
+                                              "Footer Brand Lockup \u0026 Endorsement",
+                                              "Module 08: Iconography \u0026 Brand Assets Documentation Showcase",
+                                              "Platform Version Badges (v1.12.5) \u0026 Changelog"
+                                          ],
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
+                        "id":  "template-explorer-audit-and-fix-v1124",
+                        "version":  "1.12.4",
+                        "date":  "2026-11-24",
+                        "timestamp":  "16:30:00 IST",
+                        "category":  "fix",
+                        "title":  "Comprehensive Audit \u0026 Fix for Template Explorer (All 64 Templates)",
+                        "summary":  "Audited and rebuilt all 64 templates across all 8 categories in Templates \u0026 Layouts \u003e Template Explorer with dedicated, domain-authentic architectural compositions, interactive states, and responsive reflow.",
+                        "description":  "Executed an end-to-end architectural overhaul of the Template Explorer module. Replaced legacy single-layout category fallbacks (generic Acme Cloud sidebar shells) with 64 bespoke, production-grade template renderers. Top Navigation Shell now renders true zero-sidebar edge-to-edge layouts with horizontal primary navigation tabs; Collapsible Sidebar Layout features an interactive dual-mode sidebar toggling between 260px expanded and 64px compact icon rail; and all remaining categories (Dashboards \u0026 Analytics, Data Management, Form \u0026 Workflow, Auth \u0026 Onboarding, Settings \u0026 Administration, Editorial \u0026 Marketing, Communication \u0026 Feedback) render distinctive, high-fidelity compositions adhering to WCAG 2.2 AA contrast and zero horizontal overflow across Desktop (1440px), Laptop (1024px), Tablet (768px), Mobile (390px), and Small Mobile (320px).",
+                        "changes":  [
+                                        "Application Shells (tmpl-app-*): Built 8 bespoke shell architectures. Standard Shell (64px header + 260px sidebar + canvas), Sidebar Navigation Shell (full-height vertical tree), Top Navigation Shell (strict zero-sidebar horizontal navbar with fluid data grid), Hybrid Navigation Shell (horizontal module switcher + contextual sidebar), Collapsible Sidebar Layout (dual-mode interactive toggle between 260px and 64px rail), Multi-Workspace Shell (56px global tenant rail + 200px workspace menu), Full-Screen Layout (focus canvas with floating header and dock), and Embedded Layout (host container frame with dashed boundary).",
+                                        "Dashboards \u0026 Analytics (tmpl-dash-*): Rebuilt all 8 dashboard templates with domain-authentic scorecards, ARR KPI cards, regional distributions, funnel charts, incident tables, server node clusters, and sprint boards.",
+                                        "Data Management (tmpl-data-*): Engineered all 8 data templates with active filter chips, column visibility toggles, master-detail split inspection drawers, split-pane diff comparisons, record detail tabs, faceted search sidebars, and floating bulk action docks.",
+                                        "Form \u0026 Workflow (tmpl-form-*): Built 8 workflow templates including single-column intake forms with sticky submit bars, linear stepper forms with auto-save indicators, vertical wizard checklists, distraction-free full-screen forms with keyboard shortcuts, two-column settings layouts, pre-submission review verification cards, managerial approval diffs with sign-off comments, and two-column checkout layouts.",
+                                        "Authentication \u0026 Onboarding (tmpl-auth-*): Implemented 8 authentication layouts including 440px centered sign-in cards with enterprise SSO buttons, 50/50 split brand showcase screens with ambient gradients, biometric passkey modal cards, registration flows with live password strength meters, account recovery magic link flows with cooldown timers, role customization questionnaires, first-run welcome celebration hubs, and organization workspace setup wizards.",
+                                        "Settings \u0026 Administration (tmpl-settings-*): Implemented 8 administration layouts including account sub-navigation with active device session management, public designer profile customizers with photo upload, custom apex domain DNS TXT record verification, team member licensing rosters, role-based access control (RBAC) capability matrices, subscription billing and invoice histories, connected third-party integration grids, and global feature flag administration toggles.",
+                                        "Editorial \u0026 Marketing (tmpl-mkt-*): Built 8 marketing layouts including full-bleed product hero landing pages with 3-pillar feature grids, interactive token pipeline deep dive pages, feature capability matrices with code previews, commercial 3-tier pricing tables, developer documentation hubs with search heroes, filterable resource download centers, long-form engineering articles with reading progress, and enterprise sales consultation lead intake forms.",
+                                        "Communication \u0026 Feedback (tmpl-comm-*): Built 8 communication layouts including in-app notification centers with read/unread filter tabs, chronological audit timeline feeds, threaded message conversations with rich composers, customer support ticket hubs, 3-column help documentation readers, zero-data empty states with creation callouts, human-centered 404/500 recovery pages, and 90-day infrastructure uptime monitors.",
+                                        "Playground Interactivity: Added delegated event handling for in-preview sidebar toggles ([data-tmpl-toggle-sb]), interactive category tabs ([data-tmpl-tab]), period filters ([data-tmpl-filter]), and contextual action buttons ([data-tmpl-action]).",
+                                        "Responsive \u0026 Contrast Hardening: Verified fluid reflow across Desktop (1440px), Laptop (1024px), Tablet (768px), Mobile (390px), and Small Mobile (320px) in both Light and Dark themes with zero overflow and full WCAG 2.2 AA contrast compliance."
+                                    ],
+                        "affectedAreas":  [
+                                              "Templates \u0026 Layouts \u003e Template Explorer (All 64 Templates)",
+                                              "Templates \u0026 Layouts \u003e Layout Primitives",
+                                              "Interactive Viewport Simulation \u0026 In-Stage Controls",
+                                              "Meld Semantic Design Tokens \u0026 Theme Engine",
+                                              "Changelog Registry \u0026 Documentation Metadata",
+                                              "Platform Version Badges (v1.12.4)"
+                                          ],
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
+                        "id":  "files-and-media-fix-in-patterns-v1123",
+                        "version":  "1.12.3",
+                        "date":  "2026-11-23",
+                        "timestamp":  "14:30:00 IST",
+                        "category":  "fix",
+                        "title":  "files and media fix in patterns",
+                        "summary":  "Audited and rebuilt all 14 patterns in Category 7 (Files and Media) inside Pattern Explorer with authentic, distinct structural compositions across all variants and unmistakable interaction states.",
+                        "description":  "Executed an exhaustive audit and architectural upgrade across all 14 patterns in Patterns \u003e Files and Media (Single File Upload, Multiple File Upload, Drag-and-Drop Upload, Image Upload, File Replacement, File Removal, Attachment Management, File Preview, Image Gallery, File Download, File Validation, Upload Progress, Failed Upload Recovery, and Unsupported File Handling). Replaced generic fallback wrappers with bespoke responsive layouts across all registered variants (including real 40px Compact Input Strips, Centered Document Badges, Full-Page Batch Ingestion Workspaces, 2-Column Asset Grids, Surface Drag Overlays, Modal Replacement \u0026 Destructive Sheets without duplicate buttons, Split Document Inspectors, and Circular Telemetry Gauges). Synchronized all 6 interaction states (Empty / Awaiting, Focused / Drag-Over, Uploading / Processing with animated progress tracks, Completed / Verified, Error / Policy Rejected, and Disabled / Read-only) with canonical Meld semantic tokens, WCAG AA 4.5:1 contrast, and zero horizontal overflow across 320px to 1440px viewports.",
+                        "changes":  [
+                                        "Updated wrapVariant to grant Category 6 (Files and Media) full structural ownership, removing generic \u0027COMPACT INLINE EMBED\u0027 labels and duplicate modal footer button wrappers.",
+                                        "Single File Upload (file-single): Engineered authentic Compact Input Strip (~40px single-row form embed), Tile / Document Badge Slot (centered portrait card with folded-corner document glyph), and Standard Single Slot with clear 1-file constraint locks.",
+                                        "Multiple File Upload (file-multi): Built Compact Batch Strip with mini progress line and chip pills, Full-Page Batch Workspace with dedicated queue metrics rail and structured tabular queue manager, and Queue List with Aggregate Bar.",
+                                        "Drag-and-Drop Upload (file-dnd): Implemented Compact Inline Drop Strip, Full Dropzone Target, and interactive Surface Overlay Zone with pulsing brand border scrim and genuine HTML5 drag event simulation.",
+                                        "Image Upload (file-image): Replaced generic card with 16:9 Widescreen Cover Frame (with live aspect telemetry and fit mode toggle), 1:1 Square Avatar / Tile (circular/square profile stage), and Compact Thumbnail Row.",
+                                        "File Replacement (file-replace): Implemented Side-by-Side Diff Card (Current v2 vs Staged v3 with delta metrics), Inline Replace Prompt, and elevated Modal Replacement Sheet with accessible dialog semantics.",
+                                        "File Removal (file-remove): Implemented Inline Card Confirmation, Modal Destructive Guard (alertdialog with link impact disclosure), and Optimistic Removal with 8s timed Undo banner.",
+                                        "Attachment Management (file-attach): Built Detailed Metadata List with type filtering, Compact Pill Chips for dense entity headers, and responsive 2-Column Asset Cards.",
+                                        "File Preview (file-preview): Implemented full Document Page Viewer with multi-page pagination, Split Viewer + Metadata Inspector drawer, and Compact Inline Reader.",
+                                        "Image Gallery (file-gallery): Implemented Responsive Grid Gallery, Featured Hero + Filmstrip carousel, Dense Contact Sheet, and full-screen Lightbox Modal overlay.",
+                                        "File Download (file-download): Implemented Rich Resource Card with Checksum, Compact Inline Download Row, and Multi-Format Bundle List (.JSON, .CSV, .SVG) with authentic browser Blob download execution.",
+                                        "File Validation (file-val): Implemented Policy Matrix + Live Tester (with instant valid, oversized, and blocked format testing), Inline Error Diagnostics, and Compact Rules Strip.",
+                                        "Upload Progress (file-progress): Implemented Detailed Transfer Monitor with real-time byte telemetry, Compact Sticky Floating Drawer, and SVG Circular Telemetry Card with accessible role=\u0027progressbar\u0027.",
+                                        "Failed Upload Recovery (file-recovery): Implemented Diagnostic Error Card with root cause troubleshooting, Queue Inline Error Row, and Summary Banner with \u0027Retry All Failed\u0027 batch recovery.",
+                                        "Unsupported File Handling (file-unsupported): Implemented Preview Fallback Card with raw Blob download, Security Rejection Notice for executable formats, and Format Guidance Comparison matrix.",
+                                        "Hardened Light and Dark theme contrast across all 14 patterns adhering strictly to Meld Berry Magenta (#BC4989), Deep Indigo (#39409A), and semantic error/success tokens."
+                                    ],
+                        "affectedAreas":  [
+                                              "Patterns -\u003e Files and Media (PAT_FILES, 14 patterns)",
+                                              "wrapVariant Category 6 Pass-Through (PAT_ENGINE)",
+                                              "Scoped Files and Media CSS (.pat-file-strip, .pat-file-tile, .pat-file-ws, etc.)",
+                                              "Changelog (changelog.json \u0026 CHANGELOG_FALLBACK)",
+                                              "Platform Version Badges (v1.12.3)"
+                                          ],
+                        "commitMessage":  "fix(patterns/files-and-media): files and media fix in patterns"
+                    },
+                    {
+                        "id":  "ux-draftsman-hero-switcher-v1122",
+                        "version":  "1.12.2",
+                        "date":  "2026-11-18",
+                        "timestamp":  "17:20:00 IST",
+                        "category":  "feature",
+                        "title":  "Add animated 4-state UX draftsman illustration switcher to homepage hero",
+                        "summary":  "Upgraded the Technical Blueprint homepage hero with 4 custom theme-agnostic UX draftsman SVG illustrations (UX User Journey, Interactive Wireframe, Component Ecosystem, Product Discovery Map) synchronized with a rotating outlined \u0027{keyword}\u0027 headline and interactive pill switcher.",
+                        "description":  "Replaced the static hero diagram with an animated, accessible 4-state UX illustration showcase built entirely from responsive inline SVGs using canonical Meld Light/Dark semantic tokens (#111111 ink on warm paper grid in Light mode; #F4F4F6 blueprint linework on deep charcoal slate in Dark mode; #BC4989 Berry Magenta and #39409A Deep Indigo focal highlights). Synchronized headline keywords ({journeys} -\u003e UX User Journey, {systems} -\u003e Interactive Wireframe, {tokens} -\u003e Component Ecosystem, {ideas} -\u003e Product Discovery Map) auto-cycle smoothly every 4.5s with opacity/translateY transitions, animated dotted SVG connectors, manual pill controls (01 Journey, 02 Wireframe, 03 Ecosystem, 04 Discovery), hover/focus/click pause handling, and full prefers-reduced-motion compliance.",
+                        "changes":  [
+                                        "Built 4 custom inline UX Technical Draftsman SVG illustrations (01 UX User Journey, 02 Interactive Wireframe, 03 Component Ecosystem, 04 Product Discovery Map) with crisp legible labels, stipple shading, and subtle animated dashed connectors.",
+                                        "Synchronized the outlined curly-brace headline keyword (\u0027Let the {journeys|systems|tokens|ideas} flow\u0027) with the active UX illustration using smooth 400ms cubic-bezier(0.22, 1, 0.36, 1) cross-fade and subtle vertical entrance transitions.",
+                                        "Added an accessible draftsman segmented pill switcher (01 Journey · 02 Wireframe · 03 Ecosystem · 04 Discovery) beneath the illustration with keyboard ArrowLeft/ArrowRight navigation and aria-selected state.",
+                                        "Implemented 4.5s auto-cycling with automatic pause on hover, keyboard focus, or manual tab selection, plus full prefers-reduced-motion compliance disabling auto-rotation and animations.",
+                                        "Preserved the floating collapsible navigation rail (68px/268px), top-right utility bar, Design \u0026 Develop draftsman entry cards, platform footer, and zero horizontal overflow across 320px-1440px in Light and Dark modes."
+                                    ],
+                        "affectedAreas":  [
+                                              "Homepage Hero Synchronized Headline \u0026 4-State UX SVG Switcher (#home)",
+                                              "Technical Blueprint Light \u0026 Dark Styles (\u003cstyle id=\u0027meld-blueprint-hero-styles\u0027\u003e)",
+                                              "Hero Switcher Controller (initBlueprintHeroSwitcher)",
+                                              "Changelog (v1.12.2)"
+                                          ],
+                        "commitMessage":  "feat(home): add animated 4-state UX draftsman illustration switcher to homepage hero (v1.12.2)"
+                    },
+                    {
+                        "id":  "homepage-hero-technical-blueprint-v1121",
+                        "version":  "1.12.1",
+                        "date":  "2026-11-18",
+                        "timestamp":  "17:05:00 IST",
+                        "category":  "improvement",
+                        "title":  "Refactor homepage hero to Technical Blueprint / Draftsman style",
+                        "summary":  "Redesigned the above-the-fold homepage hero with a Light/Dark Technical Blueprint and Draftsman aesthetic featuring dual-scale graph-paper grids, Space Grotesk typography with hollow outlined \u0027{ideas}\u0027 braces, an isometric architectural SVG diagram, and hand-sketched Design \u0026 Develop entry cards.",
+                        "description":  "Replaced the previous homepage hero artwork above the fold with a crisp Technical Blueprint / Draftsman composition across both Light (warm off-white paper grid with #0e0e0e drafting ink) and Dark (deep charcoal slate grid with #ffffff blueprint linework) themes using canonical Meld semantic tokens. Implemented a responsive 2-column hero container seamlessly clearing the collapsible floating navigation rail, a crisp vector-outlined \u0027{ideas}\u0027 curly-brace headline highlight, a scalable isometric draftsman SVG diagram with stippling, node networks, and dimension callouts (2km, 48m/78m, 58m, 40b, 25m, 20m/26m), and reformatted Design and Develop entry cards with hand-sketched wireframe icons and underlined arrow CTAs.",
+                        "changes":  [
+                                        "Added Light Mode off-white architectural graph-paper grid and Dark Mode deep charcoal slate blueprint grid overlays using semantic theme tokens with zero hardcoded mismatches.",
+                                        "Implemented responsive 2-column hero layout seamlessly clearing both the 68px collapsed floating navigation rail and 268px expanded panel while preserving page routing, header, and footer.",
+                                        "Styled Space Grotesk hero typography (\u0027WELCOME TO\u0027, \u0027Meld\u0027, \u0027Let the {ideas} flow\u0027) with a crisp vector-outlined \u0027{ideas}\u0027 curly-brace highlight and high-contrast ink hierarchy.",
+                                        "Built a bespoke scalable Technical Blueprint / Draftsman isometric SVG diagram with dot-stippled 3D chambers, 6-node starburst network, stepped architectural floorplan, and theme-aware dimension annotations (2km, 48m/78m, 58m, 40b, 25m, 20m/26m).",
+                                        "Reformatted the Design (#foundations) and Develop (#handoff) CTA cards with draftsman outlines, hand-sketched cube and terminal icons, underlined arrow links, hover micro-interactions, and accessible focus rings."
+                                    ],
+                        "affectedAreas":  [
+                                              "Homepage Hero Section (#home, .bp-hero-layout)",
+                                              "Technical Blueprint Grid \u0026 Theme Tokens (\u003cstyle id=\u0027meld-blueprint-hero-styles\u0027\u003e)",
+                                              "Design \u0026 Develop Draftsman Entry Cards (.f2-entry-card)",
+                                              "Changelog (v1.12.1)"
+                                          ],
+                        "commitMessage":  "feat(home): redesign homepage hero with brand Technical Blueprint/Draftsman style (v1.12.1)"
+                    },
+                    {
+                        "id":  "onboarding-patterns-variants-states-fix-v1121",
+                        "version":  "1.12.1",
+                        "date":  "2026-11-18",
+                        "timestamp":  "15:15:00 IST",
+                        "category":  "fix",
+                        "title":  "Patterns \u003e Onboarding: Variant Structure \u0026 Interaction State Audit Fixes",
+                        "summary":  "Resolved variant structure and interaction state mismatches across all 12 Onboarding patterns so Standard, Compact / Inline, Modal / Dialog Sheet, and Full-Page / Workspace variants and all 6 interaction states (including Loading / Processing and Success / Verified) render accurately in Light and Dark themes.",
+                        "description":  "Upgraded the dedicated PAT_ONBOARD playground engine for all 12 Onboarding workflows (First-Time User Onboarding, Welcome Screens, Guided Setup, Multi-Step Onboarding, Product Tours, Progressive Disclosure, Empty-State Onboarding, Workspace Creation, Profile Completion, Permission Requests, Feature Discovery, and Contextual Guidance). Every pattern now structurally transforms across Standard / Default, Compact / Inline, Modal / Dialog Sheet (dimmed backdrop, accessible dialog, unified state-aware modal footer with zero duplicate CTAs), and Full-Page / Workspace (edge-to-edge workspace top bar + split context rail and canvas). Fixed Loading / Processing to display animated spinners, processing labels, aria-busy=\u0027true\u0027, and locked inputs/controls, and fixed Success / Verified to transition every pattern into a verified confirmation view with semantic success badge, summary, and Continue/Reset actions instead of leaving unsubmitted forms visible.",
+                        "changes":  [
+                                        "Upgraded all 12 Onboarding patterns in PAT_ONBOARD to consume Variant Structure directly via a dedicated variant shell (Standard / Default, Compact / Inline with 32px condensed horizontal layout, Modal / Dialog Sheet with unified state-aware footer and no duplicate buttons, and Full-Page / Workspace with edge-to-edge workspace top bar and split context rail).",
+                                        "Implemented genuine Loading / Processing state across all 12 Onboarding patterns with animated spinner, pattern-specific processing CTA labels (e.g., \u0027Saving Profile...\u0027, \u0027Advancing Step...\u0027, \u0027Provisioning Workspace...\u0027), aria-busy=\u0027true\u0027, and disabled/locked inputs to prevent double submission.",
+                                        "Fixed Success / Verified state across all 12 Onboarding patterns (including Profile Completion, First-Time, Welcome, Product Tours, Progressive Disclosure, Permission Requests, Feature Discovery, and Contextual Guidance) to transition into a clear verified confirmation view with semantic check-circle icon, verified badge, summary details, and Continue to Workspace / Reset actions.",
+                                        "Enhanced Input / Focused (visible #39409A focus rings on primary inputs and CTAs), Error / Corrective (inline field error borders, alert helper text, and recovery guidance), and Disabled / Read-only (muted surfaces, disabled/readonly attributes across every control) states.",
+                                        "Verified Light \u0026 Dark theme token contrast, Desktop/Tablet/Mobile viewport simulation with zero horizontal overflow, and live interactive state synchronization across all 12 Onboarding patterns."
+                                    ],
+                        "affectedAreas":  [
+                                              "Patterns \u003e Onboarding Engine (PAT_ONBOARD — all 12 patterns)",
+                                              "Pattern Playground Variant Wrapper (ci === 1 pass-through)",
+                                              "Scoped Onboarding Variant \u0026 State Styles (.pat-onb-*)",
+                                              "Changelog (v1.12.1)"
+                                          ],
+                        "commitMessage":  "fix(patterns/onboarding): resolve variant structure and interaction state mismatches across onboarding patterns"
+                    },
+                    {
+                        "id":  "collapsible-floating-navigation-bar-v1120",
+                        "version":  "1.12.0",
+                        "date":  "2026-11-18",
+                        "timestamp":  "13:40:00 IST",
+                        "category":  "feature",
+                        "title":  "Collapsible Floating Navigation Bar (Expanded Panel \u0026 Icon Rail)",
+                        "summary":  "Introduced an inset, floating collapsible navigation bar across desktop and tablet viewports with an expanded 268px accordion panel and a compact 68px icon rail, reclaiming ~200px of horizontal content workspace with persistent user state.",
+                        "description":  "Replaced the full-height flush left sidebar with a refined inset floating navigation container (16px viewport margin, rounded 16px corners, subtle border, and layered Meld elevation shadow) that smoothly toggles between a 268px expanded panel and a 68px collapsed icon rail persisted in localStorage. Includes accessible hover tooltips, interactive module flyout menus for sub-page discovery while collapsed, adaptive main-canvas margin transitions (300px expanded vs. 100px collapsed), tablet 68px rail default with overlay expansion, and mobile floating off-canvas drawer.",
+                        "changes":  [
+                                        "Converted the desktop left sidebar into an inset floating navigation panel positioned 16px from top, left, and bottom viewport edges (height: calc(100vh - 32px)) with 16px rounded corners and canonical Light/Dark elevation shadows.",
+                                        "Implemented Expanded State (268px) with full Meld by IDEO horizontal lockup, compact Search (\u0027/\u0027) trigger, accessible collapse button (shortcut \u0027[\u0027), independently scrollable 11-module accordion tree, and version/GitHub footer.",
+                                        "Implemented Collapsed Icon Rail State (68px) with standalone Meld symbol mark, expand toggle, magnifying-glass search trigger, centered module icon rail with active-state pill highlight, non-clipping hover tooltips, floating sub-page flyouts, and bottom GitHub icon.",
+                                        "Implemented dynamic main content canvas offset (300px expanded -\u003e 100px collapsed) with smooth 240ms cubic-bezier transitions so documentation, explorers, and playgrounds expand cleanly into the reclaimed ~200px horizontal space.",
+                                        "Added tablet (768px-1023px) 68px collapsed floating rail default with non-compressing overlay expansion and backdrop scrim, plus mobile (\u003c768px) floating off-canvas drawer.",
+                                        "Persisted collapsed/expanded preference via localStorage (\u0027meld-nav-collapsed\u0027) and verified full Light/Dark theme contrast, keyboard focus rings, and zero horizontal overflow across 320px-1440px."
+                                    ],
+                        "affectedAreas":  [
+                                              "Floating Navigation Shell (nav.side, body.nav-collapsed)",
+                                              "Collapsed Icon Rail, Tooltips \u0026 Sub-Page Flyout (#f2-rail-tooltip, #f2-rail-flyout)",
+                                              "Adaptive Content Canvas \u0026 Top Utility Header (main#main, header.hd)",
+                                              "Tablet Overlay Mode \u0026 Mobile Floating Drawer (768px-1023px, \u003c768px)",
+                                              "Changelog (v1.12.0)"
+                                          ],
+                        "commitMessage":  "feat(navigation): introduce collapsible floating navigation bar (v1.12.0)"
+                    },
+                    {
+                        "id":  "design-system-expansion-modules-06-11-v1110",
+                        "version":  "1.11.0",
+                        "date":  "2026-11-18",
+                        "timestamp":  "11:50:00 IST",
+                        "category":  "feature",
+                        "title":  "Design System Expansion - New Documentation Modules",
+                        "summary":  "Expanded Meld by IDEO with six new documentation modules: Accessibility [Beta], Motion \u0026 Interaction [Beta], Iconography \u0026 Assets [Beta], Data Visualization [Beta], Design Governance [Beta], and Developer Resources [Beta]. Also refined navigation and structured documentation for Templates \u0026 Layouts [Ongoing] and Content Design [Ongoing].",
+                        "description":  "Expanded Meld by IDEO into a comprehensive 11-module enterprise design-system documentation platform while preserving all existing audited Foundations, 100+ Components, and 125 UX Patterns. Added six new [Beta] modules with 76 structured sections and five new interactive tools (WCAG 2.2 Colour Contrast Checker, Roving Keyboard Focus Demo, Motion \u0026 Easing Playground, Searchable 32-Icon SVG Library, and Interactive SVG Data Visualization Playground), refined [Ongoing] architecture for Modules 04 and 05, updated global sidebar hierarchy with consistent 01-11 numbering and subtle status indicators, and indexed all new modules in global search.",
+                        "changes":  [
+                                        "Added Module 06. Accessibility [Beta] (13 sections) featuring an interactive WCAG 2.2 Colour Contrast Checker (W3C relative luminance math + Meld presets), roving-tabindex keyboard toolbar demo, accessible vs. inaccessible form comparisons, ARIA guidelines, and interactive 10-point audit checklist.",
+                                        "Added Module 07. Motion \u0026 Interaction [Beta] (13 sections) featuring semantic motion duration and cubic-bezier easing tokens, SVG easing diagrams, GPU-composited transition guidance, skeleton/spinner loading specimens, reduced-motion standards, and an interactive Motion Playground.",
+                                        "Added Module 08. Iconography \u0026 Assets [Beta] (11 sections) featuring a searchable and filterable 32-icon Meld SVG Library with live size (16-40px), stroke (1.5-2.5px), and one-click SVG copy, optical keyline grid, official Meld Brand Assets showcase, and SVG export checklist.",
+                                        "Added Module 09. Data Visualization [Beta] (13 sections) featuring a 6-series categorical chart palette, live SVG Bar, Line, Area, and Donut chart specs, accessible chart guidance, and an interactive Visualization Playground with editable data, colorblind-safe palette, and empty/loading states.",
+                                        "Added Module 10. Design Governance [Beta] (13 sections) featuring a 6-stage contribution workflow diagram, contribution tiers, component lifecycle \u0026 deprecation policy, semantic versioning examples, RACI ownership matrix, and interactive release-readiness checklist.",
+                                        "Added Module 11. Developer Resources [Beta] (13 sections) with truthful repository setup instructions, copyable CSS token \u0026 theming code, window.MeldLogo API reference, responsive patterns, troubleshooting guide, and transparent Available vs. Planned roadmap status.",
+                                        "Preserved and refined Module 04. Templates \u0026 Layouts [Ongoing] (64 templates, 12 primitives, 11-topic navigation) and Module 05. Content Design [Ongoing] (9 categories, Copywriting Playground, 13-topic navigation).",
+                                        "Updated persistent Fluent 2 sidebar, global omnisearch index, breadcrumbs, and homepage platform index to reflect all 11 numbered modules with subtle [Ongoing] and [Beta] labels."
+                                    ],
+                        "affectedAreas":  [
+                                              "Global 11-Module Sidebar Navigation \u0026 Search Index",
+                                              "04. Templates \u0026 Layouts [Ongoing] \u0026 05. Content Design [Ongoing]",
+                                              "06. Accessibility [Beta] \u0026 Interactive WCAG Contrast Checker",
+                                              "07. Motion \u0026 Interaction [Beta] \u0026 Interactive Motion Playground",
+                                              "08. Iconography \u0026 Assets [Beta] \u0026 Searchable 32-Icon Library",
+                                              "09. Data Visualization [Beta] \u0026 Interactive Chart Playground",
+                                              "10. Design Governance [Beta] \u0026 11. Developer Resources [Beta]",
+                                              "Changelog (v1.11.0)"
+                                          ],
+                        "commitMessage":  "feat(design-system): expand Meld documentation modules"
+                    },
+                    {
+                        "id":  "fluent-2-reference-accurate-redesign-v1100",
+                        "version":  "1.10.0",
+                        "date":  "2026-11-18",
+                        "timestamp":  "09:45:00 IST",
+                        "category":  "feature",
+                        "title":  "Fluent 2 Reference-Accurate Redesign, Meld Brand Identity \u0026 Favicon Suite",
+                        "summary":  "Refined the Meld by IDEO homepage and unified platform navigation to closely match Microsoft Fluent 2 proportions, introduced a dedicated IDEO-derived Meld brand identity and logo suite (primary, compact, symbol, light, dark, monochrome), and shipped a full multi-resolution favicon and web manifest implementation.",
+                        "description":  "Replaced the previous four-card hero and floating dashboard collage with a faithful Fluent 2 composition: full-bleed architectural light and dark backgrounds with bespoke 3D dichroic glass sculptures in Meld brand colors (#BC4989, #39409A); oversized Space Grotesk \u0027Meld\u0027 display typography paired directly with \u0027Let the [work] flow\u0027 cursor-highlighted headline; strictly two large horizontal primary entry cards (Design and Develop); and a refined 320px persistent sidebar starting flush at top:0 with left-aligned chevrons, sentence-case collapsible groups, active focus outlines, and direct category deep-linking.",
+                        "changes":  [
+                                        "Rebuilt the homepage hero around a single continuous architectural canvas with custom raytraced 3D interlocking dichroic glass sculptures for both Light Mode and Dark Mode, removing all floating specimen/dashboard cards.",
+                                        "Elevated the hero typography hierarchy to Fluent 2 proportions: crisp uppercase \u0027WELCOME TO\u0027 eyebrow, massive Space Grotesk \u0027Meld\u0027 display title, and tight single-line \u0027Let the [work] flow\u0027 headline with collaborative cursor-highlight treatment and reduced-motion-safe word transitions.",
+                                        "Enforced the strict two-card homepage architecture along the bottom of the hero: exactly two large horizontal cards for Design and Develop with custom 3D glassmorphic icons, proper dark/light surfaces, and hover accents.",
+                                        "Aligned the persistent 320px left sidebar flush to top:0 with a 64px brand-and-search header (\u0027Search /\u0027), floating transparent top-right utility bar over the hero, and seamless 64px top bar on documentation routes.",
+                                        "Refined the 8-group Fluent 2 sidebar (Get started, Design language, Components, Patterns, Templates \u0026 Layouts, Content design, Develop, Changelog) with left-aligned chevrons, sentence-case labels, default collapsed groups, active group outline containers, and live category deep-linking.",
+                                        "Fixed legacy initChangelog() sidebar DOM injection leak and resolved dark-mode card contrast and bottom viewport overflow across 320px-1440px.",
+                                        "Designed and selected the dedicated \u0027Meld Cradle\u0027 brand symbol derived directly from IDEO\u0027s visual heritage (3-part rounded-square modular geometry with concave cradle, circular node, and discrete component block) after comparing three concept directions.",
+                                        "Produced 11 clean editable SVG logo variations in assets/brand/ (primary, compact, symbol, light, dark, monochrome) plus reusable #meld-brand-sprite and window.MeldLogo component across sidebar, mobile header, and footer.",
+                                        "Implemented complete browser and PWA favicon identity: adaptive favicon.svg, multi-resolution favicon.ico (16x16, 32x32, 48x48), PNG favicons, 180x180 Apple touch icon, 192x192 \u0026 512x512 PWA icons, site.webmanifest, and theme-color metadata."
+                                    ],
+                        "affectedAreas":  [
+                                              "Homepage Hero Composition (#home, .f2-hero)",
+                                              "3D Dichroic Glass Hero Artwork (assets/hero-3d-light.jpg, assets/hero-3d-dark.jpg)",
+                                              "Two Primary Entry Cards (Design \u0026 Develop, .f2-entry-grid)",
+                                              "Persistent Left Sidebar (nav.side, NAV_TREE, 8 groups)",
+                                              "Global Top Utility Bar (header.hd.fluent-utility-header)",
+                                              "Changelog (v1.10.0)",
+                                              "Brand Identity \u0026 Editable SVG Suite (assets/brand/)",
+                                              "Favicon, Apple Touch \u0026 PWA Manifest (favicon.ico, favicon.svg, assets/icons/, site.webmanifest)"
+                                          ],
+                        "commitMessage":  "feat: refine Fluent-inspired hero and two-entry homepage"
+                    },
+                    {
+                        "id":  "fluent-inspired-global-navigation-hero-v190",
+                        "version":  "1.9.0",
+                        "date":  "2026-11-17",
+                        "timestamp":  "18:45:00 IST",
+                        "category":  "feature",
+                        "title":  "Fluent-Inspired Global Navigation \u0026 Hero Experience",
+                        "summary":  "Introduced a unified Fluent-inspired navigation architecture across the Meld Design System, including a persistent expandable sidebar, integrated search, global utility controls and a redesigned immersive homepage hero. Added a distinctive 3D visual composition and prominent Design and Develop entry points while preserving all existing documentation modules and playground functionality.",
+                        "description":  "Redesigned the Meld Design System interface architecture to match the structural format and visual hierarchy of Microsoft Fluent 2. Features a persistent 320px left navigation sidebar with expandable groups, search shortcut, and active state containers across all platform routes; a streamlined top utility bar with theme switcher, GitHub link, and version access; and an immersive dark homepage hero with oversized brand typography (Meld), the signature \u0027Let the [design] flow\u0027 headline, a dimensional 3D geometric visual, and dual prominent Design and Develop entry cards.",
+                        "changes":  [
+                                        "Implemented persistent 320px Fluent-style left sidebar across the entire platform, featuring fixed brand header, search shortcut (\u0027/\u0027), and expandable navigation tree across Get Started, Design Language, Components, Patterns, Templates \u0026 Layouts, Content Design, Resources, and Changelog.",
+                                        "Constructed streamlined top-right global utility header with animated theme switcher (sun/moon switch), GitHub repository link, and version badge, removing duplicate horizontal navbar in the main canvas.",
+                                        "Recreated the Fluent 2 hero composition: upper-left eyebrow (\u0027WELCOME TO\u0027), oversized display typography (\u0027Meld\u0027), signature pill highlight headline (\u0027Let the [design] flow\u0027), concise supporting text, and dual CTAs.",
+                                        "Created an original 3D sculptural artwork on the right side of the hero featuring translucent geometric crystals, iridescent chromatic dispersion in Meld colors (#BC4989, #39409A), and soft atmospheric depth.",
+                                        "Implemented two horizontally arranged bottom feature cards for Design and Develop with dimensional icons and direct pathways, followed by secondary discovery for Templates \u0026 Layouts and Content Design.",
+                                        "Unified the application shell so the persistent sidebar, utility header, and main canvas operate synchronously across Homepage, Foundations, Components, Patterns, Templates \u0026 Layouts, Content Design, and all interactive playgrounds.",
+                                        "Implemented responsive off-canvas drawer navigation for mobile and tablet viewports (\u003c1024px) with keyboard accessibility, escape handling, and zero horizontal overflow across 320px-1440px."
+                                    ],
+                        "affectedAreas":  [
+                                              "Global Layout Shell (.fluent-shell, .fluent-sidebar, .wrap)",
+                                              "Persistent Left Sidebar (nav.side, NAV_TREE)",
+                                              "Top Utility Header (header.hd, .fluent-utility-header)",
+                                              "Homepage Hero Canvas (#home, .fluent-hero-canvas)",
+                                              "Bottom Feature Cards (Design \u0026 Develop, .pathways-grid)",
+                                              "Documentation Shell \u0026 Navigation Synchronization",
+                                              "Changelog (v1.9.0)"
+                                          ],
+                        "commitMessage":  "feat: introduce unified sidebar navigation and immersive hero"
+                    },
+                    {
+                        "id":  "homepage-hero-redesign-global-navigation-v180",
+                        "version":  "1.8.0",
+                        "date":  "2026-11-17",
+                        "timestamp":  "16:15:00 IST",
+                        "category":  "feature",
+                        "title":  "Homepage Hero Redesign \u0026 Global Navigation Enhancement",
+                        "summary":  "Introduced a redesigned Meld homepage inspired by modern design-system landing experiences, featuring a new editorial hero, simplified global navigation, dedicated entry points for design and development resources, and improved discovery of the five core Meld modules. Preserved the existing documentation navigation and functionality.",
+                        "description":  "Redesigned and implemented the Meld Design System homepage and global navigation inspired by modern editorial design system compositions (taking inspiration from Microsoft Fluent), emphasizing visual hierarchy, an immersive hero section, generous negative space, minimal horizontal navigation, prominent entry-point cards for Design, Develop, Templates \u0026 Layouts, and Content Design, and a cohesive five-module ecosystem showcase. Preserved all existing documentation navigation, playgrounds, registries, and routes.",
+                        "changes":  [
+                                        "Redesigned the global navigation into a clean, minimal horizontal navigation bar separating primary destinations (Home, Foundations, Components, Patterns, Templates \u0026 Layouts, Content Design) from utility actions (Search, Theme switcher, Changelog, GitHub, Version indicator).",
+                                        "Built an accessible mobile navigation drawer with backdrop blur, smooth slide transition, and keyboard escape handling for mobile and tablet viewports.",
+                                        "Redesigned the homepage hero section with an editorial display headline in Space Grotesk featuring word-highlight styling, small uppercase eyebrow, concise supporting description, and dual CTAs.",
+                                        "Implemented 4 prominent entry-point cards below the hero: Card 01 (Design), Card 02 (Develop), Card 03 (Templates \u0026 Layouts), and Card 04 (Content Design), each with distinct accent tokens, feature pills, and hover/focus transitions.",
+                                        "Added The Meld Ecosystem section highlighting the connected five core modules with direct exploration links.",
+                                        "Implemented Design \u0026 Development Philosophy section featuring Meld core principles (Consistency, Accessibility, Reusability, Scalability, Collaboration).",
+                                        "Added dynamic Latest Updates showcase reading directly from changelog data.",
+                                        "Preserved the existing documentation sidebar, Omnisearch (Cmd+K), light/dark theme switching, and all 100+ components and 125 patterns intact."
+                                    ],
+                        "affectedAreas":  [
+                                              "Homepage Hero (.immersive-hero)",
+                                              "Global Navigation (.landing-header, .hd-nav, #landing-nav-drawer)",
+                                              "Entry Points Grid (.pathways-grid, 4 cards)",
+                                              "Ecosystem \u0026 Philosophy Sections (.ecosystem-section, .principles-section)",
+                                              "Version Indicator (v1.8.0)",
+                                              "Changelog (changelog.json \u0026 CHANGELOG_FALLBACK)"
+                                          ],
+                        "commitMessage":  "feat: redesign homepage hero and global navigation"
+                    },
+                    {
+                        "id":  "templates-layouts-content-design-v170",
+                        "version":  "1.7.0",
+                        "date":  "2026-11-17",
+                        "timestamp":  "14:49:12 IST",
+                        "category":  "feature",
+                        "title":  "Templates \u0026 Layouts and Content Design Modules",
+                        "summary":  "Introduced two new core modules to the Meld Design System: Templates \u0026 Layouts, providing reusable page structures and interactive layout previews across 8 categories (64 templates) and 12 layout primitives, and Content Design, establishing consistent UX writing, messaging, accessibility and localization guidelines with an interactive copywriting playground.",
+                        "description":  "Expanded the Meld Design System to five first-class modules (01. Foundations, 02. Components, 03. Patterns, 04. Templates \u0026 Layouts, 05. Content Design). Module 04 includes 64 full-page templates across 8 categories with standardized 9-part documentation, live interactive viewport previews (1440px, 1024px, 768px, 390px, 320px), and 12 layout primitives. Module 05 establishes comprehensive UX writing standards across 9 categories with 7-part documentation, Do/Don\u0027t comparisons, and an interactive copywriting playground with automated heuristic quality checks.",
+                        "changes":  [
+                                        "Added Module 04: Templates \u0026 Layouts featuring 64 interactive page templates across 8 categories: Application Shells, Dashboard Layouts, Data Management, Form \u0026 Workflow, Authentication \u0026 Onboarding, Settings \u0026 Administration, Marketing \u0026 Content, and Communication \u0026 Feedback.",
+                                        "Documented 12 foundational Layout Primitives \u0026 Grid System (Container, Stack, Inline, Cluster, Grid, Split, Sidebar, Center, Cover, Frame, Responsive Columns, and Content Regions) with live CSS snippets and token references.",
+                                        "Built standardized 9-part Template Documentation for all 64 templates, separating reference viewport dimensions (1440x900, 768x1024, 390x844, 320x720) from fluid container and component measurements.",
+                                        "Implemented Interactive Template Playground with live viewport switching, in-stage theme toggle (Light/Dark), density selector (Comfortable/Compact), sidebar collapse toggle, and realistic layout rendering.",
+                                        "Added Module 05: Content Design establishing production UX writing standards across 9 categories: Voice \u0026 Tone, UI Writing Standards, Form Content \u0026 Validation, System Feedback \u0026 Messaging, Empty States, Notifications \u0026 Alerts, Content Formatting \u0026 Localization, Accessibility \u0026 Inclusive Content, and Content Patterns.",
+                                        "Engineered Interactive Copywriting Playground with live target component previews (Button, Input, Alert, Toast, Empty State, Dialog), state switcher, real-time character counters, and 5-point automated UX writing heuristic checks.",
+                                        "Integrated both modules into global header navigation, landing shell header, mobile menu drawer, and hierarchical sidebar NAV_TREE.",
+                                        "Indexed all 64 templates, 12 layout primitives, and content design guidelines into Global Omnisearch (Cmd+K) with direct navigation links.",
+                                        "Added comprehensive regression tests in runAutomatedAdvancedSuite asserting template and content design registries, preview renderers, and zero horizontal overflow."
+                                    ],
+                        "affectedAreas":  [
+                                              "Module 04: Templates \u0026 Layouts (64 Templates / 12 Primitives)",
+                                              "Module 05: Content Design (9 Categories / Copywriting Playground)",
+                                              "Global Navigation (.hd-nav, landing-nav-center, NAV_TREE)",
+                                              "Global Omnisearch (SEARCH_INDEX)",
+                                              "Responsive Reflow Engine (1440px-320px)",
+                                              "Changelog (v1.7.0)"
+                                          ],
+                        "commitMessage":  "feat: add templates layouts and content design modules"
+                    },
+                    {
+                        "id":  "global-pattern-dimensions-auth-variants-v160",
+                        "version":  "1.6.0",
+                        "date":  "2026-11-11",
+                        "timestamp":  "12:35:16 IST",
+                        "category":  "fix",
+                        "title":  "Pattern Dimension Documentation \u0026 Authorization Variant Behaviour Fixes",
+                        "summary":  "Added exact designer-facing Dimensions \u0026 Layout Specifications (visual SVG blueprints, component/instance tables, responsive Desktop/Tablet/Mobile specs, and reusable Meld tokens) to all 125 registered patterns across all 8 categories, and audited/repaired Authentication/Authorization variants (Standard / Default, Compact / Inline, Modal / Dialog Sheet, Full-Page / Workspace) plus Onboarding renderers.",
+                        "description":  "Implemented PAT_DIMS and PAT_DIM_RENDER inside Pattern Explorer detail views across all 8 categories (Authentication 12, Onboarding 12, Forms 15, Data Interaction 17, Feedback \u0026 System Status 17, Navigation \u0026 IA 14, Files \u0026 Media 14, AI Interaction 24 = 125 patterns covering 407 individual component instances). Built dedicated PAT_AUTH and PAT_ONBOARD engines fixing shared fallbacks and variant behavior so Compact / Inline renders genuine horizontal dense 32px controls and 12px padding while preserving user inputs and ensuring explicit Playground state selections override transient local flags.",
+                        "changes":  [
+                                        "Added exact pixel dimension specifications to all 125 registered patterns across all 8 Pattern Explorer categories inside PAT_DIMS.",
+                                        "Added designer-friendly component and instance-level dimension breakdowns covering 407 component instances (width x height, padding, gap, radius, typography, and variant overrides) directly within every pattern detail page.",
+                                        "Added Desktop (100%), Tablet (768px), and Mobile (390px / 320px) responsive dimension comparisons alongside Meld token mapping and Fixed vs Fluid design notes.",
+                                        "Added visual SVG dimension diagrams (PAT_DIM_RENDER.renderBlueprintSvg) inside pattern documentation showing container width rails, inset padding guides, radii, and annotated component slots.",
+                                        "Fixed Compact / Inline, Standard / Default, Modal / Dialog Sheet, and Full-Page / Workspace variant rendering and interactive behavior across Authentication / Authorization (PAT_AUTH, 12 patterns), Onboarding (PAT_ONBOARD, 12 patterns), and AI Human-in-the-Loop Authorization Compact Split Decision Strip.",
+                                        "Improved variant state resolution, input preservation across variant switches, explicit Playground control precedence, Clear Form Inputs (n/a) accuracy, and UTF-8 token consistency across Light and Dark modes.",
+                                        "Expanded regression coverage to 2,301 assertions in runAutomatedAdvancedSuite and 270 live headless Chromium E2E checks across all 125 patterns with zero contrast or horizontal overflow failures."
+                                    ],
+                        "affectedAreas":  [
+                                              "PAT_DIMS \u0026 PAT_DIM_RENDER (All 125 Patterns / 407 Instances)",
+                                              "Patterns -\u003e Authentication / Authorization (PAT_AUTH: 12 patterns)",
+                                              "Patterns -\u003e Onboarding (PAT_ONBOARD: 12 patterns)",
+                                              "PAT_SPEC Specifications \u0026 patDet Layout",
+                                              "PAT_ENGINE / wrapVariant / Compact Inline CSS",
+                                              "Automated \u0026 Live E2E Regression Suites",
+                                              "Changelog (v1.6.0)"
+                                          ],
+                        "commitMessage":  "fix(patterns): resolve dimension documentation and authorization variant behaviour",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "data-feedback-nav-ai-pattern-fix-v159",
+                        "version":  "1.5.9",
+                        "date":  "2026-11-10",
+                        "timestamp":  "18:58:00 IST",
+                        "category":  "fix",
+                        "title":  "Pattern fix",
+                        "summary":  "Completed architectural audit and functional repair across 72 Pattern Explorer patterns spanning Data Interaction (17), Feedback and System Status (17), Navigation \u0026 IA (14), and AI Interaction (24), replacing shared generic placeholders with bespoke interactive engines, semantic Light/Dark tokenization, and zero-overflow responsive layouts (320px-1440px).",
+                        "description":  "Eliminated category-level fallback stubs and duplicate boilerplate metadata across four Pattern Explorer categories (72 patterns total). Engineered dedicated state-driven renderers PAT_DATA, PAT_FEEDBACK, PAT_NAV, and PAT_AI with synchronized PAT_SPEC documentation while preserving authentic maturity tiers (P0-P3). Fixed semantic visual distinction across alert severities (Success, Error, Warning, Info), Confirmation vs DELETE-gated Destructive modals, Undo queues, Skeleton/Retry/Offline telemetry, distinct Global/Side/Top/Breadcrumb/Tabs/Tree/Master-Detail/Stepper/TOC/Omnibox/Cmd+K/Drawer/Workspace navigation shells, and authentic multi-turn AI Chat, Prompt Suggestions, Streaming, Thinking, Diff Review, HITL Governance, Citations, Agent Steppers, Memory Controls, CSV Analysis, and Human Handoff workflows.",
+                        "changes":  [
+                                        "Patterns -\u003e Data Interaction (17 patterns): Implemented PAT_DATA engines for Data Table, Search and Filtering, Advanced Filtering, Sorting, Pagination, Bulk Selection, Bulk Actions, Inline Editing, Row Expansion, Column Customization, Saved Views, Empty Data States, Data Export (genuine CSV/JSON Blob triggers), Import Data (staged preview + validation), Master-Detail Views, Dashboard Filtering (synced KPI + inline SVG chart), and Data Comparison.",
+                                        "Patterns -\u003e Feedback and System Status (17 patterns): Implemented PAT_FEEDBACK with true semantic differentiation across Success Feedback, Error Feedback (expandable diagnostics), Warning Feedback, Informational Feedback, Toast Notifications, Inline Alerts, Confirmation Dialogs, Destructive Action Confirmation (typed DELETE safety lock), Undo Actions, Background Processing, Long-Running Operations, Progress Tracking (Linear, SVG Ring, Stepped, Indeterminate), Network Error and Recovery, Offline Status, Empty States, Skeleton Loading, and Retry Mechanisms.",
+                                        "Patterns -\u003e Navigation \u0026 IA (14 patterns): Replaced shared breadcrumb-only stubs with distinct PAT_NAV structures for Global Navigation, Side Navigation, Top Navigation, Breadcrumb Navigation (overflow ellipsis popover), Tabs (ARIA ArrowLeft/ArrowRight keyboard nav), Nested Navigation, Master-Detail Navigation, Step Navigation, Contextual Navigation, Search-Based Navigation, Command Palette (Cmd+K arrow + Enter execution), Back Navigation, Responsive Navigation (Desktop/Mobile Drawer + Bottom Bar), and Navigation Between Workspaces.",
+                                        "Patterns -\u003e AI Interaction (24 patterns): Built PAT_AI stateful workflows covering Conversational AI Interface, AI Prompt Input, Prompt Suggestions (category filtering + append/replace modes), AI Response Presentation, Streaming Response (chunked playback + timer cleanup on switch), AI Thinking and Processing, AI-Generated Content Review (per-hunk diff accept/discard), Accept / Reject AI Suggestions, Human-in-the-Loop Approval, AI Confidence and Uncertainty, Source and Citation Disclosure, AI Regeneration, AI Response Editing, AI Workflow Automation, Agent Action Confirmation, Agent Permission Requests, Multi-Step Agent Execution, Agent Progress Tracking, Agent Error and Recovery, AI Undo and Rollback, AI Conversation History, Context and Memory Controls, AI File and Data Analysis, and Human Handoff.",
+                                        "Accessibility, Encoding \u0026 Responsive Hardening: Restored 36 double-encoded UTF-8 mojibake sequences across UI headers and specs, improved Dark Mode disabled control contrast, clamped grid minmax(min(100%, 300px), 1fr) rules to achieve zero horizontal overflow across 320px-1440px viewports, and verified 100% pass rates across automated (1560/1560) and live headless Chromium E2E checks (148/148) plus Forms (15) and Files \u0026 Media (14) regressions."
+                                    ],
+                        "affectedAreas":  [
+                                              "Patterns -\u003e Data Interaction (17 patterns)",
+                                              "Patterns -\u003e Feedback and System Status (17 patterns)",
+                                              "Patterns -\u003e Navigation \u0026 IA (14 patterns)",
+                                              "Patterns -\u003e AI Interaction (24 patterns)",
+                                              "PAT_SPEC Specifications \u0026 Pattern Controllers",
+                                              "Responsive CSS Grid Clamps \u0026 UTF-8 Token Polish",
+                                              "Changelog (v1.5.9)"
+                                          ],
+                        "commitMessage":  "fix(patterns): repair data feedback navigation and AI interaction patterns",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "forms-files-media-pattern-fix-v158",
+                        "version":  "1.5.8",
+                        "date":  "2026-11-10",
+                        "timestamp":  "17:40:00 IST",
+                        "category":  "fix",
+                        "title":  "Pattern fix",
+                        "summary":  "Replaced identical boilerplate previews across Patterns -\u003e Forms (15 patterns) and Patterns -\u003e Files and Media (14 patterns) with 29 distinct, interactive workflow implementations, updated per-pattern specifications, semantic Light/Dark tokenization, and responsive reflow.",
+                        "description":  "Audited and repaired Pattern Explorer rendering across Category 2 (Forms: 15 patterns) and Category 6 (Files and Media: 14 patterns). Removed category-wide hardcoded placeholder blocks and homogenized boilerplate metadata in PAT_SPEC. Built PAT_FORMS and PAT_FILES dedicated pattern engines covering multi-step wizards, branching conditional logic, inline and real-time validation, cascading dependent fields, searchable select comboboxes, repeating sections, embedded file upload validation, review attestation, draft persistence, unsaved navigation guards, HTTP 503 retry recovery, editable bulk data tables, single/multi/drag-and-drop intake dropzones, cropped image uploads, safe file versioning replacement, confirmation/undo removal guards, filterable attachment workspaces, document preview viewers, multi-image lightbox galleries, real Blob file downloads, policy validation matrices, live pause/resume progress telemetry, network failure recovery, and unsupported binary fallback handling.",
+                        "changes":  [
+                                        "Patterns -\u003e Forms (15 patterns): Implemented individual PAT_FORMS state models and interactive renderers for Simple Forms, Multi-Step Forms, Dynamic Forms, Conditional Fields, Inline Validation, Real-Time Validation, Dependent Fields, Searchable Select Forms, Repeating Form Sections, File Upload Forms, Review and Confirmation, Save as Draft, Unsaved Changes, Form Submission and Recovery, and Bulk Data Entry.",
+                                        "Patterns -\u003e Files and Media (14 patterns): Implemented distinct PAT_FILES workflows for Single File Upload, Multiple File Upload, Drag-and-Drop Upload, Image Upload (local FileReader thumbnail preview \u0026 aspect fit), File Replacement (version diff staging), File Removal (confirmation modal + Undo restoration), Attachment Management (filtering, multi-select, inline rename), File Preview (zoom 75%-150%, pagination, metadata inspector, zero upload dropzones), Image Gallery (thumbnails + accessible Lightbox modal), File Download (genuine Blob downloads \u0026 batch ZIP manifest), File Validation (policy rule toggles \u0026 oversized/MIME checks), Upload Progress (pause/resume, speed/ETA), Failed Upload Recovery (HTTP 504 diagnostic retry), and Unsupported File Handling.",
+                                        "Pattern Explorer Controller \u0026 Event Dispatch: Fixed patAttachHandlers() event wiring (handleChange, handleInput, handleClick, file input change, drag/drop), added cursor focus/selection preservation across patDraw() re-renders, enforced patNormalizeSelection(pat) on pattern switches to stop stale variant/state leakage, and added disabled (n/a) handling on Clear Form Inputs for non-editable Files patterns.",
+                                        "Documentation \u0026 Contrast Fixes: Updated PAT_SPEC anatomy, dependencies, layouts, variants, states, interactions, edge cases, WCAG 2.2 AA notes, responsive rules, and Figma paths across all 29 patterns while keeping original P0/P1/P2 maturity tiers; removed horizontal .flow overlap and duplicate numbering in D. ANATOMY lists; upgraded subtle prefix/secondary text contrast above 4.5:1 across Light and Dark previews.",
+                                        "Regression \u0026 Verification: Expanded runAutomatedAdvancedSuite() to 892 assertions (892/892 passing) and validated interactive E2E state transitions, Light/Dark contrast, 768px Tablet reflow, and 390px Mobile reflow with zero horizontal overflow across all 29 patterns (123/123 passing)."
+                                    ],
+                        "affectedAreas":  [
+                                              "Patterns -\u003e Forms (15 patterns)",
+                                              "Patterns -\u003e Files and Media (14 patterns)",
+                                              "PAT_SPEC Specifications \u0026 Anatomy List",
+                                              "PAT_ENGINE / patAttachHandlers / patDraw",
+                                              "Automated Test Suite (runAutomatedAdvancedSuite)",
+                                              "Changelog (v1.5.8)"
+                                          ],
+                        "commitMessage":  "fix(patterns): implement distinct forms and files media pattern behaviors",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "specialised-components-functional-audit-repair-v157",
+                        "version":  "1.5.7",
+                        "date":  "2026-11-04",
+                        "timestamp":  "16:15:00 IST",
+                        "category":  "fix",
+                        "title":  "Specialised Components Functional Audit \u0026 Behaviour Repair",
+                        "summary":  "Comprehensive functional and visual repair of Category 12 (Specialised \u0026 Advanced) components: Consent / Preference Control, Print \u0026 Export Action, and Virtualized List Wrapper, establishing authentic multi-category privacy configuration, independent browser print execution and authentic multi-format data file export downloads (CSV, JSON, SVG, PDF), and a high-performance 1,000-record virtualized scrolling engine with dynamic filtering and selection persistence.",
+                        "description":  "Fixed documented variant, size, state and interaction behavior across Consent Preference Control, Print \u0026 Export Action, and Virtualized List Wrapper. Improved functional reliability, theme consistency, accessibility and regression coverage. Repaired Consent Preference Control to support all 4 privacy categories (Strictly Necessary locked with badge, Functional, Analytics, Marketing), accordion cookie disclosures, persist/save feedback, and custom notice banners. Separated Print and Export into distinct operations, providing a native print spooler trigger with @media print stylesheets and real file download generation for CSV, JSON, SVG, and PDF exports. Re-engineered Virtualized List Wrapper with a 1,000-item canonical dataset, real windowed DOM mounting (~0.8% DOM overhead), live HUD telemetry, search filtering, empty states, and selection persistence across scrolling.",
+                        "changes":  [
+                                        "Consent / Preference Control: Implemented all 4 documented categories (Strictly Necessary permanently locked, Functional \u0026 Preferences, Analytics \u0026 Telemetry, Marketing \u0026 Partner Insights) with WAI-ARIA role=\u0027switch\u0027 and aria-checked states.",
+                                        "Consent / Preference Control: Added expandable accordion detail panels disclosing cookie names, retention durations, host domains, and GDPR Art. 6 legal grounds.",
+                                        "Consent / Preference Control: Added Accept All, Reject Non-Essential, Customize Preferences, Save Preferences with persistent workspace confirmation banner, and Reset Defaults across Granular Checklist, Cookie Notice Banner, and Compact Switch Card variants.",
+                                        "Print \u0026 Export Action: Decoupled Print and Export into independent operations, implementing dedicated Print action button with browser window.print() dispatch and @media print stylesheet layout.",
+                                        "Print \u0026 Export Action: Engineered authentic file generation and download engine producing genuine RFC-4180 CSV tables, structured JSON manifests, vector SVG badges, and printable documents with genuine browser download triggers.",
+                                        "Print \u0026 Export Action: Implemented generation progress indicator (0% -\u003e 100%), download completion banner with file size and timestamp, and retry error handling across Split Button, Action Bar, and Floating Pill variants.",
+                                        "Virtualized List Wrapper: Re-engineered virtualization engine managing 1,000 canonical component items, maintaining phantom spacer height (48,000px-50,000px) while mounting only 6-12 visible DOM nodes.",
+                                        "Virtualized List Wrapper: Implemented multi-select engine with Set-based selection persistence across scrolling and jumping, dynamic search filter input, empty state handling, and live HUD telemetry.",
+                                        "Virtualized List Wrapper: Added bespoke variant renderers for Standard Virtualized Rows, Card Grid View, and Windowed Message Feed.",
+                                        "Theme \u0026 Contrast: Bound all components to Meld semantic tokens (--surface-card, --surface-subtle, --surface-page, --text-primary, --text-secondary, --border-default, --interactive-primary), guaranteeing WCAG 2.2 AA contrast compliance across Light and Dark themes.",
+                                        "Regression Suite: Expanded automated verification suite from 453 to 588 assertions covering all variants, sizes, states, disclosures, and virtualization metrics with a 100% pass rate (588/588)."
+                                    ],
+                        "affectedAreas":  [
+                                              "Components â†’ Specialised \u0026 Advanced",
+                                              "Consent / Preference Control",
+                                              "Print / Export Action",
+                                              "Virtualized List Wrapper",
+                                              "Automated Test Suite (runAutomatedAdvancedSuite)",
+                                              "Changelog (v1.5.7)"
+                                          ],
+                        "commitMessage":  "fix(components): repair consent, print-export, and virtualized list behavior",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "base-level-theme-architecture-dark-mode-accessibility-repair",
+                        "version":  "1.5.6",
+                        "date":  "2026-11-03",
+                        "timestamp":  "18:20:00 IST",
+                        "category":  "fix",
+                        "title":  "Base-Level Theme Architecture \u0026 Dark Mode Accessibility Repair",
+                        "summary":  "Root-level audit and architectural overhaul of the theme token inheritance model in Meld by IDEO, establishing a centralized semantic token system, scoped container-level re-resolution across [data-theme=\u0027light\u0027] and [data-theme=\u0027dark\u0027], eliminating white background boxes in dark mode, and guaranteeing WCAG 2.2 AA contrast compliance across Tables \u0026 Complex Data, Specialised components, and shared interactive controls.",
+                        "description":  "Conducted a root-level audit of the design system theme architecture to eliminate persistent Dark Mode rendering defects, white-box background leaks in preview containers, and low-contrast text combinations. Identified that utility tokens (--bg, --sf, --tx, --bd, --ac) were previously declared only on html[data-theme=dark], preventing scoped re-resolution inside component explorer previews (#m-pv .th[data-theme=\u0027dark\u0027]) when the document root was in light mode, and conversely contaminating light previews when the document was in dark mode. Engineered a unified semantic token architecture (\u003cstyle id=\u0027meld-theme-architecture\u0027\u003e) declaring identical surface, typography, border, interactive, feedback, and control tokens across :root, [data-theme=\u0027light\u0027] and [data-theme=\u0027dark\u0027]. Refactored Tables \u0026 Complex Data components (Data Grid, Column Visibility Menu, Editable Cell, Filter Builder) to consume semantic tokens (--surface-card, --surface-subtle, --surface-overlay, --control-background, --control-text, --border-subtle, --border-default) rather than legacy utility aliases or hardcoded backgrounds. Replaced restrictive html[data-theme=dark] selectors across badges (.md-badge-*, .ch-badge-*) and table selection states with scope-agnostic [data-theme=\u0027dark\u0027] rules. Validated WCAG 2.2 AA contrast compliance across all text and graphical indicators, and maintained 100% pass rate (453 / 453 assertions) across automated regression suites.",
+                        "changes":  [
+                                        "Architected a centralized, dual-scoped semantic theme token system (\u003cstyle id=\u0027meld-theme-architecture\u0027\u003e) declaring surfaces (--surface-page, --surface-card, --surface-subtle, --surface-elevated, --surface-overlay, --surface-selected, --surface-hover), text (--text-primary, --text-secondary, --text-muted, --text-disabled, --text-on-brand), borders (--border-default, --border-subtle, --border-strong, --border-focus), interactive tokens, feedback tokens, and control tokens across :root, [data-theme=\u0027light\u0027] and [data-theme=\u0027dark\u0027].",
+                                        "Resolved the root-scoping defect where utility tokens (--bg, --sf, --tx, --bd, --ac) were previously locked to html[data-theme=dark], enabling full container-level isolation and re-resolution inside component browser preview cells (.th[data-theme=\u0027dark\u0027]).",
+                                        "Repaired Category 8 (Tables \u0026 Complex Data) controllers (Data Grid, Column Visibility Menu, Editable Cell, Filter Builder), removing inline background:var(--bg) overrides that produced white backgrounds in dark previews.",
+                                        "Migrated complex data styles to semantic tokens: .md-card, .md-toolbar, .md-search-input, .md-popover, .md-fb-panel, .md-fb-rule, .md-fb-select, .md-cell, .md-cell-editor, .md-table, .md-bulk-bar, and .md-pagination.",
+                                        "Refactored badge and table selection rules from html[data-theme=dark] to [data-theme=\u0027dark\u0027], restoring high-contrast active, review, completed, blocked, critical, and selection badges inside preview containers.",
+                                        "Optimized interactive button contrast (Save, Apply Filters, Conjunction Logic) to guarantee minimum 4.5:1 text contrast on dark elevated surfaces and 3:1 on essential graphical controls under WCAG 2.2 AA.",
+                                        "Preserved 100% pass rate (453 / 453 tests) across automated component verification suites and ensured complete backward compatibility for all 191 inventory components."
+                                    ],
+                        "affectedAreas":  [
+                                              "Core Theme Architecture (\u003cstyle id=\u0027meld-theme-architecture\u0027\u003e)",
+                                              "Semantic \u0026 Utility Token Scoping (:root, [data-theme=\u0027light\u0027], [data-theme=\u0027dark\u0027])",
+                                              "Tables \u0026 Complex Data (Data Grid, Column Visibility Menu, Editable Cell, Filter Builder)",
+                                              "Shared Interactive Controls (.b, select, input, .md-search-input, .md-popover, .md-badge)",
+                                              "Changelog (v1.5.6)"
+                                          ],
+                        "commitMessage":  "fix(theme): repair semantic token inheritance and dark mode contrast across components",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "specialised-advanced-auth-variant-size-state-repair",
+                        "version":  "1.5.5",
+                        "date":  "2026-11-03",
+                        "timestamp":  "17:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Specialised \u0026 Advanced Components â€” Variant, Size \u0026 State Behaviour Repair",
+                        "summary":  "Comprehensive functional audit and repair of Category 12 (Specialised \u0026 Advanced), eliminating state lock bugs in Authentication Controls, ensuring SSO Provider Stack renders accurate multi-provider identity, account context, and provider actions across all supported sizes (36px, 44px, 52px) and states (Default, Hover, Focus-visible, Loading, Authenticated / Active, Session Expired, Error).",
+                        "description":  "Conducted a comprehensive functional audit of Category 12 (Specialised \u0026 Advanced) with dedicated focus on Authentication Controls. Discovered and resolved a critical state-binding defect where interactive login states overrode the State dropdown selector. Re-architected SSO Provider Stack to render an authentic enterprise multi-provider identity stack (Google Workspace, IDEO Okta SAML 2.0, GitHub Enterprise) with genuine provider logos, identity domain badges, session metadata, and responsive sizing scales (Compact 36px, Medium 44px, Large 52px). Validated that all 7 supported states (Default, Hover, Focus-visible, Loading with live handshake spinner, Authenticated / Active with active user profile \u0026 connected IdP tokens, Session Expired with amber alert \u0026 re-authentication actions, Error with red alert \u0026 IdP certificate validation failure recovery) produce distinct, accessible UI. Verified all other Category 12 components (Rich Text Toolbar, Markdown Editor, Command Shortcuts, Keyboard Shortcut Hint, QR Code Block, Map / Location Preview, Signature Pad, Payment / Billing Field, OTP / Verification Flow, Consent / Preference Control, Print / Export Action, Undo / Redo Control, Virtualized List Wrapper) against full size/state responsiveness.",
+                        "changes":  [
+                                        "Fixed state binding in Authentication Controls by prioritizing explicit dropdown state selection over local simulated login state, restoring responsiveness across all 7 documented states.",
+                                        "Rebuilt SSO Provider Stack to render authentic enterprise IdP identities (Google Workspace, IDEO Okta SAML 2.0, GitHub Enterprise) with provider logos, domain metadata, and connection badges.",
+                                        "Implemented genuine multi-element size scaling for Compact (36px), Medium (44px), and Large (52px) across button heights, container padding, typography, avatar dimensions, and gap spacing.",
+                                        "Ensured distinct UI responses for all states: Loading (spinner \u0026 disabled buttons), Authenticated (user chip, Active 2FA badge, connected IdP session), Session Expired (timeout warning \u0026 re-auth action), Error (SAML certificate error alert \u0026 retry action), Focus-visible (3px outline with 2px offset), and Hover.",
+                                        "Deduplicated repeated engine blocks in index.html and maintained 100% test pass rate across all 453 test assertions."
+                                    ],
+                        "affectedAreas":  [
+                                              "Specialised \u0026 Advanced (Authentication Controls, SSO Provider Stack, Passkey, Biometric Card, Session Badge)",
+                                              "Component Browser State Binding \u0026 Size Token Propagation",
+                                              "Changelog"
+                                          ],
+                        "commitMessage":  "fix(components): repair specialised authentication variants, sizes, and states",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "cross-category-behaviour-state-theme-fix",
+                        "version":  "1.5.4",
+                        "date":  "2026-11-03",
+                        "timestamp":  "16:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Cross-Category Component Behaviour, State \u0026 Theme Consistency Fix",
+                        "summary":  "Comprehensive functional audit and repair across 14 components in Selection/Date/Time, Actions, Tables/Complex Data, and Navigation, enabling dynamic multi-variant rendering, fluid sizing scales, active interaction states, and WCAG 2.2 AA dark theme contrast.",
+                        "description":  "Conducted a thorough functional and visual audit across 4 component categories that were previously exhibiting preview inertia or lacking variant/size/state responsiveness. Replaced generic archetype fallbacks and static table placeholders with dedicated bespoke renderers (R_CROSS) for 14 components. Selection, Date \u0026 Time: engineered Color Picker (Single Swatch with popover, Range hue slider, and 12-token Palette Grid with eyedropper tool) and Rating Input (5-Star rating with live hover preview, 5-step Emoji mood scale, 1-10 NPS numeric scale, and Thumb Up/Down feedback). Actions: engineered Text Link (Underline, Subtle, Standalone with arrow, and Inline Body Link) with WCAG 2.2 AA compliant focus rings, and Button Group (Primary, Secondary, Outline, Ghost, Destructive) with connected border geometry and segment state tracking. Tables \u0026 Complex Data: engineered high-contrast dark mode surface tokens (#1e1e24 / #161619 / #3a3a42) for Column Visibility Menu (with synchronized data grid sync), Editable Cell (with in-place text, number, select, date, and boolean editors, error validation, and save states), Filter Builder (with AND/OR conjunction cards, between range, and real-time result syncing), and Data Grid (with sorting indicators, row selection highlighting, compact/comfortable density toggle, shimmer loading, and empty states). Navigation: engineered Breadcrumbs, Pagination, Stepper / Progress Steps, Context Menu, Link List, and Carousel Pagination Controls. Enabled all controls in EF across archetypes b, t, d, n, s, x and removed restrictions in NO.",
+                        "changes":  [
+                                        "Enabled full control configuration (v s t b w l i) in EF across archetypes \u0027b\u0027, \u0027t\u0027, \u0027d\u0027, \u0027n\u0027, \u0027s\u0027, \u0027x\u0027 and cleared restrictive entries in NO for all 14 targeted components.",
+                                        "Registered comprehensive 11-section SPEC definitions for Color Picker, Rating Input, Text Link, Button Group, Breadcrumbs, Pagination, Stepper / Progress Steps, Context Menu, Link List, and Carousel Pagination Controls.",
+                                        "Built bespoke Color Picker renderer supporting Single Color Swatch, Color Range / Slider, Palette Grid with Eyedropper, interactive popover, hex input sync, and sizes (32px/40px/48px).",
+                                        "Built bespoke Rating Input renderer supporting 5-Star, Emoji Mood Scale, Numeric Scale (1-10), and Thumb Up/Down variants with live hover preview and reset controls.",
+                                        "Built bespoke Text Link renderer supporting Underline, Subtle, Standalone, and Inline variants with 3px focus rings, visited tokens, and accessible link semantics.",
+                                        "Built bespoke Button Group renderer with connected border geometry, segment selection tracking, and sizes (32px/40px/48px).",
+                                        "Re-architected Tables \u0026 Complex Data components (Column Visibility Menu, Editable Cell, Filter Builder, Data Grid) with dedicated dark mode tokens (#1e1e24, #161619, #3a3a42, #f3f4f6), eliminating invisible text and generic table fallbacks.",
+                                        "Built bespoke Navigation renderers: Breadcrumbs (Chevron, Slash, Pill, Collapsed), Pagination (Numbered, Compact, Minimal, Counter), Stepper (Horizontal, Vertical, Dots, Badges), Context Menu (Standard, Submenus \u0026 Accelerators, Compact Icons), Link List (Descriptions, Grouped, Quick Links, Cards), and Carousel Pagination Controls.",
+                                        "Expanded automated test verification suite to cover all 28 targeted components across variants, sizes, and states with 100% test pass rate."
+                                    ],
+                        "affectedAreas":  [
+                                              "Selection, Date \u0026 Time (Color Picker, Rating Input)",
+                                              "Actions (Text Link, Button Group)",
+                                              "Tables \u0026 Complex Data (Column Visibility Menu, Editable Cell, Filter Builder, Data Grid)",
+                                              "Navigation (Breadcrumbs, Pagination, Stepper, Context Menu, Link List, Carousel Pagination)",
+                                              "Dark Theme Surface \u0026 Contrast Tokens",
+                                              "Changelog"
+                                          ],
+                        "commitMessage":  "fix(components): repair cross-category variants, states, and theme behaviour",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "specialised-authentication-controls-repair",
+                        "version":  "1.5.3",
+                        "date":  "2026-11-03",
+                        "timestamp":  "14:15:00 IST",
+                        "category":  "fix",
+                        "title":  "Specialised Authentication Controls \u0026 Category 12 Multi-Variant Scaling Repair",
+                        "summary":  "Production fix repairing Authentication Controls variants (SSO Provider Stack, Passkey, Biometric Card, Session \u0026 Two-Factor Badge), eliminating authenticated size inertia, and validating complete multi-variant and state responsiveness across all 14 Specialised \u0026 Advanced components.",
+                        "description":  "Conducted a comprehensive functional audit of Category 12 (Specialised \u0026 Advanced) and priority component Authentication Controls. Resolved a critical preview override where Authenticated / Active state rendered a static hardcoded card with fixed 44px avatar and 32px buttons regardless of selected size or variant. Separated Passkey and Biometric Card into distinct first-class variants in SPEC and engineered 4 bespoke variant renderers: SSO Provider Stack (with enterprise Google Workspace, GitHub Enterprise, and Okta SAML providers), Passkey (with WebAuthn Level 2 device authenticator and enclave token details), Biometric Card (with hardware sensor reticle, scanning animation, match scoring, and liveness feedback), and Session \u0026 Two-Factor Badge (with TOTP, hardware token telemetry, remaining time progress, and session control). Rebuilt size scaling (Compact 36px, Medium 44px, Large 52px) across button heights, padding, avatars, typography, and badges in all states. Repaired Signature Pad Compact Inline and Undo/Redo Compact Step Pill variants. Verified 100% pass across 229 in-browser unit assertions and real DOM tests.",
+                        "changes":  [
+                                        "Separated SPEC variants for Authentication Controls into 4 distinct options: SSO Provider Stack, Passkey, Biometric Card, and Session \u0026 Two-Factor Badge, and enabled 7 comprehensive states (Default, Hover, Focus-visible, Loading, Authenticated / Active, Session Expired, Error).",
+                                        "Eliminated authenticated card size inertia in renderAuthenticationControls by dynamically binding button height (36px/44px/52px), sub-action height (28px/34px/40px), card padding (12px/16px/24px), avatar dimensions (32px/42px/54px), typography (13px/15px/17px), and badge padding to selected size token.",
+                                        "Engineered bespoke WebAuthn Passkey card with discovered authenticator pill (Touch ID, YubiKey 5 NFC), FIDO2 L2 credential ID badge, and pulse verification animation.",
+                                        "Engineered dedicated Biometric Card with circular scanner reticle, real-time scan animation, match confidence scoring (99.8%), and secure enclave hardware status.",
+                                        "Engineered Session \u0026 Two-Factor Badge with TOTP, YubiKey hardware token badges, session countdown meter (07h 41m remaining), IP location telemetry, and session extension actions.",
+                                        "Repaired Signature Pad Compact Inline variant with dedicated compact specimen dimensions and receipt baseline guide.",
+                                        "Repaired Undo / Redo Control Compact Step Pill variant with pill-shaped segmented controller and step counter.",
+                                        "Achieved 229/229 (100%) passed tests across all 14 Specialised \u0026 Advanced components in live headless Chrome testing."
+                                    ],
+                        "affectedAreas":  [
+                                              "Component Explorer",
+                                              "Specialised \u0026 Advanced Components (Category 12)",
+                                              "Authentication Controls (SSO Stack, Passkey, Biometric, Session Badge)",
+                                              "Signature Pad \u0026 Undo/Redo Controls",
+                                              "Design Tokens \u0026 Size Scaling",
+                                              "Changelog"
+                                          ],
+                        "commitMessage":  "fix(components): repair specialised authentication variants, sizes, and states",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "data-display-components-behavioural-repair",
+                        "version":  "1.5.2",
+                        "date":  "2026-11-03",
+                        "timestamp":  "09:40:00 IST",
+                        "category":  "fix",
+                        "title":  "Data Display Components Behavioural Repair \u0026 Interactive Multi-Variant Engine",
+                        "summary":  "Major fix resolving preview inertia and control masking across all 20 Data Display components, repairing Status Indicator regex collision, implementing semantic Description List and Divider renderers, and introducing live interactive Progress Bar and Rating controls.",
+                        "description":  "Completed a full functional audit and behavioural repair of Category 4 (Data Display). Fixed a critical regex matching order defect in R.g where /Stat/ intercepted \u0027Status Indicator\u0027 with the Stat/Metric card. Replaced hardcoded static previews with bespoke multi-variant renderers (R_DATA) across all 20 Data Display components including Status Indicator, Divider, Description List, Progress Bar, Badge, Chip / Tag, Avatar, Avatar Group, Typography / Content Primitives, List, List Item, Stat / Metric, Circular Progress, Rating Display, Key-Value Pair, Code Block, Image, Video Player, Carousel, and Data Visualization Wrapper. Enabled full interactive preview controls (EF.g, EF.c, EF.p, EF.m = \u0027v s t b w l i\u0027) and verified 100% pass across 206 automated test assertions and 140 live browser DOM tests.",
+                        "changes":  [
+                                        "Fixed critical regex ordering defect in R.g where /Stat/.test(n) preceded /Status/.test(n), incorrectly rendering \u0027Active projects 128\u0027 Stat card for Status Indicator.",
+                                        "Engineered dedicated 11-section specifications (SPEC) and bespoke renderers (R_DATA) across all 20 Data Display components, eliminating fallback inertia across Variant, Size, State, and Label controls.",
+                                        "Rebuilt Divider with horizontal solid, dashed, dotted, labeled (\u0027OR\u0027 / custom), and bilateral vertical layouts with true role=\u0027separator\u0027 semantics and thickness scaling.",
+                                        "Rebuilt Description List using semantic \u003cdl\u003e, \u003cdt\u003e, \u003cdd\u003e elements supporting Horizontal (180px term width), Vertical stacked, Compact, Bordered, Striped, and accessible Missing Values (em-dash) states.",
+                                        "Rebuilt Progress Bar with Continuous Linear, Linear with Label, Segmented (4-step), Striped, and Indeterminate shimmer modes, supporting interactive step advance/decrement (-15%, +15%, 100%) and height scaling (4px, 8px, 14px).",
+                                        "Added interactive micro-behaviors across Data Display: live rating star selection, chip dismissal with undo toast, play/pause showreel toggle, carousel slide cycling with dot pagination, and key-value pair clipboard copying.",
+                                        "Passed 206/206 automated unit test assertions and 140/140 live browser end-to-end DOM tests in headless Chrome with zero horizontal overflow across 7 viewports (320px-1440px)."
+                                    ],
+                        "affectedAreas":  [
+                                              "Component Explorer",
+                                              "Data Display Components (Category 4)",
+                                              "Archetype Renderers (R.g, R.c, R.p, R.m, R.v)",
+                                              "Preview Control Synchronization (EF)",
+                                              "Changelog"
+                                          ],
+                        "commitMessage":  "fix(components): repair data display variants, sizes, and state behaviours",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "specialised-advanced-components-bespoke-engine",
+                        "version":  "1.5.1",
+                        "date":  "2026-11-02",
+                        "timestamp":  "17:55:00 IST",
+                        "category":  "fix",
+                        "title":  "Specialised \u0026 Advanced Components Functional Overhaul and Bespoke Interaction Engine",
+                        "summary":  "Major fix overhauling all 14 Specialised and Advanced components with bespoke interactive renderers, dedicated 11-section specifications, enabled preview controls, and full multi-viewport responsive reflow.",
+                        "description":  "Conducted a full functional and architectural audit of the Component Explorer, targeting Category 11 (Specialised and Advanced) and Archetype \u0027v\u0027. Replaced the generic placeholder card (\u0027Advanced, conditional pattern (P2)...\u0027) and disabled (n/a) preview controls across all 14 components with dedicated bespoke renderers (R_ADV), 11-section specifications, active variant/size/state selectors, and real interactive behaviors including HTML5 signature canvas drawing, Markdown live parsing, OTP auto-advance, credit card formatting with Luhn validation, windowed virtual scrolling calculations, and undo/redo history stacks. Repaired related archetype \u0027v\u0027 components across other categories and verified 100% pass rate across 163 unit assertions and 14 live browser tests.",
+                        "changes":  [
+                                        "Overhauled all 14 Specialised \u0026 Advanced components: Rich Text Toolbar, Markdown Editor, Command Shortcuts, Keyboard Shortcut Hint, QR Code Block, Map / Location Preview, Signature Pad, Payment / Billing Field, OTP / Verification Flow, Authentication Controls, Consent / Preference Control, Print / Export Action, Undo / Redo Control, Virtualized List Wrapper.",
+                                        "Eliminated all disabled (n/a) pills by updating effective controls EF.v = \u0027v s t b w l i\u0027 and registering comprehensive 11-section SPEC entries for each component.",
+                                        "Engineered bespoke interactive renderers (R_ADV) hooked directly into R.v, supporting distinct variants, sizes, states, and responsive styling.",
+                                        "Implemented real-time client-side interactive behaviors: HTML5 canvas drawing on Signature Pad, live markdown parser on Markdown Editor, keystroke filtering on Command Shortcuts, OTP digit auto-advance with resend timer, Luhn payment card validation with auto-detected brand glyphs, windowed virtual scroll container with 1,000-record dataset HUD, and local undo/redo history stack.",
+                                        "Repaired Archetype \u0027v\u0027 components in Category 2 (Rich Text Editor, Signature Input) and Category 4 (Code Block) with dedicated renderers, achieving 100% functional health across all 191 library components.",
+                                        "Passed 163/163 automated test assertions, 14/14 live browser end-to-end tests in headless Chrome, and verified zero horizontal overflow across 7 responsive viewports (320px-1440px)."
+                                    ],
+                        "affectedAreas":  [
+                                              "Component Explorer",
+                                              "Specialised and Advanced Components (Category 11)",
+                                              "Component Preview Renderer (R.v)",
+                                              "Interactive Controls (Variant / Size / State / Label)",
+                                              "Changelog"
+                                          ],
+                        "commitMessage":  "fix(components): overhaul specialised and advanced components with bespoke interactive engine",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "figma-design-system-live-embed-responsive-reflow",
+                        "version":  "1.5.0",
+                        "date":  "2026-11-02",
+                        "timestamp":  "00:45:00 IST",
+                        "category":  "feature",
+                        "title":  "Figma Design System Live Workspace Embed \u0026 Multi-Viewport Reflow Standard",
+                        "summary":  "Integrated official Meld by IDEO Figma Design System canvas embed, fluid responsive container, design-to-code guidance cards, and multi-viewport reflow standard.",
+                        "description":  "Integrated the official Figma Design System workspace (file: Meld by IDEO, node 278-3553) into the documentation portal at section #m-figma. Replaced static recreation text with an interactive fluid Figma canvas embed, page header with official design source verification badge, and direct Open in Figma action. Added three structured guidance cards detailing library contents, designer instance workflows, and cross-links to foundations and component explorers. Preserved full 7-rule engineering handoff checklist and verified zero horizontal overflow across all 9 target viewports.",
+                        "changes":  [
+                                        "Integrated official Figma Design System file (Meld by IDEO, node 278-3553) with responsive iframe workspace replacing fixed 800x450 dimensions.",
+                                        "Engineered responsive container adapting height across Desktop (720px), Tablet Landscape (580px), Tablet Portrait (480px), and Mobile (420px) with interactive canvas zoom, pan, and fullscreen support.",
+                                        "Added page introduction with Space Grotesk heading, \u0027Official Design Source\u0027 status badge, prominent gradient \u0027Open in Figma\u0027 button, and \u0027Copy Link\u0027 button with toast notification.",
+                                        "Created three guidance cards covering Library Contents (primitive/semantic dual-mode tokens, 18+ components), Designer Usage (instances, variable mode binding, auto layout constraints), and Relationship to Documentation (links to Foundations, Component Explorer, Pattern Explorer).",
+                                        "Preserved complete 7-rule Figma Component Handoff Conventions checklist.",
+                                        "Updated sidebar navigation and breadcrumb labels from \u0027Figma Specifications\u0027 to \u0027Figma Design Library\u0027.",
+                                        "Added responsive CSS reflow for body.is-doc .wrap to automatically collapse to 1fr on viewports \u003c=900px, guaranteeing 0px horizontal overflow across all 9 viewports (320px-1920px).",
+                                        "Verified theme integration across Light and Dark themes, achieving 19/19 passing integration tests and zero console errors."
+                                    ],
+                        "affectedAreas":  [
+                                              "Figma Specifications",
+                                              "Figma Design Library",
+                                              "Components Module",
+                                              "Multi-Device Reflow",
+                                              "Navigation",
+                                              "Changelog"
+                                          ],
+                        "commitMessage":  "feat(figma): integrate official Figma design system canvas embed with responsive reflow",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "pattern-playground-functional-engine-badge-spacing",
+                        "timestamp":  "23:07:17 IST",
+                        "title":  "Pattern Playground Interactive Multi-Variant Engine \u0026 Badge Spacing Repair",
+                        "breaking":  false,
+                        "category":  "fix",
+                        "description":  "Conducted a comprehensive functional and visual audit of the Pattern Explorer. Replaced static category preview stubs with an advanced pattern-specific simulation engine (PAT_ENGINE) supporting 4 distinct architectural variants and 8 dynamic interaction states for all 125 patterns. Fixed cramped priority and maturity badge pills with comfortable tokenized padding and dimensions. Added realistic mobile (390px) and tablet (768px) device simulations with inline light/dark theme switching and state reset controls.",
+                        "version":  "1.4.1",
+                        "summary":  "Major fix overhauling the Pattern Explorer across all 125 UX and AI patterns with dynamic multi-variant and multi-state architecture, repaired badge pill breathing room, and realistic mobile/tablet viewport reflow.",
+                        "commitRef":  null,
+                        "affectedAreas":  [
+                                              "Pattern Explorer",
+                                              "Pattern Playground",
+                                              "UX Patterns (125 patterns)",
+                                              "Priority / Maturity Badges",
+                                              "Viewport Simulation",
+                                              "Interactive State Lifecycle"
+                                          ],
+                        "date":  "2026-11-01",
+                        "changes":  [
+                                        "Fixed Priority \u0026 Maturity badge pills across list, detail headers, cards, and playground with tokenized padding (padding: 4px 12px, min-height: 24px, border-radius: 999px) eliminating cramped borders and text wrapping.",
+                                        "Engineered PAT_ENGINE delivering genuine structural variants (Standard Card, Compact Inline Embed, Modal Dialog Sheet with dark overlay backdrop, and Full-Page Workspace) across all 125 UX patterns.",
+                                        "Implemented real interactive states (Default, Focused input rings, Loading spinner banners, Success verification alerts, Error corrective alerts, Disabled, Expired, and Empty states).",
+                                        "Overhauled viewport simulation to render dedicated device frames for Mobile (390px) and Tablet (768px) with responsive layout reflow and instant theme switching.",
+                                        "Added interactive playground action controls: Cycle Next State, Cycle Variant, Clear Form Inputs, and Reset Pattern Defaults.",
+                                        "Verified all 125 patterns across all 8 UX/AI categories with 21/21 passing automated tests and zero console errors.",
+                                        "Validated 0 horizontal page overflow across all 9 target responsive viewports (320px-1920px)."
+                                    ],
+                        "commitMessage":  "fix(patterns): overhaul pattern playground with multi-variant engine, interaction states, and badge spacing"
+                    },
+                    {
+                        "id":  "homepage-visual-redesign-landing-shell",
+                        "version":  "1.4.0",
+                        "date":  "2026-11-01",
+                        "timestamp":  "01:18:00 IST",
+                        "category":  "feature",
+                        "title":  "Reference-Accurate Homepage Visual Rework \u0026 Dedicated Landing Shell",
+                        "summary":  "Transformed the Meld homepage into a reference-accurate, full-bleed immersive landing experience with a decoupled two-shell architecture, 3D iridescent monogram prism, and prominent Design \u0026 Develop pathways.",
+                        "description":  "Redesigned the root homepage to match the visual presence and aesthetic quality of Microsoft Fluent 2, Google Material Design 3, and IBM Carbon. Decoupled the landing experience from the persistent documentation sidebar into an expansive 100vw, ~88vh dark hero with custom 3D acrylic monogram artwork, orbital coordinate ring, 4 glassmorphic satellite micro-UI artifacts (OKLCH token sphere, Micro Data Grid specimen, Space Grotesk specimen, AI Copilot supervision chip), dual Design and Develop entry cards, and asymmetric featured ecosystem showcases.",
+                        "changes":  [
+                                        "Implemented decoupled two-shell architecture (body.is-landing vs body.is-doc) giving the homepage a 100vw full-width presentation without sidebar constraints.",
+                                        "Built immersive ~88vh hero stage with ambient radial glows, architectural blueprint grid backdrop, and oversized Space Grotesk headline.",
+                                        "Crafted floating 3D acrylic monogram prism (\u0027M\u0027) with orbital ring and 4 glassmorphic satellite UI artifacts.",
+                                        "Created prominent tactile Design \u0026 Develop pathway cards with glowing glass borders and technology stack badges.",
+                                        "Implemented asymmetric featured ecosystem showcases for 100+ Components Suite, 125 UX \u0026 Agentic AI patterns, and multi-device standard.",
+                                        "Integrated editorial 5-core Design Principles spread and 5-column full-width site index footer.",
+                                        "Verified 0 horizontal page overflow across all 9 target viewports (320px-1920px) and seamless bidirectional hash navigation to internal documentation sections."
+                                    ],
+                        "affectedAreas":  [
+                                              "Homepage",
+                                              "Landing Shell",
+                                              "Navigation Router",
+                                              "Visual Identity",
+                                              "Design \u0026 Develop Pathways"
+                                          ],
+                        "commitMessage":  "feat(homepage): reference-accurate visual rework and dedicated landing shell",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "homepage-portal-navigation",
+                        "version":  "1.3.0",
+                        "date":  "2026-11-01",
+                        "timestamp":  "00:48:46 IST",
+                        "category":  "feature",
+                        "title":  "Homepage, Landing Experience \u0026 Complete Design System Navigation Portal",
+                        "summary":  "Introduced a dedicated homepage, modular blueprint composition, full information architecture with category accordions, and global ⌘K search.",
+                        "description":  "Transformed Meld by IDEO into a complete design system portal inspired by IBM Carbon, Google Material Design 3, and Microsoft Fluent 2. Added root landing experience at /, tailored entry points for designers and developers, five architectural pillars, featured resources, editorial design principles, global Cmd+K search modal, and expandable sidebar navigation.",
+                        "changes":  [
+                                        "Created dedicated Homepage at / featuring hero typography, key metrics, and an interactive modular blueprint visual canvas.",
+                                        "Added dual quick entry points for Designers (Figma kits, Space Grotesk, OKLCH scales) and Developers (semantic tokens, APIs, WCAG 2.2 touch targets).",
+                                        "Implemented Global Search modal (Cmd/Ctrl + K) with instant typeahead across Foundations, Components, Patterns, Guidelines, and Resources.",
+                                        "Enhanced left navigation with collapsible category accordions, active scroll synchronization, and mobile slide-out drawer.",
+                                        "Integrated editorial Design Principles section, Get Started guide, About portal, and comprehensive 5-column global footer.",
+                                        "Preserved 100% of existing Typography, Colors, Components (100+), and Patterns (125) with zero horizontal overflow across 9 viewports."
+                                    ],
+                        "affectedAreas":  [
+                                              "Homepage",
+                                              "Navigation",
+                                              "Global Search",
+                                              "Guidelines",
+                                              "Portal Architecture"
+                                          ],
+                        "commitMessage":  "feat(portal): introduce homepage, complete navigation architecture, and global search",
+                        "commitRef":  null,
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "responsive-multi-device-standardisation",
+                        "version":  "1.2.0",
+                        "date":  "2026-11-01",
+                        "timestamp":  "00:28:01 IST",
+                        "category":  "improvement",
+                        "title":  "Updated Behaviours for Multi-Device Responsiveness",
+                        "summary":  "Full responsive audit, layout repair, and mobile/tablet standardisation across all 9 target viewports (320px - 1920px).",
+                        "description":  "Resolved all root-cause layout overflow and mobile clipping defects across Overview, Typography, Colors, Components, Patterns, and Changelog modules. Established unified responsive standards with fluid container clamping, mobile navigation drawer ergonomics, single-column preview reflow, and WCAG 2.2 AA target size compliance.",
+                        "changes":  [
+                                        "Audited and verified 0 horizontal overflow across all 9 target viewports from 320px small mobile to 1920px wide desktop.",
+                                        "Repaired global header overflow by adding responsive breakpoint rules, compact logo handling, and hiding oversized taglines on mobile.",
+                                        "Standardised fluid section padding clamp(28px, 5vw, 64px) clamp(16px, 4vw, 40px) and flexible container constraints (.in).",
+                                        "Refactored component and pattern explorer previews to automatically stack to single-column on screens \u003c= 768px with full width containment.",
+                                        "Enclosed category architecture tables and data grids in touch-friendly horizontal scroll containers (.tb) preventing container blowout.",
+                                        "Updated touch target sizes to minimum 40px for mobile buttons, drawer navigation links, and interactive controls matching WCAG 2.2 AA."
+                                    ],
+                        "affectedAreas":  [
+                                              "Global Architecture",
+                                              "Header \u0026 Navigation",
+                                              "Components",
+                                              "Patterns",
+                                              "Typography",
+                                              "Changelog"
+                                          ],
+                        "commitMessage":  "feat(responsive): updated behaviours for multi device responsiveness",
+                        "commitRef":  "9b2ffe0",
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "fix-complex-data-components",
+                        "version":  "1.1.1",
+                        "date":  "2026-10-30",
+                        "timestamp":  "18:24:00 IST",
+                        "category":  "fix",
+                        "title":  "Repair Complex Data Components \u0026 Interaction Lifecycle",
+                        "summary":  "Repaired behaviour, state lifecycles, and visual representations for Column Visibility Menu, Editable Cell, Filter Builder, and Data Grid.",
+                        "description":  "Resolved root-cause generic table fallback by implementing dedicated component controllers, type-aware query builders, in-place cell editing state machines, and a unified Phase 3 integrated scenario workflow.",
+                        "changes":  [
+                                        "Implemented dedicated Column Visibility Menu with real-time column search, locked identifier protection, and live grid synchronization.",
+                                        "Implemented Editable Cell with complete lifecycle (View, Hover, Focus, Edit, Dirty, Saving, Saved, Validation Error) across 5 data types.",
+                                        "Implemented Filter Builder featuring type-aware operators, dynamic value inputs (between, enum, text), and AND/OR logic conjunctions.",
+                                        "Implemented Data Grid composite architecture with sorting, row selection, bulk actions, density switcher, pagination, and a 7-step integrated workflow scenario.",
+                                        "Added WCAG 2.2 AA compliant token bindings and side-by-side light and dark preview modes."
+                                    ],
+                        "affectedAreas":  [
+                                              "Components",
+                                              "Tables and Complex Data"
+                                          ],
+                        "commitMessage":  "fix(components): repair behaviour, states, and integration for complex data components",
+                        "commitRef":  "4995295",
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "changelog-page",
+                        "version":  "1.1.0",
+                        "date":  "2026-10-30",
+                        "timestamp":  "17:15:00 IST",
+                        "category":  "feature",
+                        "title":  "Changelog Page \u0026 Update Tracking System",
+                        "summary":  "Introduced a dedicated, editorial changelog page and permanent change-tracking architecture.",
+                        "description":  "Established an evolving record of all design system updates with multi-facet filtering, summary metrics, and strict contributor guidelines for ongoing traceability.",
+                        "changes":  [
+                                        "Introduced dedicated Changelog page and timeline interface integrated into main navigation.",
+                                        "Added multi-facet filtering by category (Features, Improvements, Fixes, Breaking, Docs), search, and version.",
+                                        "Added dynamic summary overview metrics calculated from single source of truth changelog.json.",
+                                        "Created CONTRIBUTING.md and AGENTS.md defining mandatory pre-commit changelog workflow.",
+                                        "Dual data-loading architecture supporting HTTP fetch and standalone offline file:/// execution."
+                                    ],
+                        "affectedAreas":  [
+                                              "Documentation",
+                                              "Navigation",
+                                              "Design System Infrastructure"
+                                          ],
+                        "commitMessage":  "feat: introduce changelog page and update tracking",
+                        "commitRef":  "ec5aead",
+                        "breaking":  false
+                    },
+                    {
+                        "id":  "initial-release",
+                        "version":  "1.0.0",
+                        "date":  "2026-10-30",
+                        "timestamp":  "12:00:00 IST",
+                        "category":  "feature",
+                        "title":  "Initial Meld Design System Release",
+                        "summary":  "Initial baseline release of Meld Design System by IDEO.",
+                        "description":  "Comprehensive design system containing typography, color tokens, 18 repaired core components, and 125 UX patterns across 8 categories with AI workflows.",
+                        "changes":  [
+                                        "Introduced Space Grotesk typography system with primitive and semantic tokens.",
+                                        "Introduced WCAG 2.2 AA color tokens, OKLCH tonal scales, and dual light/dark themes.",
+                                        "Implemented and repaired 18 core UI components with full interactive states and Figma references.",
+                                        "Introduced 125 UX design patterns with interactive workflows including AI Content Generation and Human-in-the-Loop Approval.",
+                                        "Added global search, token copy utilities, and interactive preview sandbox."
+                                    ],
+                        "affectedAreas":  [
+                                              "Typography",
+                                              "Colors",
+                                              "Components",
+                                              "Patterns"
+                                          ],
+                        "commitMessage":  "Initial commit: Meld Design System",
+                        "commitRef":  "3646bfa",
+                        "breaking":  false
+                    }
+                ]
+}
