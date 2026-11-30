@@ -19070,7 +19070,7 @@ body.is-landing .wrap,
 
     <a href="#changelog" class="fluent-util-btn fluent-version-badge" title="View changelog history">
       <span class="v-dot"></span>
-      <span>v1.12.7</span>
+      <span>v1.12.8</span>
     </a>
 
     <!-- Legacy compatibility handles -->
@@ -19800,7 +19800,7 @@ body.is-landing .wrap,
     <div class="f2-footer-inner">
       <div class="f2-footer-brand">
         <span class="f2-footer-mark meld-logo-mark" data-logo-variant="symbol"><svg class="meld-symbol-svg" width="22" height="23.2" viewBox="0 0 180 190" aria-hidden="true"><use href="#meld-mark-light" class="meld-mark-for-light"/><use href="#meld-mark-dark" class="meld-mark-for-dark"/></svg></span>
-        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.7</span>
+        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.8</span>
       </div>
       <div class="f2-footer-links" aria-label="Meld 11-Module Platform Index">
         <a href="#foundations">01. Foundations</a>
@@ -38916,6 +38916,85 @@ ps4.textContent = `
   .pat-skel-row:last-child { margin-bottom: 0; }
   .pat-skel-row .pat-skel { height: 20px !important; }
   .pat-skel-avatar { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: var(--color-surface-interactive); color: var(--color-text-primary); }
+  /* Forms: variant structures (Compact Dense Matrix, Full-Page Wizard, Modal Dialog Sheet, guards) */
+  .pat-form-btn { --mb-h: 34px; font-size: 12px; white-space: nowrap; }
+  #p-pv .pat-form-actions > .mb, #p-pv .pat-form-dialog-foot > .mb, #p-pv .pat-form-inline-act > .mb { margin: 0; }
+  .pat-form-badge { font-size: 10px; white-space: nowrap; }
+  .pat-form-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .pat-form-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+  .pat-form-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .pat-form-grid2 .pat-form-span { grid-column: 1 / -1; }
+  .pat-vp-mobile .pat-form-grid2 { grid-template-columns: minmax(0, 1fr); }
+  .pat-form-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; align-items: end; }
+  .pat-form-inline-act { display: flex; align-items: flex-end; }
+  .pat-form-inline-act .mb { width: 100%; justify-content: center; }
+  .pat-form-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 10px; margin-top: 12px; border-top: 1px solid var(--color-border-subtle); }
+  .pat-form-danger { color: var(--color-text-error) !important; }
+  .pat-form-closed { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 20px 14px; }
+  .pat-form-scrim { margin: -4px; padding: 18px 12px; border-radius: 8px; background: rgba(15, 15, 14, 0.56); display: flex; justify-content: center; }
+  .pat-form-dialog { width: 100%; max-width: 460px; background: var(--color-surface-default); border: 1px solid var(--color-border-default); border-radius: 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28); overflow: hidden; color: var(--color-text-primary); }
+  .pat-form-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--color-border-subtle); background: var(--color-surface-subtle); }
+  .pat-form-dialog-body { padding: 14px; max-height: 420px; overflow-y: auto; }
+  .pat-form-dialog-body .pat-form-stack, .pat-form-dialog-body .pat-form-grid2 { margin-bottom: 0; }
+  .pat-form-dialog-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--color-border-subtle); background: var(--color-surface-subtle); }
+  .pat-form-spin { width: 14px; height: 14px; border: 2px solid var(--color-action-primary); border-top-color: transparent; border-radius: 50%; display: inline-block; flex-shrink: 0; animation: patFormSpin 0.8s linear infinite; }
+  @keyframes patFormSpin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .pat-form-spin { animation: none; } }
+  /* Multi-step */
+  .pat-ms-cq { container-type: inline-size; }
+  .pat-ms-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pat-ms-steps { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pat-ms-steps .pat-step-pill { white-space: nowrap; }
+  .pat-ms-steps.is-vert .pat-step-pill { text-align: left; align-items: flex-start; }
+  .pat-ms-desc { display: block; font-size: 10px; font-weight: 500; color: var(--color-text-secondary); white-space: normal; }
+  .pat-ms-pillbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  @container (min-width: 440px) {
+    .pat-ms-layout.is-vert, .pat-ms-layout.is-page { grid-template-columns: 170px minmax(0, 1fr); align-items: start; }
+    .pat-ms-steps.is-vert { flex-direction: column; }
+    .pat-ms-steps.is-vert .pat-step-pill { width: 100%; }
+    .pat-be-page-body.has-issues { grid-template-columns: minmax(0, 1fr) 180px; align-items: start; }
+  }
+  .pat-ms-page { border: 1px solid var(--color-border-subtle); border-radius: 8px; background: var(--color-surface-page); padding: 12px; }
+  .pat-ms-page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--color-border-subtle); }
+  .pat-ms-page-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--color-border-subtle); }
+  /* Unsaved / submission overlays */
+  .pat-us-stage { position: relative; min-height: 210px; }
+  .pat-us-stage.has-overlay { min-height: 260px; }
+  .pat-us-overlay { position: absolute; inset: -6px; border-radius: 8px; background: rgba(15, 15, 14, 0.56); display: flex; align-items: center; justify-content: center; padding: 10px; z-index: 2; }
+  .pat-us-banner { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 12px; margin-bottom: 12px; border-radius: 6px; border: 1px solid var(--color-border-warning); border-left-width: 4px; background: var(--color-surface-warning); color: var(--color-text-warning); }
+  .pat-us-banner.is-armed { border-width: 2px; border-left-width: 6px; }
+  .pat-us-drawer { position: absolute; left: -6px; right: -6px; bottom: -6px; z-index: 2; padding: 10px 14px 14px; border-radius: 12px 12px 8px 8px; background: var(--color-surface-default); border: 1px solid var(--color-border-default); border-top: 3px solid var(--color-border-warning); box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.22); }
+  .pat-us-handle { display: block; width: 36px; height: 4px; border-radius: 999px; background: var(--color-border-strong); margin: 0 auto 10px; }
+  .pat-us-drawer-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+  .pat-us-drawer-btns .mb { width: 100%; justify-content: center; margin: 0; }
+  .pat-sub-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--color-border-default); background: var(--color-surface-subtle); }
+  .pat-sub-bar.is-er { border-color: var(--color-border-error); background: var(--color-surface-error); }
+  .pat-sub-bar.is-su { border-color: var(--color-border-success); background: var(--color-surface-success); }
+  .pat-sub-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; flex: 1 1 160px; min-width: 0; color: var(--color-text-primary); }
+  .pat-sub-status.is-er { color: var(--color-text-error); }
+  .pat-sub-status.is-su { color: var(--color-text-success); }
+  /* Bulk entry */
+  .pat-be-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .pat-table.pat-be-dense { min-width: 0; table-layout: fixed; font-size: 11px; }
+  .pat-table.pat-be-dense th { padding: 4px 4px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pat-table.pat-be-dense td { padding: 2px 3px; }
+  .pat-table.pat-be-dense .pat-ctrl { height: 26px !important; min-height: 0; font-size: 11px !important; padding: 0 5px !important; width: 100%; border-radius: 3px !important; }
+  .pat-table.pat-be-dense tr.is-err td { background: var(--color-surface-error); }
+  .pat-be-num { color: var(--color-text-secondary); font-size: 10px; text-align: center; }
+  .pat-be-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+  .pat-be-dot.is-su { background: var(--color-border-success); }
+  .pat-be-dot.is-er { background: var(--color-border-error); }
+  .pat-be-del { border: 0; background: none; color: var(--color-text-secondary); cursor: pointer; font-size: 11px; padding: 2px 4px; }
+  .pat-be-del:hover:not(:disabled) { color: var(--color-text-error); }
+  .pat-be-page { border: 1px solid var(--color-border-subtle); border-radius: 8px; background: var(--color-surface-page); padding: 12px; }
+  .pat-be-page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--color-border-subtle); }
+  .pat-be-page-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pat-be-page-body .pat-table-wrap { margin-bottom: 0 !important; }
+  .pat-be-issues { border: 1px solid var(--color-border-error); background: var(--color-surface-error); border-radius: 6px; padding: 10px; font-size: 11px; color: var(--color-text-primary); }
+  .pat-be-issues ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+  /* Searchable select: inline filter panel */
+  .pat-listbox.is-panel { position: static; max-height: 210px; overflow-y: auto; box-shadow: none; }
+  .pat-lb-check { display: inline-flex; width: 14px; height: 14px; border: 1px solid var(--color-border-strong); border-radius: 3px; margin-right: 8px; vertical-align: -2px; align-items: center; justify-content: center; font-size: 10px; color: var(--color-action-primary); }
   .pat-skel-clamp { height: 56px; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 `;
 document.head.append(ps4);
@@ -43909,7 +43988,7 @@ const PAT_FORMS = {
 
   defaults(id) {
     const map = {
-      'form-simple': { title: 'Design Systems Accessibility Audit', email: 'ana.kapoor@ideo.com', office: 'San Francisco Studio', brief: 'Quarterly WCAG 2.2 AA review of core interaction primitives.', urgent: false, err: '', ok: false, loading: false },
+      'form-simple': { title: 'Design Systems Accessibility Audit', email: 'ana.kapoor@ideo.com', office: 'San Francisco Studio', brief: 'Quarterly WCAG 2.2 AA review of core interaction primitives.', urgent: false, err: '', ok: false, loading: false, closed: false },
       'form-multistep': { step: 1, scopeName: 'Patient Triage Mobile Platform', category: 'Digital Health', sponsor: 'Mayo Clinic Innovation', members: '6', budget: '145000', err: '', ok: false, loading: false },
       'form-dynamic': { schema: 'Design Sprint', projName: 'Meld Token Refresh v2', figmaUrl: 'https://figma.com/design/meld-core', fidelity: 'Interactive Prototype', repoUrl: 'github.com/ideo/meld-ui', runtime: 'TypeScript / Web Components', participants: '18', irbRequired: true, customFields: [{ label: 'Executive Sponsor', val: 'VP of Product' }], addedFlag: false, err: '' },
       'form-conditional': { lead: 'Marcus Thorne', travelRequired: false, flightClass: 'Economy Plus', hotelNights: '3', vendorType: 'Internal Studio', ndaId: '', altBilling: false, billOrg: 'IDEO Europe GmbH', err: '' },
@@ -43922,7 +44001,7 @@ const PAT_FORMS = {
       'form-review': { overview: { name: 'Connected Mobility Hub', tier: 'Enterprise Partner' }, financial: { budget: '$280,000', po: 'PO-99421' }, compliance: { region: 'EU GDPR + SOC2' }, editingSection: null, attested: true, err: '', ok: false, loading: false },
       'form-draft': { docTitle: 'Civic Transit Experience Proposal', abstract: 'Field synthesis insights across 4 metropolitan transit agencies with prototype kiosk flows.', autoSave: true, dirty: false, statusText: 'Saved at 14:20:00 (Local Draft)', savedSnap: { docTitle: 'Civic Transit Experience Proposal', abstract: 'Field synthesis insights across 4 metropolitan transit agencies with prototype kiosk flows.' }, err: '' },
       'form-unsaved': { baseTitle: 'Meld Production Workspace', baseOwner: 'ops@ideo.com', siteTitle: 'Meld Production Workspace', ownerEmail: 'ops@ideo.com', guardOpen: false, bannerMsg: '' },
-      'form-submission': { reqName: 'Annual Figma Enterprise Renewal', amount: '$48,000', simFail: false, phase: 'ready', errCode: '', receiptId: '' },
+      'form-submission': { reqName: 'Annual Figma Enterprise Renewal', amount: '$48,000', simFail: false, phase: 'ready', errCode: '', receiptId: '', confirmOpen: false },
       'form-bulkentry': {
         rows: [
           { code: 'CMP-101', owner: 'Ana K.', hours: '16', status: 'Ready' },
@@ -44079,119 +44158,156 @@ const PAT_FORMS = {
   renderers: {
     'form-simple'(pat, s, ctx) {
       const twoCol = /Two-Column/i.test(ctx.variant);
-      const gridCls = twoCol ? 'pat-grid-2' : '';
+      const isModal = /Modal/i.test(ctx.variant);
+      const isInline = !isModal && /Compact|Inline/i.test(ctx.variant);
+      const label = isModal ? 'Modal Sheet' : isInline ? 'Compact Inline' : twoCol ? '2-Column' : 'Single Column';
+      const busy = s.loading;
+      const dis = ctx.disAttr || (busy ? 'disabled' : '');
+      if (isModal && s.closed) {
+        return `
+          <div class="pat-subbox pat-form-closed" role="status">
+            <span class="pat-hint" style="margin:0">${s.ok ? 'Request submitted and the dialog closed.' : 'Dialog closed without submitting. Nothing was saved.'}</span>
+            <button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-simple-open" ${ctx.disAttr}>New Studio Request&hellip;</button>
+          </div>
+        `;
+      }
+      const errTitle = s.err && !s.title.trim();
+      const errEmail = s.err && !s.email.includes('@');
+      const fTitle = `<div><label class="pat-lbl">Request Title <span class="pat-req">*</span></label><input type="text" class="pat-ctrl ${ctx.focCls} ${errTitle ? 'is-error' : ''}" data-pat-field="title" value="${E(s.title)}" placeholder="e.g. Q4 Accessibility Audit" ${dis} aria-required="true" aria-invalid="${errTitle ? 'true' : 'false'}"></div>`;
+      const fEmail = `<div><label class="pat-lbl">Requester Email <span class="pat-req">*</span></label><input type="email" class="pat-ctrl ${errEmail ? 'is-error' : ''}" data-pat-field="email" value="${E(s.email)}" placeholder="name@ideo.com" ${dis} aria-required="true" aria-invalid="${errEmail ? 'true' : 'false'}"></div>`;
+      const fOffice = `<div><label class="pat-lbl">Primary Studio Office</label><select class="pat-ctrl" data-pat-field="office" data-pat-change="1" ${dis}>${['San Francisco Studio', 'London Studio', 'Tokyo Studio', 'Munich Studio'].map(o => `<option ${s.office === o ? 'selected' : ''}>${o}</option>`).join('')}</select></div>`;
+      const fBrief = `<div class="pat-form-span"><label class="pat-lbl">Project Context</label><textarea class="pat-ctrl" data-pat-field="brief" placeholder="Scope and desired deliverables..." ${dis}>${E(s.brief)}</textarea></div>`;
+      const fUrgent = `<label class="ck2 pat-form-span" style="font-size:12px;margin:0"><input type="checkbox" data-pat-field="urgent" data-pat-change="1" ${s.urgent ? 'checked' : ''} ${dis}> Priority executive review requested</label>`;
+      const msgs = `
+        ${s.err ? `<div class="msg er" role="alert" style="margin:0 0 12px"><b>Action Required:</b> ${E(s.err)}</div>` : ''}
+        ${s.ok ? `<div class="msg su" role="status" style="margin:0 0 12px"><b>&#10003; Submitted:</b> Request logged for ${E(s.office)}.</div>` : ''}
+      `;
+      const submitBtn = `<button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-simple-submit" aria-busy="${busy ? 'true' : 'false'}" ${dis}>${busy ? 'Submitting&hellip;' : 'Submit Request'}</button>`;
+      const resetBtn = `<button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-simple-reset" ${dis}>Reset Fields</button>`;
+
+      if (isInline) {
+        return `
+          <div class="pat-form-head"><div><h4 style="margin:0;font-size:14px">Quick Studio Request</h4><p class="pat-hint" style="margin:2px 0 0"><span class="pat-req">*</span> Required</p></div><span class="bdg bd-inf pat-form-badge">${label}</span></div>
+          ${msgs}
+          <div class="pat-form-inline">${fTitle}${fEmail}${fOffice}<div class="pat-form-inline-act">${submitBtn}</div></div>
+        `;
+      }
+
+      const body = `
+        ${msgs}
+        <div class="${twoCol ? 'pat-form-grid2' : 'pat-form-stack'}">${fTitle}${fEmail}${fOffice}${fBrief}${fUrgent}</div>
+      `;
+
+      if (isModal) {
+        return `
+          <div class="pat-form-scrim">
+            <div class="pat-form-dialog" role="dialog" aria-modal="true" aria-label="Studio Project Request">
+              <div class="pat-form-dialog-head">
+                <div><h4 style="margin:0;font-size:15px">Studio Project Request</h4><p class="pat-hint" style="margin:2px 0 0"><span class="pat-req">*</span> Indicates required field</p></div>
+                <button type="button" class="mb v-ghost pat-form-btn" style="padding:0 8px" data-pat-act="form-simple-close" aria-label="Close dialog" ${busy ? 'disabled' : ''}>&#10005;</button>
+              </div>
+              <div class="pat-form-dialog-body">${body}</div>
+              <div class="pat-form-dialog-foot">
+                <button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-simple-close" ${busy ? 'disabled' : ''}>${s.ok ? 'Close' : 'Cancel'}</button>
+                ${s.ok ? '' : submitBtn}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       return `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:12px">
-          <div>
-            <h4 style="margin:0;font-size:16px">Studio Project Request</h4>
-            <p class="pat-hint" style="margin:2px 0 0"><span class="pat-req">*</span> Indicates required field</p>
-          </div>
-          <span class="bdg bd-inf" style="font-size:10px">${twoCol ? '2-Column' : 'Single Column'}</span>
+        <div class="pat-form-head">
+          <div><h4 style="margin:0;font-size:16px">Studio Project Request</h4><p class="pat-hint" style="margin:2px 0 0"><span class="pat-req">*</span> Indicates required field</p></div>
+          <span class="bdg bd-inf pat-form-badge">${label}</span>
         </div>
-        ${s.err ? `<div class="msg er" role="alert" style="margin-bottom:12px"><b>Action Required:</b> ${E(s.err)}</div>` : ''}
-        ${s.ok ? `<div class="msg su" role="status" style="margin-bottom:12px"><b>&#10003; Submitted:</b> Request logged for ${E(s.office)}.</div>` : ''}
-        <div class="${gridCls}" style="display:${twoCol?'grid':'flex'};flex-direction:column;gap:12px;margin-bottom:12px">
-          <div>
-            <label class="pat-lbl">Request Title <span class="pat-req">*</span></label>
-            <input type="text" class="pat-ctrl ${ctx.focCls} ${s.err&&!s.title.trim()?'is-error':''}" data-pat-field="title" value="${E(s.title)}" placeholder="e.g. Q4 Accessibility Audit" ${ctx.disAttr} aria-required="true">
-          </div>
-          <div>
-            <label class="pat-lbl">Requester Email <span class="pat-req">*</span></label>
-            <input type="email" class="pat-ctrl ${s.err&&!s.email.includes('@')?'is-error':''}" data-pat-field="email" value="${E(s.email)}" placeholder="name@ideo.com" ${ctx.disAttr} aria-required="true">
-          </div>
-          <div>
-            <label class="pat-lbl">Primary Studio Office</label>
-            <select class="pat-ctrl" data-pat-field="office" data-pat-change="1" ${ctx.disAttr}>
-              ${['San Francisco Studio', 'London Studio', 'Tokyo Studio', 'Munich Studio'].map(o => `<option ${s.office===o?'selected':''}>${o}</option>`).join('')}
-            </select>
-          </div>
-          <div>
-            <label class="pat-lbl">Project Context</label>
-            <textarea class="pat-ctrl" data-pat-field="brief" placeholder="Scope and desired deliverables..." ${ctx.disAttr}>${E(s.brief)}</textarea>
-          </div>
-        </div>
-        <label class="ck2" style="font-size:12px;margin-bottom:14px">
-          <input type="checkbox" data-pat-field="urgent" data-pat-change="1" ${s.urgent?'checked':''} ${ctx.disAttr}> Priority executive review requested
-        </label>
-        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--color-border-subtle)">
-          <button class="mb v-secondary" style="--mb-h:36px" data-pat-act="form-simple-reset" ${ctx.disAttr}>Reset Fields</button>
-          <button class="mb v-primary" style="--mb-h:36px" data-pat-act="form-simple-submit" ${ctx.disAttr||s.loading?'disabled':''}>${s.loading?'Submitting...':'Submit Request'}</button>
-        </div>
+        ${body}
+        <div class="pat-form-actions">${resetBtn}${submitBtn}</div>
       `;
     },
 
     'form-multistep'(pat, s, ctx) {
       const isVert = /Vertical/i.test(ctx.variant);
       const isPill = /Pill/i.test(ctx.variant);
+      const isPage = /Full-Page/i.test(ctx.variant);
       const pct = Math.round((s.step / 3) * 100);
-      const steps = ['1. Scope', '2. Team & Budget', '3. Review'];
-      const stepperHtml = isPill ? `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <span class="bdg bd-inf">Phase ${s.step} of 3: ${steps[s.step-1].slice(3)}</span>
-          <span class="m" style="font-size:12px">${pct}% complete</span>
-        </div>
-      ` : `
-        <nav aria-label="Wizard Progress" class="${isVert?'':'pat-stepper'}" style="${isVert?'display:flex;flex-direction:column;gap:6px;':''}">
-          ${steps.map((lbl, idx) => {
-            const num = idx + 1;
-            const cls = s.step > num || s.ok ? 'is-done' : s.step === num ? 'is-active' : '';
-            return `<button type="button" class="pat-step-pill ${cls}" data-pat-act="form-ms-jump" data-step="${num}" aria-current="${s.step===num?'step':'false'}" ${ctx.disAttr}><span>${s.step>num||s.ok?'&#10003;':num}</span><span>${lbl.slice(3)}</span></button>`;
-          }).join('')}
-        </nav>
-      `;
+      const steps = [['Scope', 'Name and practice area'], ['Team & Budget', 'Staffing and funding'], ['Review', 'Check and submit']];
+      const stepBtns = (withDesc) => steps.map((st, idx) => {
+        const num = idx + 1;
+        const done = s.step > num || s.ok;
+        const cls = done ? 'is-done' : s.step === num ? 'is-active' : '';
+        return `<button type="button" class="pat-step-pill ${cls}" data-pat-act="form-ms-jump" data-step="${num}" aria-current="${s.step === num ? 'step' : 'false'}" ${ctx.disAttr}><span>${done ? '&#10003;' : num}</span><span>${st[0]}${withDesc ? `<small class="pat-ms-desc">${st[1]}</small>` : ''}</span></button>`;
+      }).join('');
+      const stepperHtml = isPill
+        ? `<div class="pat-ms-pillbar"><span class="bdg bd-inf">Phase ${s.step} of 3: ${steps[s.step - 1][0]}</span><span class="m" style="font-size:12px">${pct}% complete</span></div>`
+        : `<nav aria-label="Wizard progress" class="pat-ms-steps ${isVert || isPage ? 'is-vert' : ''}">${stepBtns(isVert || isPage)}</nav>`;
 
       const stepBody = s.step === 1 ? `
         <div style="display:flex;flex-direction:column;gap:10px">
           <div>
             <label class="pat-lbl">Initiative Name <span class="pat-req">*</span></label>
-            <input type="text" class="pat-ctrl ${ctx.focCls} ${s.err&&!s.scopeName.trim()?'is-error':''}" data-pat-field="scopeName" value="${E(s.scopeName)}" placeholder="Required initiative title" ${ctx.disAttr}>
+            <input type="text" class="pat-ctrl ${ctx.focCls} ${s.err && !s.scopeName.trim() ? 'is-error' : ''}" data-pat-field="scopeName" value="${E(s.scopeName)}" placeholder="Required initiative title" ${ctx.disAttr}>
           </div>
           <div class="pat-grid-2">
-            <div>
-              <label class="pat-lbl">Practice Area</label>
-              <select class="pat-ctrl" data-pat-field="category" data-pat-change="1" ${ctx.disAttr}>
-                ${['Digital Health', 'Circular Economy', 'Mobility & Robotics', 'Financial Systems'].map(x => `<option ${s.category===x?'selected':''}>${x}</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="pat-lbl">Client Partner</label>
-              <input type="text" class="pat-ctrl" data-pat-field="sponsor" value="${E(s.sponsor)}" ${ctx.disAttr}>
-            </div>
+            <div><label class="pat-lbl">Practice Area</label><select class="pat-ctrl" data-pat-field="category" data-pat-change="1" ${ctx.disAttr}>${['Digital Health', 'Circular Economy', 'Mobility & Robotics', 'Financial Systems'].map(x => `<option ${s.category === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+            <div><label class="pat-lbl">Client Partner</label><input type="text" class="pat-ctrl" data-pat-field="sponsor" value="${E(s.sponsor)}" ${ctx.disAttr}></div>
           </div>
         </div>
       ` : s.step === 2 ? `
         <div class="pat-grid-2">
-          <div>
-            <label class="pat-lbl">Allocated Designers / Engineers</label>
-            <input type="number" min="1" max="50" class="pat-ctrl" data-pat-field="members" value="${E(s.members)}" ${ctx.disAttr}>
-          </div>
-          <div>
-            <label class="pat-lbl">Target Budget (USD) <span class="pat-req">*</span></label>
-            <input type="number" min="1000" class="pat-ctrl ${s.err&&(+s.budget<1000)?'is-error':''}" data-pat-field="budget" value="${E(s.budget)}" ${ctx.disAttr}>
-          </div>
+          <div><label class="pat-lbl">Allocated Designers / Engineers</label><input type="number" min="1" max="50" class="pat-ctrl" data-pat-field="members" value="${E(s.members)}" ${ctx.disAttr}></div>
+          <div><label class="pat-lbl">Target Budget (USD) <span class="pat-req">*</span></label><input type="number" min="1000" class="pat-ctrl ${s.err && (+s.budget < 1000) ? 'is-error' : ''}" data-pat-field="budget" value="${E(s.budget)}" ${ctx.disAttr}></div>
         </div>
       ` : `
         <div class="pat-subbox" style="font-size:13px">
-          <p style="margin:0 0 6px;font-weight:700">Ready to Launch Wizard Submission</p>
+          <p style="margin:0 0 6px;font-weight:700">Ready to launch</p>
           <p class="m" style="margin:0 0 4px"><b>Initiative:</b> ${E(s.scopeName || 'Untitled')} (${E(s.category)})</p>
           <p class="m" style="margin:0"><b>Staffing:</b> ${E(s.members)} team members &bull; <b>Budget:</b> $${E(s.budget)}</p>
         </div>
       `;
+      const msgs = `
+        ${s.err ? `<div class="msg er" role="alert" style="margin:0 0 10px">${E(s.err)}</div>` : ''}
+        ${s.ok ? `<div class="msg su" role="status" style="margin:0 0 10px">&#10003; Wizard completed. All 3 steps were saved.</div>` : ''}
+      `;
+      const nav = `
+        <button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-ms-prev" ${s.step <= 1 || ctx.disAttr || s.loading ? 'disabled' : ''}>&larr; Back</button>
+        <button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-ms-next" aria-busy="${s.loading ? 'true' : 'false'}" ${ctx.disAttr || s.loading || s.ok ? 'disabled' : ''}>${s.loading ? 'Submitting&hellip;' : s.ok ? '&#10003; Completed' : s.step >= 3 ? 'Complete Wizard' : 'Next Step &rarr;'}</button>
+      `;
+      const progress = `<div class="pat-prog-track" role="progressbar" aria-label="Wizard progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom:12px"><div class="pat-prog-fill ${s.ok ? 'is-su' : ''}" style="width:${pct}%"></div></div>`;
+
+      if (isPage) {
+        return `
+          <div class="pat-ms-page">
+            <div class="pat-ms-page-head">
+              <div style="min-width:0"><span class="ey" style="margin:0">New initiative</span><b style="display:block;font-size:15px">Launch a studio initiative</b></div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                <span class="bdg bd-inf pat-form-badge">Step ${s.step} of 3</span>
+                <button type="button" class="mb v-ghost pat-form-btn" data-pat-act="form-ms-saveexit" ${ctx.disAttr}>${s.savedExit ? '&#10003; Draft Saved' : 'Save &amp; Exit'}</button>
+              </div>
+            </div>
+            ${progress}
+            ${msgs}
+            <div class="pat-ms-cq"><div class="pat-ms-layout is-page">
+              ${stepperHtml}
+              <section class="pat-box" aria-label="Step ${s.step}: ${steps[s.step - 1][0]}">
+                <h5 style="margin:0 0 2px;font-size:14px">${steps[s.step - 1][0]}</h5>
+                <p class="pat-hint" style="margin:0 0 10px">${steps[s.step - 1][1]}</p>
+                ${stepBody}
+              </section>
+            </div></div>
+            <div class="pat-ms-page-foot"><span class="pat-hint" style="margin:0">Progress is kept if you leave and come back.</span><div class="pat-form-actions" style="border:0;padding:0">${nav}</div></div>
+          </div>
+        `;
+      }
 
       return `
-        <div class="pat-prog-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom:12px">
-          <div class="pat-prog-fill ${s.ok?'is-su':''}" style="width:${pct}%"></div>
-        </div>
-        ${s.err ? `<div class="msg er" role="alert" style="margin-bottom:10px">${E(s.err)}</div>` : ''}
-        ${s.ok ? `<div class="msg su" role="status" style="margin-bottom:10px">&#10003; Multi-step onboarding completed and persisted across 3 steps.</div>` : ''}
-        <div class="${isVert?'pat-split-sidebar':''}" style="${isVert?'display:grid;grid-template-columns:165px minmax(0,1fr);gap:14px;align-items:start':''}">
+        ${progress}
+        ${msgs}
+        <div class="pat-ms-cq"><div class="pat-ms-layout ${isVert ? 'is-vert' : ''}">
           ${stepperHtml}
           <div class="pat-box">${stepBody}</div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--color-border-subtle)">
-          <button class="mb v-secondary" style="--mb-h:34px" data-pat-act="form-ms-prev" ${s.step<=1||ctx.disAttr?'disabled':''}>&larr; Back</button>
-          <button class="mb v-primary" style="--mb-h:34px" data-pat-act="form-ms-next" ${ctx.disAttr||s.loading?'disabled':''}>${s.loading?'Submitting...':s.step>=3?'Complete Wizard':'Next Step &rarr;'}</button>
-        </div>
+        </div></div>
+        <div class="pat-form-actions" style="justify-content:space-between">${nav}</div>
       `;
     },
 
@@ -44467,7 +44583,9 @@ const PAT_FORMS = {
     },
 
     'form-searchselect'(pat, s, ctx) {
-      const isMulti = /Multi-Tag/i.test(ctx.variant);
+      const isPanel = /Filter Panel/i.test(ctx.variant);
+      const isMulti = /Multi-Tag/i.test(ctx.variant) || isPanel;
+      if (isPanel) s.open = true;
       const q = s.query.trim().toLowerCase();
       const pool = PAT_FORMS.SEARCH_POOL.concat(s.customItems);
       const matches = q ? pool.filter(item => item.toLowerCase().includes(q)) : pool;
@@ -44481,7 +44599,7 @@ const PAT_FORMS = {
       return `
         <div style="margin-bottom:8px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-            <label class="pat-lbl" style="margin:0">${isMulti?'Assigned Studio Reviewers (Multi-Tag)':'Primary Project Lead (Combobox)'}</label>
+            <label class="pat-lbl" style="margin:0">${isPanel?'Filter Reviewers (Inline Panel)':isMulti?'Assigned Studio Reviewers (Multi-Tag)':'Primary Project Lead (Combobox)'}</label>
             <span class="m" style="font-size:11px">${s.selected.length} selected</span>
           </div>
           ${s.selected.length ? `
@@ -44496,16 +44614,16 @@ const PAT_FORMS = {
           ` : ''}
           <div style="display:flex;gap:6px">
             <input type="text" role="combobox" aria-expanded="${s.open}" class="pat-ctrl ${ctx.focCls}" data-pat-field="ssQuery" value="${E(s.query)}" placeholder="Type to filter practitioners (e.g. London, Ana, Tokyo)..." ${ctx.disAttr}>
-            <button class="mb v-secondary" style="--mb-h:38px" data-pat-act="form-ss-toggle" ${ctx.disAttr}>${s.open?'Close':'Browse'}</button>
+            ${isPanel ? '' : `<button class="mb v-secondary" style="--mb-h:38px" data-pat-act="form-ss-toggle" ${ctx.disAttr}>${s.open?'Close':'Browse'}</button>`}
           </div>
         </div>
-        ${s.open && !ctx.isDis ? `
-          <div class="pat-listbox" role="listbox">
+        ${s.open && (!ctx.isDis || isPanel) ? `
+          <div class="pat-listbox ${isPanel ? 'is-panel' : ''}" role="listbox" aria-multiselectable="${isMulti}">
             ${matches.length ? matches.map(opt => {
               const isSel = s.selected.includes(opt);
               return `
-                <button type="button" class="pat-lb-opt ${isSel?'is-sel':''}" role="option" aria-selected="${isSel}" data-pat-act="form-ss-pick" data-val="${E(opt)}">
-                  <span>${hl(opt)}</span>
+                <button type="button" class="pat-lb-opt ${isSel?'is-sel':''}" role="option" aria-selected="${isSel}" data-pat-act="form-ss-pick" data-val="${E(opt)}" ${ctx.disAttr}>
+                  <span>${isPanel ? `<span class="pat-lb-check" aria-hidden="true">${isSel ? '&#10003;' : ''}</span>` : ''}${hl(opt)}</span>
                   <span style="font-size:11px;font-weight:600;color:${isSel?'var(--color-action-primary)':'var(--color-text-secondary)'}">${isSel?'&#10003; Selected':'Select'}</span>
                 </button>
               `;
@@ -44695,101 +44813,277 @@ const PAT_FORMS = {
     },
 
     'form-unsaved'(pat, s, ctx) {
+      const isBanner = /Sticky Top Warning Banner/i.test(ctx.variant);
+      const isDrawer = /Drawer/i.test(ctx.variant);
       const dirtyCount = (s.siteTitle !== s.baseTitle ? 1 : 0) + (s.ownerEmail !== s.baseOwner ? 1 : 0);
       const isDirty = dirtyCount > 0 || s.dirty;
-      return `
+      const n = Math.max(1, dirtyCount);
+      const btns = (full) => `
+        <button type="button" class="mb v-secondary pat-form-btn pat-form-danger" data-pat-act="form-unsaved-discard">Discard Changes</button>
+        <button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-unsaved-stay">Keep Editing</button>
+        <button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-unsaved-save">Save &amp; Leave</button>
+      `;
+      const top = `
         <div class="pat-subbox" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-          <button type="button" class="mb v-secondary" style="--mb-h:30px;font-size:12px" data-pat-act="form-unsaved-nav" ${ctx.disAttr}>&larr; Back to Projects</button>
-          <span class="bdg ${isDirty?'bd-wa':'bd-su'}" style="font-size:10px">${isDirty?`&#9679; ${Math.max(1, dirtyCount)} Modified (Exit Armed)`:'&#10003; Clean State (Safe to Exit)'}</span>
+          <button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-unsaved-nav" ${ctx.disAttr}>&larr; Back to Projects</button>
+          <span class="bdg ${isDirty ? 'bd-wa' : 'bd-su'} pat-form-badge">${isDirty ? `&#9679; ${n} unsaved change${n > 1 ? 's' : ''}` : '&#10003; All changes saved'}</span>
         </div>
-        ${s.bannerMsg ? `<div class="msg inf" role="status" style="margin-bottom:10px">${E(s.bannerMsg)}</div>` : ''}
+      `;
+      const fields = `
         <div class="pat-grid-2" style="margin-bottom:12px">
-          <div><label class="pat-lbl">Workspace Title</label><input type="text" class="pat-ctrl ${ctx.focCls} ${s.siteTitle!==s.baseTitle?'is-focused':''}" data-pat-field="usTitle" value="${E(s.siteTitle)}" ${ctx.disAttr}></div>
+          <div><label class="pat-lbl">Workspace Title</label><input type="text" class="pat-ctrl ${ctx.focCls}" data-pat-field="usTitle" value="${E(s.siteTitle)}" ${ctx.disAttr}></div>
           <div><label class="pat-lbl">Admin Owner Email</label><input type="email" class="pat-ctrl" data-pat-field="usOwner" value="${E(s.ownerEmail)}" ${ctx.disAttr}></div>
         </div>
-        ${s.guardOpen ? `
-          <div class="pat-box" role="alertdialog" aria-modal="true" style="border:2px solid var(--color-border-warning);background:var(--color-surface-warning)">
-            <b style="color:var(--color-text-warning);font-size:14px;display:block;margin-bottom:4px">&#9888; Unsaved Changes Will Be Lost</b>
-            <p class="m" style="margin:0 0 12px;font-size:12px">You modified ${Math.max(1, dirtyCount)} workspace setting${dirtyCount>1?'s':''}. Navigating away discards unpersisted edits.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="mb v-secondary" style="--mb-h:32px;font-size:12px;color:var(--color-text-error)" data-pat-act="form-unsaved-discard">Discard Changes</button>
-              <button type="button" class="mb v-secondary" style="--mb-h:32px;font-size:12px" data-pat-act="form-unsaved-stay">Keep Editing</button>
-              <button type="button" class="mb v-primary" style="--mb-h:32px;font-size:12px" data-pat-act="form-unsaved-save">Save &amp; Leave</button>
-            </div>
+      `;
+      const note = s.bannerMsg ? `<div class="msg inf" role="status" style="margin:0 0 10px">${E(s.bannerMsg)}</div>` : '';
+      const hint = s.guardOpen ? '' : `<p class="pat-hint" style="margin:0">Change a field, then press <b>&larr; Back to Projects</b> to see the guard.</p>`;
+      const guardTitle = `&#9888; Leave without saving?`;
+      const guardText = `You changed ${n} workspace setting${n > 1 ? 's' : ''}. Leaving now discards ${n > 1 ? 'them' : 'it'}.`;
+
+      if (isBanner) {
+        const banner = isDirty ? `
+          <div class="pat-us-banner ${s.guardOpen ? 'is-armed' : ''}" role="${s.guardOpen ? 'alertdialog' : 'status'}" aria-live="polite">
+            <div style="flex:1 1 160px;min-width:0"><b style="display:block;font-size:13px">${s.guardOpen ? guardTitle : `&#9679; ${n} unsaved change${n > 1 ? 's' : ''}`}</b><span style="font-size:12px;color:var(--color-text-primary)">${s.guardOpen ? guardText : 'Save before leaving this page.'}</span></div>
+            <div class="pat-fb-actions">${s.guardOpen ? btns() : `<button type="button" class="mb v-secondary pat-form-btn pat-form-danger" data-pat-act="form-unsaved-discard">Discard</button><button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-unsaved-save">Save</button>`}</div>
           </div>
-        ` : `<p class="pat-hint">Modify any field above then click <b>&larr; Back to Projects</b> to trigger the Navigation Guard dialog.</p>`}
+        ` : '';
+        return `${banner}${top}${note}${fields}${hint}`;
+      }
+
+      if (isDrawer) {
+        return `
+          <div class="pat-us-stage">
+            ${top}${note}${fields}${hint}
+            ${s.guardOpen ? `
+              <div class="pat-us-drawer" role="alertdialog" aria-modal="true" aria-label="Unsaved changes">
+                <span class="pat-us-handle" aria-hidden="true"></span>
+                <b style="display:block;font-size:14px;color:var(--color-text-warning);margin-bottom:2px">${guardTitle}</b>
+                <p class="m" style="margin:0 0 10px;font-size:12px">${guardText}</p>
+                <div class="pat-us-drawer-btns">${btns()}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="pat-us-stage ${s.guardOpen ? 'has-overlay' : ''}">
+          ${top}${note}${fields}${hint}
+          ${s.guardOpen ? `
+            <div class="pat-us-overlay">
+              <div class="pat-modal-card" role="alertdialog" aria-modal="true" aria-label="Unsaved changes" style="border-top:3px solid var(--color-border-warning)">
+                <b style="display:block;font-size:14px;color:var(--color-text-warning);margin-bottom:4px">${guardTitle}</b>
+                <p class="m" style="margin:0 0 12px;font-size:12px">${guardText}</p>
+                <div class="pat-fb-actions" style="justify-content:flex-end">${btns()}</div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
       `;
     },
 
     'form-submission'(pat, s, ctx) {
+      const isBar = /Footer Recovery Bar/i.test(ctx.variant);
+      const isModal = /Modal/i.test(ctx.variant);
       const busy = s.phase === 'loading' || s.phase === 'retrying';
+      const dis = ctx.disAttr || (busy ? 'disabled' : '');
+      const simFail = `
+        <label class="ck2" style="font-size:12px;font-weight:600;margin:0">
+          <input type="checkbox" data-pat-field="subSimFail" data-pat-change="1" ${s.simFail ? 'checked' : ''} ${dis}> Simulate a 503 error on next submit
+        </label>
+      `;
+      const fields = `
+        <div class="pat-grid-2" style="margin-bottom:12px">
+          <div><label class="pat-lbl">Purchase Request Title</label><input type="text" class="pat-ctrl" data-pat-field="subName" value="${E(s.reqName)}" ${dis}></div>
+          <div><label class="pat-lbl">Authorized Amount</label><input type="text" class="pat-ctrl" data-pat-field="subAmount" value="${E(s.amount)}" ${dis}></div>
+        </div>
+      `;
+      const sendLabel = s.phase === 'retrying' ? 'Retrying&hellip;' : s.phase === 'loading' ? 'Submitting (Locked)&hellip;' : 'Submit Request';
+      const spinner = `<span class="pat-form-spin" aria-hidden="true"></span>`;
+
+      if (isBar) {
+        const status = s.phase === 'error'
+          ? `<span class="pat-sub-status is-er" role="alert">&#10005; ${E(s.errCode || 'HTTP 503')} <button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-sub-retry">Retry</button></span>`
+          : s.phase === 'success'
+            ? `<span class="pat-sub-status is-su" role="status">&#10003; Submitted &middot; Receipt <code>#${E(s.receiptId || 'MELD-2026-409')}</code></span>`
+            : busy
+              ? `<span class="pat-sub-status" role="status">${spinner}${s.phase === 'retrying' ? 'Retrying with your saved inputs&hellip;' : 'Sending&hellip; the form is locked to prevent double submits.'}</span>`
+              : `<span class="pat-sub-status" style="color:var(--color-text-secondary)">Ready to submit</span>`;
+        return `
+          <div style="margin-bottom:10px">${simFail}</div>
+          ${fields}
+          <div class="pat-sub-bar ${s.phase === 'error' ? 'is-er' : s.phase === 'success' ? 'is-su' : ''}">
+            ${status}
+            <div class="pat-fb-actions">
+              ${s.phase === 'success' ? `<button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-sub-reset">New Request</button>` : `<button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-sub-send" aria-busy="${busy}" ${dis || (s.phase === 'error' ? 'disabled' : '')}>${sendLabel}</button>`}
+            </div>
+          </div>
+        `;
+      }
+
+      if (isModal) {
+        const open = s.confirmOpen || s.phase !== 'ready';
+        const modalBody = s.phase === 'error' ? `
+            <div class="msg er" role="alert" style="margin:0 0 12px"><b style="display:block;margin-bottom:4px">&#10005; Submission failed. Your inputs are kept.</b><span style="font-size:12px">${E(s.errCode)}</span></div>
+            <div class="pat-fb-actions" style="justify-content:flex-end"><button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-sub-close">Back to Form</button><button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-sub-retry">Retry Now</button></div>
+          ` : s.phase === 'success' ? `
+            <div class="msg su" role="status" style="margin:0 0 12px"><b>&#10003; Submitted.</b> Receipt <code>#${E(s.receiptId || 'MELD-2026-409')}</code></div>
+            <div class="pat-fb-actions" style="justify-content:flex-end"><button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-sub-reset">Done</button></div>
+          ` : busy ? `
+            <p style="margin:0 0 12px;font-size:12px;display:flex;align-items:center;gap:8px" role="status">${spinner}${s.phase === 'retrying' ? 'Retrying with your saved inputs&hellip;' : 'Submitting. Please keep this window open.'}</p>
+            <div class="pat-fb-actions" style="justify-content:flex-end"><button type="button" class="mb v-primary pat-form-btn" disabled>${sendLabel}</button></div>
+          ` : `
+            <dl class="pat-fb-meta" style="margin:0 0 12px"><div><dt>Request</dt><dd>${E(s.reqName || 'Untitled')}</dd></div><div><dt>Amount</dt><dd>${E(s.amount || '—')}</dd></div></dl>
+            <div class="pat-fb-actions" style="justify-content:flex-end"><button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-sub-close">Cancel</button><button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-sub-send">Confirm &amp; Submit</button></div>
+          `;
+        return `
+          <div class="pat-us-stage ${open ? 'has-overlay' : ''}">
+            <div style="margin-bottom:10px">${simFail}</div>
+            ${fields}
+            <div class="pat-form-actions"><button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-sub-reset" ${dis}>Reset</button><button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-sub-confirm" ${dis}>Review &amp; Submit&hellip;</button></div>
+            ${open ? `
+              <div class="pat-us-overlay">
+                <div class="pat-modal-card" role="dialog" aria-modal="true" aria-label="Confirm purchase request" aria-busy="${busy}">
+                  <b style="display:block;font-size:14px;margin-bottom:8px">${s.phase === 'success' ? 'Request submitted' : s.phase === 'error' ? 'Could not submit' : 'Submit this purchase request?'}</b>
+                  ${modalBody}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
       return `
         <div class="pat-subbox" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-          <label class="ck2" style="font-size:12px;font-weight:600;margin:0">
-            <input type="checkbox" data-pat-field="subSimFail" data-pat-change="1" ${s.simFail?'checked':''} ${ctx.disAttr||busy?'disabled':''}> Simulate 503 Server Error on next submit
-          </label>
-          <span class="bdg ${s.phase==='success'?'bd-su':s.phase==='error'?'bd-er':'bd-inf'}" style="font-size:10px">${s.phase.toUpperCase()}</span>
+          ${simFail}
+          <span class="bdg ${s.phase === 'success' ? 'bd-su' : s.phase === 'error' ? 'bd-er' : 'bd-inf'} pat-form-badge">${s.phase.toUpperCase()}</span>
         </div>
         ${s.phase === 'error' ? `
-          <div class="msg er" role="alert" style="margin-bottom:12px">
-            <b style="display:block;margin-bottom:4px">&#10005; Submission Failed (Inputs Preserved)</b>
+          <div class="msg er" role="alert" style="margin:0 0 12px">
+            <b style="display:block;margin-bottom:4px">&#10005; Submission failed. Your inputs are kept.</b>
             <p style="margin:0 0 8px;font-size:12px">${E(s.errCode)}</p>
-            <button type="button" class="mb v-primary" style="--mb-h:30px;font-size:12px" data-pat-act="form-sub-retry">Retry Submission Now</button>
+            <button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-sub-retry">Retry Submission Now</button>
           </div>
         ` : s.phase === 'success' ? `
-          <div class="msg su" role="status" style="margin-bottom:12px">
-            <b>&#10003; Confirmed:</b> Trace Receipt <code>#${E(s.receiptId || 'MELD-2026-409')}</code> generated (local lifecycle demo).
-          </div>
-        ` : ''}
-        <div class="pat-grid-2" style="margin-bottom:14px">
-          <div><label class="pat-lbl">Purchase Request Title</label><input type="text" class="pat-ctrl" data-pat-field="subName" value="${E(s.reqName)}" ${ctx.disAttr||busy?'disabled':''}></div>
-          <div><label class="pat-lbl">Authorized Amount</label><input type="text" class="pat-ctrl" data-pat-field="subAmount" value="${E(s.amount)}" ${ctx.disAttr||busy?'disabled':''}></div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px">
-          <button type="button" class="mb v-secondary" style="--mb-h:36px" data-pat-act="form-sub-reset" ${ctx.disAttr||busy?'disabled':''}>Reset</button>
-          <button type="button" class="mb v-primary" style="--mb-h:36px" data-pat-act="form-sub-send" aria-busy="${busy}" ${ctx.disAttr||busy?'disabled':''}>${s.phase==='retrying'?'Retrying...':s.phase==='loading'?'Submitting (Locked)...':'Submit Request'}</button>
+          <div class="msg su" role="status" style="margin:0 0 12px"><b>&#10003; Confirmed:</b> Receipt <code>#${E(s.receiptId || 'MELD-2026-409')}</code> generated.</div>
+        ` : busy ? `<div class="msg inf" role="status" style="margin:0 0 12px;display:flex;align-items:center;gap:8px">${spinner}${s.phase === 'retrying' ? 'Retrying with your saved inputs&hellip;' : 'Submitting. The form is locked to prevent double submits.'}</div>` : ''}
+        ${fields}
+        <div class="pat-form-actions">
+          <button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-sub-reset" ${dis}>Reset</button>
+          <button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-sub-send" aria-busy="${busy}" ${dis}>${sendLabel}</button>
         </div>
       `;
     },
 
     'form-bulkentry'(pat, s, ctx) {
-      const invalidRows = s.rows.filter(r => !r.code.trim() || !(parseInt(r.hours, 10) > 0)).length;
+      const isDense = /Dense Matrix/i.test(ctx.variant);
+      const isPage = /Full-Page/i.test(ctx.variant);
+      const rowErr = r => ({ c: !r.code.trim(), h: !(parseInt(r.hours, 10) > 0) });
+      const invalidRows = s.rows.filter(r => { const e = rowErr(r); return e.c || e.h; }).length;
       const validRows = s.rows.length - invalidRows;
+      const totalHours = s.rows.reduce((a, r) => a + (parseInt(r.hours, 10) > 0 ? parseInt(r.hours, 10) : 0), 0);
       const busy = s.batchPhase === 'loading';
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px">
-          <span style="font-size:13px;font-weight:700">Batch Deliverable Estimator (${s.rows.length} Rows)</span>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px" data-pat-act="form-be-add" ${ctx.disAttr||busy?'disabled':''}>+ Add Row</button>
-            <button type="button" class="mb v-ghost" style="--mb-h:28px;font-size:11px" data-pat-act="form-be-sample" ${ctx.disAttr||busy?'disabled':''}>Load Sample</button>
+      const dis = ctx.disAttr || (busy ? 'disabled' : '');
+      const msgs = `
+        ${busy ? `<div class="msg inf" role="status" style="margin:0 0 10px;display:flex;align-items:center;gap:8px"><span class="pat-form-spin" aria-hidden="true"></span>Submitting ${validRows} valid rows as one batch&hellip;</div>` : ''}
+        ${s.batchPhase === 'success' ? `<div class="msg su" role="status" style="margin:0 0 10px">&#10003; Committed ${s.committed != null ? s.committed : validRows} rows in one batch.</div>` : ''}
+        ${invalidRows > 0 && !isPage ? `<div class="msg er" role="alert" style="margin:0 0 10px">&#9888; ${invalidRows} row${invalidRows > 1 ? 's have' : ' has'} a blank Component ID or Hours &le; 0. Fix the highlighted cells.</div>` : ''}
+      `;
+      const submitBtn = `<button type="button" class="mb v-primary pat-form-btn" data-pat-act="form-be-submit" aria-busy="${busy}" ${dis || validRows === 0 ? 'disabled' : ''}>${busy ? 'Submitting Batch&hellip;' : 'Submit ' + validRows + ' Valid Row' + (validRows === 1 ? '' : 's')}</button>`;
+      const addBtn = `<button type="button" class="mb v-secondary pat-form-btn" data-pat-act="form-be-add" ${dis}>+ Add Row</button>`;
+      const sampleBtn = `<button type="button" class="mb v-ghost pat-form-btn" data-pat-act="form-be-sample" ${dis}>${isPage ? 'Discard Changes' : 'Load Sample'}</button>`;
+      const empty = cols => `<tr><td colspan="${cols}" style="text-align:center;padding:18px" class="m">Grid empty. Use <b>+ Add Row</b> or <b>Load Sample</b>.</td></tr>`;
+
+      if (isDense) {
+        return `
+          <div class="pat-be-toolbar">
+            <span style="font-size:12px;font-weight:700">Batch Estimator <span class="m" style="font-weight:500">&middot; ${s.rows.length} rows &middot; ${validRows} valid &middot; ${invalidRows} error${invalidRows === 1 ? '' : 's'}</span></span>
+            <div class="pat-fb-actions">${addBtn}${sampleBtn}</div>
           </div>
-        </div>
-        ${busy ? `<div class="msg inf" role="status" style="margin-bottom:10px">Submitting ${validRows} validated rows in atomic batch...</div>` : ''}
-        ${s.batchPhase==='success' ? `<div class="msg su" role="status" style="margin-bottom:10px">&#10003; Committed ${validRows} valid rows in atomic batch.</div>` : ''}
-        ${invalidRows > 0 ? `<div class="msg er" role="alert" style="margin-bottom:10px">&#9888; ${invalidRows} row(s) have blank Component ID or Hours &le; 0. Fix highlighted cells.</div>` : ''}
+          ${msgs}
+          <div class="pat-table-wrap" style="margin-bottom:8px">
+            <table class="pat-table pat-be-dense">
+              <colgroup><col style="width:24px"><col><col><col style="width:54px"><col style="width:18px"><col style="width:26px"></colgroup>
+              <thead><tr><th>#</th><th>ID *</th><th>Owner</th><th>Hrs *</th><th><span class="pat-sr">Status</span></th><th><span class="pat-sr">Delete</span></th></tr></thead>
+              <tbody>
+                ${s.rows.length ? s.rows.map((r, i) => {
+                  const e = rowErr(r);
+                  return `<tr class="${e.c || e.h ? 'is-err' : ''}">
+                    <td class="pat-be-num">${i + 1}</td>
+                    <td><input type="text" aria-label="Row ${i + 1} Component ID" class="pat-ctrl ${e.c ? 'is-error' : (ctx.isFocused && i === 0 ? 'is-focused' : '')}" data-pat-field="beCode" data-pat-row-idx="${i}" value="${E(r.code)}" ${dis}></td>
+                    <td><input type="text" aria-label="Row ${i + 1} Owner" class="pat-ctrl" data-pat-field="beOwner" data-pat-row-idx="${i}" value="${E(r.owner)}" ${dis}></td>
+                    <td><input type="number" aria-label="Row ${i + 1} Hours" class="pat-ctrl ${e.h ? 'is-error' : ''}" data-pat-field="beHours" data-pat-row-idx="${i}" value="${E(r.hours)}" ${dis}></td>
+                    <td><span class="pat-be-dot ${e.c || e.h ? 'is-er' : 'is-su'}" role="img" aria-label="${e.c || e.h ? 'Error' : 'Valid'}"></span></td>
+                    <td><button type="button" class="pat-be-del" data-pat-act="form-be-del" data-idx="${i}" aria-label="Delete row ${i + 1}" ${dis}>&#10005;</button></td>
+                  </tr>`;
+                }).join('') : empty(6)}
+              </tbody>
+            </table>
+          </div>
+          <div class="pat-be-toolbar" style="margin:0">
+            <span class="pat-hint" style="margin:0">Tab moves across cells &middot; ${totalHours} h total</span>
+            ${submitBtn}
+          </div>
+        `;
+      }
+
+      const table = `
         <div class="pat-table-wrap" style="margin-bottom:12px">
           <table class="pat-table">
-            <thead><tr><th>Component ID *</th><th>Owner</th><th>Hours (&gt;0) *</th><th>Status</th><th></th></tr></thead>
+            <thead><tr><th>Component ID *</th><th>Owner</th><th>Hours (&gt;0) *</th><th>Status</th><th><span class="pat-sr">Delete</span></th></tr></thead>
             <tbody>
               ${s.rows.length ? s.rows.map((r, i) => {
-                const cErr = !r.code.trim();
-                const hErr = !(parseInt(r.hours, 10) > 0);
+                const e = rowErr(r);
                 return `
                   <tr>
-                    <td><input type="text" aria-label="Row ${i+1} Component ID" class="pat-ctrl ${cErr?'is-error':(ctx.isFocused&&i===0?'is-focused':'')}" style="height:30px;font-size:12px" data-pat-field="beCode" data-pat-row-idx="${i}" value="${E(r.code)}" ${ctx.disAttr||busy?'disabled':''}></td>
-                    <td><input type="text" aria-label="Row ${i+1} Owner" class="pat-ctrl" style="height:30px;font-size:12px" data-pat-field="beOwner" data-pat-row-idx="${i}" value="${E(r.owner)}" ${ctx.disAttr||busy?'disabled':''}></td>
-                    <td><input type="number" aria-label="Row ${i+1} Hours" class="pat-ctrl ${hErr?'is-error':''}" style="height:30px;font-size:12px;width:82px" data-pat-field="beHours" data-pat-row-idx="${i}" value="${E(r.hours)}" ${ctx.disAttr||busy?'disabled':''}></td>
-                    <td><span class="bdg ${cErr||hErr?'bd-er':'bd-su'}" style="font-size:10px">${cErr||hErr?'Error':'Valid'}</span></td>
-                    <td><button type="button" class="mb v-ghost" style="--mb-h:28px;padding:0 6px" data-pat-act="form-be-del" data-idx="${i}" aria-label="Delete row ${i+1}" ${ctx.disAttr||busy?'disabled':''}>&#10005;</button></td>
+                    <td><input type="text" aria-label="Row ${i + 1} Component ID" class="pat-ctrl ${e.c ? 'is-error' : (ctx.isFocused && i === 0 ? 'is-focused' : '')}" style="height:30px;font-size:12px" data-pat-field="beCode" data-pat-row-idx="${i}" value="${E(r.code)}" ${dis}></td>
+                    <td><input type="text" aria-label="Row ${i + 1} Owner" class="pat-ctrl" style="height:30px;font-size:12px" data-pat-field="beOwner" data-pat-row-idx="${i}" value="${E(r.owner)}" ${dis}></td>
+                    <td><input type="number" aria-label="Row ${i + 1} Hours" class="pat-ctrl ${e.h ? 'is-error' : ''}" style="height:30px;font-size:12px;width:82px" data-pat-field="beHours" data-pat-row-idx="${i}" value="${E(r.hours)}" ${dis}></td>
+                    <td><span class="bdg ${e.c || e.h ? 'bd-er' : 'bd-su'}" style="font-size:10px">${e.c || e.h ? 'Error' : 'Valid'}</span></td>
+                    <td><button type="button" class="mb v-ghost" style="--mb-h:28px;padding:0 6px" data-pat-act="form-be-del" data-idx="${i}" aria-label="Delete row ${i + 1}" ${dis}>&#10005;</button></td>
                   </tr>
                 `;
-              }).join('') : `<tr><td colspan="5" style="text-align:center;padding:18px" class="m">Grid empty. Click <b>+ Add Row</b> or <b>Load Sample</b>.</td></tr>`}
+              }).join('') : empty(5)}
             </tbody>
           </table>
         </div>
+      `;
+
+      if (isPage) {
+        const issues = [];
+        s.rows.forEach((r, i) => { const e = rowErr(r); if (e.c) issues.push(`Row ${i + 1}: Component ID is required`); if (e.h) issues.push(`Row ${i + 1}: Hours must be more than 0`); });
+        return `
+          <div class="pat-be-page">
+            <div class="pat-be-page-head">
+              <div style="min-width:0"><span class="ey" style="margin:0">Batch workspace</span><b style="display:block;font-size:15px">Q1 Deliverable Estimates</b></div>
+              <div class="pat-fb-actions">${addBtn}${sampleBtn}</div>
+            </div>
+            <dl class="pat-fb-meta" style="margin:0 0 12px">
+              <div><dt>Rows</dt><dd>${s.rows.length}</dd></div>
+              <div><dt>Valid</dt><dd>${validRows}</dd></div>
+              <div><dt>Errors</dt><dd style="color:${invalidRows ? 'var(--color-text-error)' : 'inherit'}">${invalidRows}</dd></div>
+              <div><dt>Total hours</dt><dd>${totalHours}</dd></div>
+            </dl>
+            ${msgs}
+            <div class="pat-ms-cq"><div class="pat-be-page-body ${issues.length ? 'has-issues' : ''}">
+              ${table}
+              ${issues.length ? `<aside class="pat-be-issues" aria-label="Rows to fix"><b style="display:block;font-size:12px;margin-bottom:6px;color:var(--color-text-error)">${issues.length} issue${issues.length > 1 ? 's' : ''} to fix</b><ul>${issues.map(x => `<li>${x}</li>`).join('')}</ul><p class="pat-hint" style="margin:6px 0 0">Only valid rows are submitted.</p></aside>` : ''}
+            </div></div>
+            <div class="pat-ms-page-foot"><span class="pat-hint" style="margin:0">Changes stay in this workspace until you submit.</span>${submitBtn}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+          <span style="font-size:13px;font-weight:700">Batch Deliverable Estimator (${s.rows.length} Rows)</span>
+          <div class="pat-fb-actions">${addBtn}${sampleBtn}</div>
+        </div>
+        ${msgs}
+        ${table}
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <span class="m" style="font-size:12px">Valid: <b>${validRows}</b> &bull; Errors: <b>${invalidRows}</b></span>
-          <button type="button" class="mb v-primary" style="--mb-h:34px" data-pat-act="form-be-submit" ${ctx.disAttr||busy||validRows===0?'disabled':''}>${busy?'Submitting Batch...':'Submit '+validRows+' Valid Rows'}</button>
+          ${submitBtn}
         </div>
       `;
     }
@@ -44846,6 +45140,7 @@ const PAT_FORMS = {
     else if (f === 'beHours' && s.rows[idx]) { s.rows[idx].hours = el.value; s.batchPhase = 'ready'; }
     else return false;
     patDraw();
+    this.syncStateLabel(pat);
     return true;
   },
 
@@ -44869,6 +45164,7 @@ const PAT_FORMS = {
     else if (f === 'subSimFail') { s.simFail = el.checked; }
     else return false;
     patDraw();
+    this.syncStateLabel(pat);
     return true;
   },
 
@@ -44889,15 +45185,103 @@ const PAT_FORMS = {
     return true;
   },
 
+  // Keeps the Interaction State dropdown and status bar in step with what the preview shows
+  // after in-preview edits and actions (including async submit lifecycles).
+  deriveState(id, cur) {
+    const s = this.state[id];
+    const spec = (typeof PAT_SPEC !== 'undefined' && PAT_SPEC[id]) || {};
+    const states = spec.states || [];
+    if (!s || !states.length) return null;
+    const pick = re => states.find(x => re.test(x)) || null;
+    const hold = /Disabled|Read-only|Focused/i.test(cur || '');
+    let next = null, isBase = false;
+    if (id === 'form-simple') {
+      if (s.loading) next = pick(/Submitting/i);
+      else if (s.ok) next = pick(/Submitted/i);
+      else if (s.err) next = pick(/Validation Error/i);
+      else { next = pick(/Default/i); isBase = true; }
+    } else if (id === 'form-multistep') {
+      if (s.ok) next = pick(/Completed/i);
+      else if (s.loading) next = pick(/Submitting/i);
+      else if (s.err) next = pick(/Error/i);
+      else { next = pick(new RegExp('Step ' + s.step + ':')); isBase = true; }
+    } else if (id === 'form-submission') {
+      next = s.phase === 'loading' ? pick(/^Submitting/i) : s.phase === 'error' ? pick(/Server Error/i) : s.phase === 'retrying' ? pick(/Recovering/i) : s.phase === 'success' ? pick(/Receipt/i) : pick(/Ready/i);
+      isBase = s.phase === 'ready';
+    } else if (id === 'form-unsaved') {
+      const dirty = s.siteTitle !== s.baseTitle || s.ownerEmail !== s.baseOwner || s.dirty;
+      if (s.guardOpen) next = pick(/Guard Triggered/i);
+      else if (dirty) next = pick(/Dirty/i);
+      else if (/discarded/i.test(s.bannerMsg)) next = pick(/Discarded/i);
+      else if (/saved|committed/i.test(s.bannerMsg)) next = pick(/Saved & Clean/i);
+      else { next = pick(/Clean \(Safe/i); isBase = true; }
+    } else if (id === 'form-bulkentry') {
+      const bad = s.rows.filter(r => !r.code.trim() || !(parseInt(r.hours, 10) > 0)).length;
+      if (s.batchPhase === 'loading') next = pick(/Submitting Batch/i);
+      else if (s.batchPhase === 'success') next = pick(/Committed/i);
+      else if (!s.rows.length) next = pick(/Empty/i);
+      else if (bad) next = pick(/Partial Row Errors/i);
+      else { next = pick(/Default/i); isBase = true; }
+    } else if (id === 'form-review') {
+      if (s.ok) next = pick(/Confirmed Receipt/i);
+      else if (s.loading) next = pick(/Confirming/i);
+      else if (s.err) next = pick(/Attestation/i);
+      else if (s.editingSection) next = pick(/Inline-Edit/i);
+      else { next = pick(/Ready for Review/i); isBase = true; }
+    } else if (id === 'form-draft') {
+      if (s.err) next = pick(/Sync Error/i);
+      else if (s.dirty) next = pick(/Unsaved Edits/i);
+      else if (/Restored/i.test(s.statusText)) next = pick(/Restored/i);
+      else { next = pick(/Saved & Clean/i); isBase = true; }
+    } else if (id === 'form-fileupload') {
+      if (s.ok) next = pick(/Submitted/i);
+      else if (!s.file && s.err) next = pick(/Missing/i);
+      else if (s.file && s.file.status === 'Error') next = pick(/Oversized/i);
+      else if (s.file && s.file.prog < 100) next = pick(/Uploading/i);
+      else if (s.file) { next = pick(/File Attached/i); isBase = true; }
+    } else return null;
+    if (hold && isBase) return null;
+    return next;
+  },
+
+  syncStateLabel(pat) {
+    if (typeof PAT_M === 'undefined' || PAT_M.activePatId !== pat.id) return;
+    const next = this.deriveState(pat.id, PAT_M.st);
+    if (!next || next === PAT_M.st) return;
+    PAT_M.st = next;
+    const sel = document.getElementById('pat-ctl-st');
+    if (sel) sel.value = next;
+    if (typeof patUpdateMetaBar === 'function') patUpdateMetaBar();
+  },
+
+  // Runs fn after a short simulated network delay, unless the pattern was reset or switched meanwhile.
+  later(id, s, ms, fn) {
+    setTimeout(() => {
+      if (this.state[id] !== s) return;
+      fn();
+      if (typeof PAT_M !== 'undefined' && PAT_M.activePatId === id) { patDraw(); this.syncStateLabel({ id }); }
+    }, ms);
+  },
+
   handleClick(pat, act, btn) {
+    const handled = this.handleAction(pat, act, btn);
+    if (handled) this.syncStateLabel(pat);
+    return handled;
+  },
+
+  handleAction(pat, act, btn) {
     const id = pat.id;
     const s = this.ensure(id);
     if (act === 'form-simple-reset') { this.reset(id); patDraw(); return true; }
+    if (act === 'form-simple-close') { s.closed = true; patDraw(); return true; }
+    if (act === 'form-simple-open') { this.reset(id); patDraw(); return true; }
     if (act === 'form-simple-submit') {
-      if (!s.title.trim() || !s.email.includes('@')) { s.err = 'Please complete Title and valid studio Email.'; s.ok = false; }
-      else { s.err = ''; s.ok = true; toast('Simple Form submitted!'); }
-      patDraw(); return true;
+      if (!s.title.trim() || !s.email.includes('@')) { s.err = 'Please complete Title and valid studio Email.'; s.ok = false; patDraw(); return true; }
+      s.err = ''; s.ok = false; s.loading = true; patDraw();
+      this.later(id, s, 600, () => { s.loading = false; s.ok = true; toast('Studio request submitted'); });
+      return true;
     }
+    if (act === 'form-ms-saveexit') { s.savedExit = true; toast('Wizard progress saved at step ' + s.step); patDraw(); return true; }
     if (act === 'form-ms-jump') {
       const target = +btn.dataset.step;
       if (target <= s.step) { s.step = target; s.err = ''; patDraw(); }
@@ -44908,9 +45292,10 @@ const PAT_FORMS = {
       if (s.step === 1 && !s.scopeName.trim()) { s.err = 'Step 1 Validation: Initiative Name is required.'; patDraw(); return true; }
       if (s.step === 2 && (+s.budget < 1000)) { s.err = 'Step 2 Validation: Minimum target budget is $1,000.'; patDraw(); return true; }
       s.err = '';
-      if (s.step < 3) s.step++;
-      else { s.ok = true; toast('Multi-step wizard completed!'); }
-      patDraw(); return true;
+      if (s.step < 3) { s.step++; patDraw(); return true; }
+      s.loading = true; patDraw();
+      this.later(id, s, 600, () => { s.loading = false; s.ok = true; toast('Multi-step wizard completed'); });
+      return true;
     }
     if (act === 'form-dyn-add') { s.customFields.push({ label: 'Custom Field ' + (s.customFields.length + 1), val: '' }); patDraw(); return true; }
     if (act === 'form-dyn-del') { s.customFields.splice(+btn.dataset.idx, 1); patDraw(); return true; }
@@ -44919,8 +45304,11 @@ const PAT_FORMS = {
     if (act === 'form-ss-toggle') { s.open = !s.open; patDraw(); return true; }
     if (act === 'form-ss-pick') {
       const val = btn.dataset.val;
-      const isMulti = /Multi-Tag/i.test(PAT_M.v);
-      if (isMulti) {
+      const isPanel = /Filter Panel/i.test(PAT_M.v);
+      const isMulti = /Multi-Tag/i.test(PAT_M.v) || isPanel;
+      if (isPanel && s.selected.includes(val)) {
+        s.selected = s.selected.filter(x => x !== val);
+      } else if (isMulti) {
         if (!s.selected.includes(val)) s.selected.push(val);
       } else {
         s.selected = [val];
@@ -44934,7 +45322,7 @@ const PAT_FORMS = {
       const clean = s.query.trim();
       if (clean) {
         s.customItems.push(clean + ' (Custom)');
-        const isMulti = /Multi-Tag/i.test(PAT_M.v);
+        const isMulti = /Multi-Tag|Filter Panel/i.test(PAT_M.v);
         if (isMulti) s.selected.push(clean + ' (Custom)');
         else { s.selected = [clean + ' (Custom)']; s.open = false; }
         s.query = ''; patDraw();
@@ -44976,25 +45364,34 @@ const PAT_FORMS = {
     if (act === 'form-unsaved-discard') { s.siteTitle = s.baseTitle; s.ownerEmail = s.baseOwner; s.dirty = false; s.guardOpen = false; s.bannerMsg = 'Changes discarded and navigated away.'; patDraw(); return true; }
     if (act === 'form-unsaved-stay') { s.guardOpen = false; patDraw(); return true; }
     if (act === 'form-unsaved-save') { s.baseTitle = s.siteTitle; s.baseOwner = s.ownerEmail; s.dirty = false; s.guardOpen = false; s.bannerMsg = 'Edits saved and navigation completed.'; patDraw(); return true; }
+    if (act === 'form-sub-confirm') { s.confirmOpen = true; patDraw(); return true; }
+    if (act === 'form-sub-close') { s.confirmOpen = false; if (s.phase === 'error') s.phase = 'ready'; patDraw(); return true; }
     if (act === 'form-sub-send') {
+      if (s.phase === 'loading' || s.phase === 'retrying') return true;
       s.phase = 'loading'; patDraw();
-      setTimeout(() => {
-        if (s.simFail) { s.phase = 'error'; s.errCode = 'HTTP 503 Service Unavailable (Simulated) - User field values preserved cleanly.'; }
+      this.later(id, s, 600, () => {
+        if (s.simFail) { s.phase = 'error'; s.errCode = 'HTTP 503 Service Unavailable (simulated). Your field values are kept.'; }
         else { s.phase = 'success'; s.receiptId = 'MELD-2026-409'; }
-        patDraw();
-      }, 450);
+      });
       return true;
     }
     if (act === 'form-sub-retry') {
       s.simFail = false; s.phase = 'retrying'; patDraw();
-      setTimeout(() => { s.phase = 'success'; s.receiptId = 'MELD-2026-409-R'; toast('Submission recovered!'); patDraw(); }, 450);
+      this.later(id, s, 600, () => { s.phase = 'success'; s.receiptId = 'MELD-2026-409-R'; toast('Submission recovered'); });
       return true;
     }
     if (act === 'form-sub-reset') { this.reset(id); patDraw(); return true; }
     if (act === 'form-be-add') { s.rows.push({ code: 'CMP-10' + (s.rows.length + 1), owner: 'New Owner', hours: '8', status: 'Ready' }); patDraw(); return true; }
     if (act === 'form-be-del') { s.rows.splice(+btn.dataset.idx, 1); patDraw(); return true; }
     if (act === 'form-be-sample') { this.reset(id); patDraw(); return true; }
-    if (act === 'form-be-submit') { s.batchPhase = 'success'; toast('Batch committed cleanly!'); patDraw(); return true; }
+    if (act === 'form-be-submit') {
+      if (s.batchPhase === 'loading') return true;
+      const valid = s.rows.filter(r => r.code.trim() && parseInt(r.hours, 10) > 0).length;
+      if (!valid) return true;
+      s.batchPhase = 'loading'; patDraw();
+      this.later(id, s, 600, () => { s.batchPhase = 'success'; s.committed = valid; toast('Batch committed: ' + valid + ' rows'); });
+      return true;
+    }
     return false;
   }
 };
@@ -51499,6 +51896,12 @@ const PAT_ENGINE = {
   },
 
   wrapVariant(content, variant, pat, state, theme) {
+    if (pat && pat.ci === 2) {
+      // Forms build their own modal / full-page / dense structures, so no generic chrome
+      // (the old shell added a fake modal footer whose Cancel switched the variant).
+      const dense = /^Compact|Dense Matrix/i.test(variant);
+      return `<div class="pat-variant-standard ${dense ? 'pat-variant-compact pat-form-dense' : ''} cd" style="padding:16px;border-radius:8px;background:var(--color-surface-default)">${content}</div>`;
+    }
     if (pat && (pat.ci === 0 || pat.ci === 1 || pat.ci === 3 || pat.ci === 4 || pat.ci === 5 || pat.ci === 6 || pat.ci === 7)) {
       return `<div class="pat-variant-standard cd" style="padding:16px;border-radius:8px;background:var(--color-surface-default)">${content}</div>`;
     }
@@ -56860,6 +57263,37 @@ cdInit();
   const CHANGELOG_FALLBACK = {
     "entries":  [
                     {
+                        "id":  "forms-pattern-behavior-sync-v1128",
+                        "version":  "1.12.8",
+                        "date":  "2026-11-30",
+                        "timestamp":  "18:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Forms: variant structure, state and interaction fixes (Behavior Mismatch in Variants & States)",
+                        "summary":  "Forms patterns in the Pattern Explorer now give each variant its own real structure, keep the Interaction State dropdown in sync with in-preview actions, and run real async submit, guard and wizard flows.",
+                        "description":  "Audited all 15 Forms patterns across every variant, state and viewport. The generic modal and full-page chrome is no longer wrapped around Forms; Modal Dialog Sheet, Full-Page Wizard, Compact Dense Matrix and the other highlighted variants are now built as real structures, and in-preview actions update the state controls.",
+                        "changes":  [
+                            "In-preview actions (Submit, Next/Back, Save & Exit, guard Keep Editing/Discard/Save, Retry, batch Submit) now update the Interaction State dropdown and status bar instead of leaving them on a stale state.",
+                            "Simple Forms: Single-Column, Two-Column Paired Grid and Compact/Inline layouts are now structurally distinct; Modal Dialog Sheet is a real role=dialog that closes with X/Cancel and reopens; Submit runs an async loading-to-success flow.",
+                            "Multi-Step Forms: Vertical Sidebar Steps shows step descriptions in a sidebar; Full-Page Wizard has its own header, Step x of 3 badge, Save & Exit, sectioned body and autosave footer; the final Next submits and completes the wizard.",
+                            "Unsaved Changes: Alertdialog, Sticky Banner and Inline Drawer guards each have their own structure and all trigger, keep editing, discard and save correctly.",
+                            "Submission and Recovery: Inline Footer Recovery Bar and Modal Confirmation Lifecycle are real variants; double submit is blocked while sending; the confirmation dialog shows loading, 503 error with Retry/Back to Form, and receipt.",
+                            "Bulk Entry: Compact Dense Matrix is a fixed-layout dense table that fits without horizontal scroll down to 320px; Full-Page Batch Workspace adds stats, an issues list and its own header/footer; batch Submit runs loading to committed.",
+                            "Searchable Select: Inline Search Filter Panel is an always-open multi-select list with checkboxes and click-to-deselect.",
+                            "Dialog scrims use the same dark overlay as the rest of Meld in both themes; action buttons no longer wrap at mobile widths.",
+                            "Bumped platform version to v1.12.8."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Forms (PAT_FORMS)",
+                            "Pattern Explorer playground state sync",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.8)"
+                        ],
+                        "commitMessage":  "fix(patterns): sync forms pattern variants, states and interactions",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "repo-and-live-url-migration-v1127",
                         "version":  "1.12.7",
                         "date":  "2026-11-30",
@@ -58281,10 +58715,10 @@ cdInit();
       <!-- Floating Footer: Full Metadata in Expanded | Compact GitHub Icon in Collapsed -->
       <div class="side-footer fluent-sidebar-footer">
         <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-footer-gh-link f2-footer-expanded-only">
-          <span>Meld by IDEO &middot; v1.12.7</span>
+          <span>Meld by IDEO &middot; v1.12.8</span>
           <span class="f2-footer-ext">GitHub &#8599;</span>
         </a>
-        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.7)" aria-label="GitHub Repository">
+        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.8)" aria-label="GitHub Repository">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
       </div>
@@ -60899,7 +61333,7 @@ const html = window.MeldLogo({
           <div class="card" style="margin-top:16px;background:var(--surface-subtle);border:1px solid var(--border-default);border-radius:12px;padding:20px">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
               <div>
-                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.7</span>
+                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.8</span>
                 <h3 style="margin:6px 0 2px 0;font-size:18px">Claude &amp; Figma MCP Source of Truth</h3>
                 <p class="m" style="margin:0">Deterministic design system knowledge base for LLMs, Claude Projects, and Figma Model Context Protocol (MCP) tooling.</p>
               </div>

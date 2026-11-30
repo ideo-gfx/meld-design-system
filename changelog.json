@@ -1,6 +1,37 @@
 ﻿{
     "entries":  [
                     {
+                        "id":  "forms-pattern-behavior-sync-v1128",
+                        "version":  "1.12.8",
+                        "date":  "2026-11-30",
+                        "timestamp":  "18:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Forms: variant structure, state and interaction fixes (Behavior Mismatch in Variants & States)",
+                        "summary":  "Forms patterns in the Pattern Explorer now give each variant its own real structure, keep the Interaction State dropdown in sync with in-preview actions, and run real async submit, guard and wizard flows.",
+                        "description":  "Audited all 15 Forms patterns across every variant, state and viewport. The generic modal and full-page chrome is no longer wrapped around Forms; Modal Dialog Sheet, Full-Page Wizard, Compact Dense Matrix and the other highlighted variants are now built as real structures, and in-preview actions update the state controls.",
+                        "changes":  [
+                            "In-preview actions (Submit, Next/Back, Save & Exit, guard Keep Editing/Discard/Save, Retry, batch Submit) now update the Interaction State dropdown and status bar instead of leaving them on a stale state.",
+                            "Simple Forms: Single-Column, Two-Column Paired Grid and Compact/Inline layouts are now structurally distinct; Modal Dialog Sheet is a real role=dialog that closes with X/Cancel and reopens; Submit runs an async loading-to-success flow.",
+                            "Multi-Step Forms: Vertical Sidebar Steps shows step descriptions in a sidebar; Full-Page Wizard has its own header, Step x of 3 badge, Save & Exit, sectioned body and autosave footer; the final Next submits and completes the wizard.",
+                            "Unsaved Changes: Alertdialog, Sticky Banner and Inline Drawer guards each have their own structure and all trigger, keep editing, discard and save correctly.",
+                            "Submission and Recovery: Inline Footer Recovery Bar and Modal Confirmation Lifecycle are real variants; double submit is blocked while sending; the confirmation dialog shows loading, 503 error with Retry/Back to Form, and receipt.",
+                            "Bulk Entry: Compact Dense Matrix is a fixed-layout dense table that fits without horizontal scroll down to 320px; Full-Page Batch Workspace adds stats, an issues list and its own header/footer; batch Submit runs loading to committed.",
+                            "Searchable Select: Inline Search Filter Panel is an always-open multi-select list with checkboxes and click-to-deselect.",
+                            "Dialog scrims use the same dark overlay as the rest of Meld in both themes; action buttons no longer wrap at mobile widths.",
+                            "Bumped platform version to v1.12.8."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Forms (PAT_FORMS)",
+                            "Pattern Explorer playground state sync",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.8)"
+                        ],
+                        "commitMessage":  "fix(patterns): sync forms pattern variants, states and interactions",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "repo-and-live-url-migration-v1127",
                         "version":  "1.12.7",
                         "date":  "2026-11-30",
