@@ -1,6 +1,38 @@
 ﻿{
     "entries":  [
                     {
+                        "id":  "navigation-ia-behavior-fixes-v1129",
+                        "version":  "1.12.9",
+                        "date":  "2026-12-02",
+                        "timestamp":  "12:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Navigation & IA: variant, state and responsive behavior fixes (UXD-201)",
+                        "summary":  "Side, Nested, Master-Detail, Contextual, Responsive and Workspace navigation patterns now have distinct variants, working states synced to the State dropdown, real drawers and menus, and layouts that no longer crush at narrow preview widths.",
+                        "description":  "Variants in Navigation & IA were mostly copies with styling differences, interactions did not update the State dropdown, drawers and menus were placeholders, and split layouts collapsed into letter-per-line text inside narrow canvases because they used viewport media queries. Each pattern now renders structurally distinct variants, every interaction syncs the State control, and pattern canvases use container queries so layouts stack based on the preview width.",
+                        "changes":  [
+                            "Side navigation: grouped sidebar, expandable icon-only rail, minimal flat list, and a real slide-over drawer (role=dialog, scrim, focus handling) for the drawer state.",
+                            "Nested navigation: proper tree (role=tree, aria-level, aria-expanded, aria-selected) with arrow-key navigation, Expand/Collapse All, selection dot on collapsed branches, compact directory and breadcrumb + tree variants.",
+                            "Master-Detail: working filter with empty state and Clear Filter, compact list + inspector properties, and a mobile drill-down with Back.",
+                            "Contextual navigation: scrollable article that jumps to the active section (aria-current=location), context switch, action-strip and collapsible inline TOC variants, locked Disabled state.",
+                            "Responsive navigation: Desktop/Mobile switching with drawer, accordion sheet and bottom tab bar variants; misleading desktop toggle hidden at mobile viewports.",
+                            "Navigation between workspaces: popover switcher (menuitemradio, Escape closes and returns focus), full-width account list, org rail, read-only vs editable tenant state, create-workspace flow.",
+                            "Top navigation: inline submenu, floating popover and More-overflow variants now differ in behavior; Global and Back navigation duplicate states fixed.",
+                            "All Navigation interactions now update the State dropdown to match.",
+                            "Pattern canvases use container queries so two-column layouts stack when the preview is narrow (also fixes crushed layouts in some Auth, Data and AI patterns).",
+                            "Bumped platform version to v1.12.9."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Navigation & IA (PAT_NAV)",
+                            "Pattern preview canvas layout (.pat-canvas container queries)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.9)"
+                        ],
+                        "commitMessage":  "fix(patterns): Navigation & IA variant, state and responsive behavior (UXD-201)",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "forms-pattern-behavior-sync-v1128",
                         "version":  "1.12.8",
                         "date":  "2026-11-30",

@@ -19070,7 +19070,7 @@ body.is-landing .wrap,
 
     <a href="#changelog" class="fluent-util-btn fluent-version-badge" title="View changelog history">
       <span class="v-dot"></span>
-      <span>v1.12.8</span>
+      <span>v1.12.9</span>
     </a>
 
     <!-- Legacy compatibility handles -->
@@ -19800,7 +19800,7 @@ body.is-landing .wrap,
     <div class="f2-footer-inner">
       <div class="f2-footer-brand">
         <span class="f2-footer-mark meld-logo-mark" data-logo-variant="symbol"><svg class="meld-symbol-svg" width="22" height="23.2" viewBox="0 0 180 190" aria-hidden="true"><use href="#meld-mark-light" class="meld-mark-for-light"/><use href="#meld-mark-dark" class="meld-mark-for-dark"/></svg></span>
-        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.8</span>
+        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.9</span>
       </div>
       <div class="f2-footer-links" aria-label="Meld 11-Module Platform Index">
         <a href="#foundations">01. Foundations</a>
@@ -38995,6 +38995,140 @@ ps4.textContent = `
   /* Searchable select: inline filter panel */
   .pat-listbox.is-panel { position: static; max-height: 210px; overflow-y: auto; box-shadow: none; }
   .pat-lb-check { display: inline-flex; width: 14px; height: 14px; border: 1px solid var(--color-border-strong); border-radius: 3px; margin-right: 8px; vertical-align: -2px; align-items: center; justify-content: center; font-size: 10px; color: var(--color-action-primary); }
+  /* Navigation & IA: container-aware layouts (UXD-201) */
+  .pat-canvas { container-type: inline-size; }
+  @container (max-width: 460px) { .pat-split-2 { grid-template-columns: minmax(0, 1fr); } }
+  .pat-nv-shell { display: grid; grid-template-columns: minmax(130px, 180px) minmax(0, 1fr); gap: 10px; align-items: start; border: 1px solid var(--color-border-default); border-radius: 8px; padding: 10px; }
+  .pat-nv-shell.is-rail { grid-template-columns: 52px minmax(0, 1fr); }
+  .pat-nv-shell.is-min .pat-nv-side { background: transparent; border-right: 1px solid var(--color-border-subtle); border-radius: 0; padding: 4px 8px 4px 0; }
+  @container (max-width: 340px) { .pat-nv-shell:not(.is-rail) { grid-template-columns: minmax(0, 1fr); } }
+  .pat-nv-side { min-width: 0; }
+  .pat-nv-shead { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .pat-nv-shell.is-rail .pat-nv-shead { justify-content: center; }
+  .pat-nv-group { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+  .pat-nv-glabel { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-secondary); display: block; margin: 2px 0 3px; }
+  .pat-nv-sep { border: 0; border-top: 1px solid var(--color-border-subtle); margin: 6px 0; width: 100%; }
+  .pat-nv-lbl { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+  .pat-nv-ic { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex-shrink: 0; border-radius: 5px; background: var(--color-surface-default); border: 1px solid var(--color-border-subtle); font-size: 11px; font-weight: 700; }
+  .pat-nv-iconlink { justify-content: center; position: relative; padding: 5px; }
+  .pat-nv-iconlink .pat-nv-ic { width: 26px; height: 26px; }
+  .pat-nv-dot { position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-action-primary); }
+  .pat-nv-row .pat-nv-dot { position: static; flex-shrink: 0; }
+  .pat-nav-link.pat-nv-min { border-radius: 0 5px 5px 0; border-width: 0 0 0 3px; border-left-color: transparent; }
+  .pat-nav-link.pat-nv-min.is-active { background: transparent; border-left-color: var(--color-action-primary); }
+  .pat-nv-main { min-width: 0; padding: 12px; border-radius: 6px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); }
+  .pat-nv-frame { position: relative; overflow: hidden; border: 1px solid var(--color-border-default); border-radius: 8px; min-height: 230px; background: var(--color-surface-default); }
+  .pat-nv-frame.is-desk { min-height: 0; padding: 0; }
+  .pat-nv-frame.pat-nv-shell { padding: 10px; }
+  .pat-nv-frame > .pat-nv-main { margin: 10px; }
+  .pat-nv-frame.is-phone { display: flex; flex-direction: column; min-height: 260px; }
+  .pat-nv-frame.is-phone > .pat-nv-main { flex: 1; }
+  .pat-nv-mbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; background: var(--color-surface-subtle); border-bottom: 1px solid var(--color-border-subtle); min-height: 40px; }
+  .pat-nv-menu { --mb-h: 28px; padding: 0 8px; font-size: 12px; margin: 0 !important; white-space: nowrap; }
+  .pat-nv-scrim { position: absolute; inset: 0; background: rgba(15, 15, 14, 0.56); z-index: 2; cursor: pointer; }
+  .pat-nv-drawer { position: absolute; top: 0; bottom: 0; left: 0; width: min(78%, 240px); z-index: 3; padding: 10px; overflow-y: auto; background: var(--color-surface-default); border-right: 1px solid var(--color-border-default); box-shadow: 6px 0 24px rgba(0, 0, 0, 0.22); color: var(--color-text-primary); }
+  .pat-nv-dhead { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--color-border-subtle); }
+  .pat-nv-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 8px 10px 64px; background: var(--color-surface-default); border-top: 1px solid var(--color-border-default); border-radius: 12px 12px 0 0; box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.22); }
+  .pat-nv-handle { display: block; width: 36px; height: 4px; border-radius: 999px; background: var(--color-border-strong); margin: 0 auto 8px; }
+  .pat-nv-tabbar { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--color-border-subtle); background: var(--color-surface-subtle); }
+  .pat-nv-tab { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; border: 0; border-top: 2px solid transparent; background: none; font: 500 10px "Space Grotesk", Arial, sans-serif; color: var(--color-text-secondary); cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pat-nv-tab span { font-size: 14px; line-height: 1; }
+  .pat-nv-tab.is-active { color: var(--color-text-primary); font-weight: 700; border-top-color: var(--color-action-primary); }
+  .pat-nv-accordion { padding: 6px 10px; border-bottom: 1px solid var(--color-border-subtle); background: var(--color-surface-default); }
+  .pat-nv-acc-sub { display: flex; flex-direction: column; gap: 2px; padding: 2px 0 6px 18px; font-size: 11px; color: var(--color-text-secondary); }
+  .pat-nv-respbar { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  #p-pv .pat-nv-respbar .mb { margin: 0; }
+  /* Nested tree */
+  .pat-nv-stack { display: flex; flex-direction: column; gap: 8px; }
+  .pat-nv-tree { min-width: 0; padding: 8px; border-radius: 6px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); }
+  .pat-nv-thead { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .pat-nv-tree ul { list-style: none; margin: 0; padding: 0; }
+  .pat-nv-tree-g { position: relative; }
+  .pat-nv-tree-g.has-guides::before { content: ""; position: absolute; top: 0; bottom: 4px; left: var(--nv-guide); border-left: 1px solid var(--color-border-subtle); }
+  .pat-nv-row { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 28px; padding-top: 3px; padding-bottom: 3px; padding-right: 6px; border: 1px solid transparent; border-radius: 5px; background: none; text-align: left; color: var(--color-text-primary); font: 500 12px "Space Grotesk", Arial, sans-serif; cursor: pointer; }
+  .pat-nv-tree.is-compact .pat-nv-row { min-height: 22px; font-size: 11px; padding-top: 1px; padding-bottom: 1px; }
+  .pat-nv-row:hover { background: var(--color-surface-default); }
+  .pat-nv-row.is-sel { background: var(--color-surface-interactive); border-color: var(--color-action-primary); font-weight: 700; }
+  .pat-nv-row:focus-visible, .pat-nv-mrow:focus-visible, .pat-nv-crumb:focus-visible, .pat-nv-tab:focus-visible, .pat-nv-org:focus-visible, .pat-nv-wbtn:focus-visible, .pat-nv-popitem:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 1px; }
+  .pat-nv-tw { width: 10px; flex-shrink: 0; font-size: 10px; color: var(--color-text-secondary); }
+  .pat-nv-rl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .pat-nv-crumbs ol { list-style: none; margin: 0; padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; border-radius: 6px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); }
+  .pat-nv-crumbs li { display: inline-flex; align-items: center; gap: 4px; }
+  .pat-nv-crumbs [aria-current] { font-weight: 700; }
+  .pat-nv-crumb { border: 0; background: none; padding: 1px 2px; font: inherit; color: var(--color-text-link); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .pat-nv-status { font-size: 11px; padding: 6px 10px; border-radius: 6px; border: 1px dashed var(--color-border-subtle); overflow-wrap: anywhere; }
+  /* Master-detail */
+  .pat-nv-mlist { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .pat-nv-mlist ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .pat-nv-mlist.is-compact ul { gap: 0; border: 1px solid var(--color-border-subtle); border-radius: 6px; overflow: hidden; }
+  .pat-nv-filter { height: 30px !important; font-size: 12px !important; padding: 3px 8px !important; }
+  .pat-nv-mrow { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 9px; border: 1px solid var(--color-border-subtle); border-radius: 6px; background: var(--color-surface-default); text-align: left; color: var(--color-text-primary); font: 500 12px "Space Grotesk", Arial, sans-serif; cursor: pointer; }
+  .pat-nv-mlist.is-compact .pat-nv-mrow { border-width: 0 0 1px; border-radius: 0; padding: 5px 8px; font-size: 11px; }
+  .pat-nv-mlist.is-compact li:last-child .pat-nv-mrow { border-bottom: 0; }
+  .pat-nv-mrow code { font-size: 10px; color: var(--color-text-secondary); }
+  .pat-nv-mrow.is-sel { background: var(--color-surface-interactive); border-color: var(--color-action-primary); }
+  .pat-nv-mlist.is-compact .pat-nv-mrow.is-sel { box-shadow: inset 3px 0 0 var(--color-action-primary); border-color: var(--color-border-subtle); }
+  .pat-nv-split-wide { grid-template-columns: minmax(150px, 190px) minmax(0, 1fr); }
+  @container (max-width: 460px) { .pat-split-2.pat-nv-split-wide { grid-template-columns: minmax(0, 1fr); } }
+  .pat-nv-props { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--color-border-subtle); font-size: 11px; }
+  .pat-nv-props dt { color: var(--color-text-secondary); }
+  .pat-nv-props dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .pat-nv-props .bdg { white-space: normal; }
+  .pat-nv-phone { max-width: 360px; margin: 0 auto; }
+  .pat-nv-empty { text-align: center; padding: 16px; border: 1px dashed var(--color-border-subtle); border-radius: 6px; }
+  /* Contextual */
+  .pat-nv-seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--color-border-default); border-radius: 999px; background: var(--color-surface-subtle); }
+  .pat-nv-segb { border: 1px solid transparent; background: none; padding: 3px 11px; border-radius: 999px; font: 600 11px "Space Grotesk", Arial, sans-serif; color: var(--color-text-secondary); cursor: pointer; }
+  .pat-nv-segb.on { background: var(--color-surface-default); border-color: var(--color-border-strong); color: var(--color-text-primary); }
+  .pat-nv-segb:disabled, .pat-nv-chip:disabled, .pat-nv-textlink:disabled, .pat-nv-toc-h:disabled { opacity: 0.55; cursor: not-allowed; }
+  .pat-nv-railgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, 170px); gap: 10px; align-items: start; }
+  @container (max-width: 400px) { .pat-nv-railgrid { grid-template-columns: minmax(0, 1fr); } .pat-nv-railgrid .pat-nv-jumprail { order: -1; } }
+  .pat-nv-article { position: relative; max-height: 230px; overflow-y: auto; padding: 12px; border-radius: 8px; border: 1px solid var(--color-border-default); background: var(--color-surface-default); scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { .pat-nv-article { scroll-behavior: auto; } }
+  .pat-nv-sec { padding: 8px 10px; margin: 0 -10px 4px; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; }
+  .pat-nv-sec.is-active { border-left-color: var(--color-action-primary); background: var(--color-surface-subtle); }
+  .pat-nv-sec h5 { margin: 0 0 4px; font-size: 12px; }
+  .pat-nv-sec p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--color-text-secondary); min-height: 60px; }
+  .pat-nv-jumprail { position: sticky; top: 0; min-width: 0; padding: 8px; border-radius: 6px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); display: flex; flex-direction: column; gap: 2px; }
+  .pat-nv-related { display: flex; flex-direction: column; gap: 2px; }
+  .pat-nv-textlink { border: 0; background: none; padding: 2px 0; text-align: left; font: 500 11px "Space Grotesk", Arial, sans-serif; color: var(--color-text-link); cursor: pointer; }
+  .pat-nv-textlink.is-active { font-weight: 700; color: var(--color-text-primary); }
+  .pat-nv-strip { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; padding: 8px 10px; border-radius: 8px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); }
+  .pat-nv-strip-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pat-nv-strip-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  #p-pv .pat-nv-strip-acts .mb { margin: 0; }
+  .pat-nv-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pat-nv-chip { flex-shrink: 0; border: 1px solid var(--color-border-default); background: var(--color-surface-default); border-radius: 999px; padding: 3px 10px; font: 600 11px "Space Grotesk", Arial, sans-serif; color: var(--color-text-primary); cursor: pointer; white-space: nowrap; }
+  .pat-nv-chip.is-active { border-color: var(--color-action-primary); background: var(--color-surface-interactive); }
+  .pat-nv-toc { margin-bottom: 8px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--color-border-subtle); background: var(--color-surface-subtle); }
+  .pat-nv-toc-h { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: none; padding: 2px 0; font: 700 11px "Space Grotesk", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-primary); cursor: pointer; }
+  .pat-nv-toc ol { margin: 4px 0 0; padding-left: 18px; font-size: 11px; }
+  /* Workspace switcher */
+  .pat-nv-av { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 6px; background: var(--color-surface-interactive); border: 1px solid var(--color-border-default); color: var(--color-text-primary); font: 700 10px "Space Grotesk", Arial, sans-serif; }
+  .pat-nv-av.is-big { width: 32px; height: 32px; font-size: 12px; }
+  .pat-nv-whead { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; padding: 6px 8px; border-radius: 8px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); }
+  .pat-nv-wbtn { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-width: 0; padding: 4px 8px; border: 1px solid var(--color-border-default); border-radius: 6px; background: var(--color-surface-default); color: var(--color-text-primary); font: 500 12px "Space Grotesk", Arial, sans-serif; cursor: pointer; }
+  .pat-nv-pop { position: absolute; top: calc(100% + 4px); left: 8px; z-index: 5; width: min(270px, calc(100% - 16px)); padding: 6px; border-radius: 8px; background: var(--color-surface-default); border: 1px solid var(--color-border-default); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22); color: var(--color-text-primary); }
+  .pat-nv-pop.is-top { top: calc(100% + 2px); left: 8px; width: 190px; max-width: calc(100% - 16px); }
+  .pat-nv-popitem { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px; border: 1px solid transparent; border-radius: 6px; background: none; text-align: left; color: var(--color-text-primary); font: 500 12px "Space Grotesk", Arial, sans-serif; cursor: pointer; }
+  .pat-nv-popitem:hover { background: var(--color-surface-subtle); }
+  .pat-nv-popitem.is-cur { background: var(--color-surface-interactive); border-color: var(--color-action-primary); }
+  .pat-nv-create { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  #p-pv .pat-nv-create .mb, #p-pv .pat-nv-wlist .mb, #p-pv .pat-nv-wsum .mb, #p-pv .pat-nv-pop .mb { margin: 0; }
+  .pat-nv-wlist { padding: 10px; border-radius: 8px; border: 1px solid var(--color-border-default); background: var(--color-surface-default); }
+  .pat-nv-wlist ul { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .pat-nv-wcard { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--color-border-subtle); background: var(--color-surface-subtle); }
+  .pat-nv-wcard.is-cur { border-color: var(--color-action-primary); background: var(--color-surface-interactive); }
+  .pat-nv-wsum { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--color-border-default); background: var(--color-surface-default); }
+  .pat-nv-orgshell { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .pat-nv-orgshell.is-open { grid-template-columns: minmax(120px, 160px) minmax(0, 1fr); }
+  @container (max-width: 360px) { .pat-nv-orgshell.is-open { grid-template-columns: minmax(0, 1fr); } }
+  .pat-nv-orgrail { display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 8px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); }
+  .pat-nv-org { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 3px; border: 2px solid transparent; border-radius: 8px; background: none; color: var(--color-text-primary); font: 500 11px "Space Grotesk", Arial, sans-serif; cursor: pointer; }
+  .pat-nv-orgshell.is-open .pat-nv-org { justify-content: flex-start; }
+  .pat-nv-org.is-cur { border-color: var(--color-action-primary); }
+  .pat-nv-org.is-tog { font-size: 12px; color: var(--color-text-secondary); }
+  .pat-nv-orgname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pat-skel-clamp { height: 56px; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 `;
 document.head.append(ps4);
@@ -47499,14 +47633,14 @@ const PAT_NAV = {
   defaults(id) {
     const map = {
       'nav-global': { route: 'Projects', userMenu: false, drawerOpen: false },
-      'nav-side': { activeLink: 'Design Tokens', collapsed: false, drawerOpen: false },
+      'nav-side': { activeLink: 'Design Tokens', collapsed: false, railOpen: false, drawerOpen: false },
       'nav-top': { activeLink: 'Overview', subOpen: false, moreOpen: false },
       'nav-breadcrumb': { path: ['Meld Portal', 'Patterns', 'Navigation & IA', 'Breadcrumbs'], popOpen: false },
       'nav-tabs': { activeTab: 0 },
       'nav-nested': { expanded: ['root', 'patterns'], selected: 'pat-forms' },
-      'nav-masterdetail': { items: [{ id: 'N1', t: 'Global Semantic Tokens', c: 'Color & Typography roles shared across Light and Dark surfaces.' }, { id: 'N2', t: 'Focus Ring Standards', c: 'Minimum 3px focus outline with 2px offset achieving >= 3:1 contrast.' }, { id: 'N3', t: 'Dark Surface Hierarchy', c: 'Page #0B0B0A -> Card #121210 -> Subtle #1E1E1B -> Elevated #242422.' }], activeId: 'N1', mobileDetail: false, filterEmpty: false },
+      'nav-masterdetail': { items: [{ id: 'N1', t: 'Global Semantic Tokens', c: 'Color & Typography roles shared across Light and Dark surfaces.', owner: 'Design Systems', updated: 'Nov 28', status: 'Stable' }, { id: 'N2', t: 'Focus Ring Standards', c: 'Minimum 3px focus outline with 2px offset achieving >= 3:1 contrast.', owner: 'Accessibility', updated: 'Nov 21', status: 'Stable' }, { id: 'N3', t: 'Dark Surface Hierarchy', c: 'Page #0B0B0A -> Card #121210 -> Subtle #1E1E1B -> Elevated #242422.', owner: 'Design Systems', updated: 'Nov 30', status: 'Review' }], activeId: 'N1', mobileDetail: false, q: '' },
       'nav-step': { step: 2, linearLock: false, maxVisited: 2, doneAll: false },
-      'nav-contextual': { mode: 'tokens', activeAnchor: 'Typography Scale' },
+      'nav-contextual': { mode: 'tokens', activeAnchor: 'Typography Scale', tocOpen: true },
       'nav-search': { query: 'Toast', cat: 'All', navigatedTo: '' },
       'nav-cmd': { open: true, query: '', hiIdx: 0, lastExec: '' },
       'nav-back': { view: 'detail', filterCtx: 'Healthcare + Active', scrollRow: 14, atRoot: false },
@@ -47578,7 +47712,7 @@ const PAT_NAV = {
     } else if (id === 'nav-masterdetail') {
       if (/Item 3/i.test(st)) s.activeId = 'N3';
       else if (/Drill-In/i.test(st)) { s.activeId = 'N2'; s.mobileDetail = true; }
-      else if (/Empty/i.test(st)) s.filterEmpty = true;
+      else if (/Empty/i.test(st)) s.q = 'Motion';
     } else if (id === 'nav-step') {
       if (/Step 1/i.test(st)) { s.step = 1; s.maxVisited = 1; }
       else if (/All 4/i.test(st)) { s.step = 4; s.maxVisited = 4; s.doneAll = true; }
@@ -47615,6 +47749,7 @@ const PAT_NAV = {
     if (pat.id === 'nav-search' && k === 'nsQ') { s.query = el.value; s.navigatedTo = ''; patDraw(); return true; }
     if (pat.id === 'nav-cmd' && k === 'cmdQ') { s.query = el.value; s.hiIdx = 0; patDraw(); return true; }
     if (pat.id === 'nav-workspace' && k === 'wsNewName') { s.newWsName = el.value; patDraw(); return true; }
+    if (pat.id === 'nav-masterdetail' && k === 'nmdQ') { s.q = el.value; s.mobileDetail = false; patDraw(); this.syncStateLabel(pat); return true; }
     return false;
   },
 
@@ -47628,6 +47763,21 @@ const PAT_NAV = {
         s.activeTab = (s.activeTab + delta + 3) % 3;
         patDraw(); return true;
       }
+    }
+    if (id === 'nav-nested' && e.target.classList && e.target.classList.contains('pat-nv-row')) {
+      const k = e.target.dataset.node;
+      const rows = [...e.target.closest('[role="tree"]').querySelectorAll('.pat-nv-row')];
+      const i = rows.indexOf(e.target);
+      const focusNode = n => { const el = e.target.closest('.th') ? e.target.closest('.th').querySelector(`.pat-nv-row[data-node="${n}"]`) : null; if (el) el.focus(); };
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const nx = rows[i + (e.key === 'ArrowDown' ? 1 : -1)]; if (nx) nx.focus(); return true; }
+      const isBranch = e.target.dataset.patAct === 'ntree-tog';
+      if (e.key === 'ArrowRight' && isBranch && !s.expanded.includes(k)) { e.preventDefault(); s.expanded = [...s.expanded, k]; patDraw(); this.syncStateLabel(pat); focusNode(k); return true; }
+      if (e.key === 'ArrowLeft' && isBranch && s.expanded.includes(k)) { e.preventDefault(); s.expanded = s.expanded.filter(x => x !== k); patDraw(); this.syncStateLabel(pat); focusNode(k); return true; }
+      if (e.key === 'ArrowLeft') { const par = this.nestedPath(this.nestedTree(), k); if (par && par.length > 1) { e.preventDefault(); focusNode(par[par.length - 2].id); return true; } }
+    }
+    if (id === 'nav-workspace' && e.key === 'Escape' && s.open && /Popover/i.test(PAT_M.v || '')) {
+      e.preventDefault(); s.open = false; s.creating = false; patDraw(); this.syncStateLabel(pat);
+      const b = document.querySelector('#p-pv .pat-nv-wbtn'); if (b) b.focus(); return true;
     }
     if (id === 'nav-cmd' && e.target.dataset && e.target.dataset.patField === 'cmdQ') {
       const cmds = this.cmdItems().filter(c => c.label.toLowerCase().includes((s.query || '').toLowerCase()));
@@ -47651,6 +47801,12 @@ const PAT_NAV = {
   },
 
   handleClick(pat, act, btn) {
+    const handled = this.handleAction(pat, act, btn);
+    if (handled) this.syncStateLabel(pat);
+    return handled;
+  },
+
+  handleAction(pat, act, btn) {
     const id = pat.id;
     const s = this.ensure(id);
     if (id === 'nav-global') {
@@ -47659,13 +47815,15 @@ const PAT_NAV = {
       if (act === 'ng-drawer') { s.drawerOpen = !s.drawerOpen; patDraw(); return true; }
     }
     if (id === 'nav-side') {
-      if (act === 'ns-link') { s.activeLink = btn.dataset.link; patDraw(); return true; }
-      if (act === 'ns-collapse') { s.collapsed = !s.collapsed; patDraw(); return true; }
+      if (act === 'ns-link') { s.activeLink = btn.dataset.link; s.drawerOpen = false; patDraw(); return true; }
+      if (act === 'ns-collapse') { if (/Icon-Only/i.test(PAT_M.v || '')) s.railOpen = !s.railOpen; else s.collapsed = !s.collapsed; patDraw(); return true; }
+      if (act === 'ns-drawer') { s.drawerOpen = !s.drawerOpen; patDraw(); if (s.drawerOpen) { const f = document.querySelector('#p-pv .pat-nv-drawer .pat-nav-link.is-active'); if (f) f.focus(); } else { const m = document.querySelector('#p-pv .pat-nv-menu'); if (m) m.focus(); } return true; }
     }
     if (id === 'nav-top') {
       if (act === 'nt-link') { s.activeLink = btn.dataset.link; s.subOpen = false; s.moreOpen = false; patDraw(); return true; }
       if (act === 'nt-sub') { s.subOpen = !s.subOpen; s.moreOpen = false; patDraw(); return true; }
       if (act === 'nt-more') { s.moreOpen = !s.moreOpen; s.subOpen = false; patDraw(); return true; }
+      if (act === 'nt-item') { s.subOpen = false; s.moreOpen = false; toast('Opened: ' + btn.dataset.item); patDraw(); return true; }
     }
     if (id === 'nav-breadcrumb') {
       if (act === 'nb-go') { const idx = +btn.dataset.idx; s.path = s.path.slice(0, idx + 1); s.popOpen = false; patDraw(); return true; }
@@ -47678,13 +47836,18 @@ const PAT_NAV = {
     if (id === 'nav-nested') {
       if (act === 'ntree-tog') { const k = btn.dataset.node; s.expanded = s.expanded.includes(k) ? s.expanded.filter(x => x !== k) : [...s.expanded, k]; patDraw(); return true; }
       if (act === 'ntree-sel') { s.selected = btn.dataset.node; patDraw(); return true; }
-      if (act === 'ntree-all') { s.expanded = s.expanded.length >= 3 ? [] : ['root', 'patterns', 'navgroup', 'tokens']; patDraw(); return true; }
+      if (act === 'ntree-all') { s.expanded = s.expanded.length >= 4 ? [] : ['root', 'patterns', 'navgroup', 'tokens']; patDraw(); return true; }
+      if (act === 'ntree-reveal') {
+        const k = btn.dataset.node; const trail = this.nestedPath(this.nestedTree(), k) || [];
+        trail.forEach(n => { if (n.kids && !s.expanded.includes(n.id)) s.expanded.push(n.id); });
+        s.selected = k; patDraw(); return true;
+      }
     }
     if (id === 'nav-masterdetail') {
-      if (act === 'nmd-pick') { s.activeId = btn.dataset.row; s.mobileDetail = true; patDraw(); return true; }
+      if (act === 'nmd-pick') { s.activeId = btn.dataset.row; s.mobileDetail = /Mobile Drill-Down/i.test(PAT_M.v || ''); patDraw(); return true; }
       if (act === 'nmd-back') { s.mobileDetail = false; patDraw(); return true; }
-      if (act === 'nmd-step') { const idx = s.items.findIndex(x => x.id === s.activeId); const nxt = (idx + (+btn.dataset.delta) + s.items.length) % s.items.length; s.activeId = s.items[nxt].id; patDraw(); return true; }
-      if (act === 'nmd-reset') { s.filterEmpty = false; patDraw(); return true; }
+      if (act === 'nmd-step') { const q = (s.q || '').trim().toLowerCase(); const list = s.items.filter(it => !q || it.t.toLowerCase().includes(q) || it.id.toLowerCase().includes(q)); if (!list.length) return true; const idx = Math.max(0, list.findIndex(x => x.id === s.activeId)); const nxt = (idx + (+btn.dataset.delta) + list.length) % list.length; s.activeId = list[nxt].id; patDraw(); return true; }
+      if (act === 'nmd-reset') { s.q = ''; patDraw(); return true; }
     }
     if (id === 'nav-step') {
       if (act === 'nst-next') { if (s.step < 4) { s.step++; s.maxVisited = Math.max(s.maxVisited, s.step); if (s.step === 4) s.doneAll = true; } patDraw(); return true; }
@@ -47695,6 +47858,8 @@ const PAT_NAV = {
     if (id === 'nav-contextual') {
       if (act === 'nc-anchor') { s.activeAnchor = btn.dataset.anchor; patDraw(); return true; }
       if (act === 'nc-mode') { s.mode = btn.dataset.mode; s.activeAnchor = s.mode === 'tokens' ? 'Typography Scale' : 'Pipeline Gates'; patDraw(); return true; }
+      if (act === 'nc-toc') { s.tocOpen = s.tocOpen === false; patDraw(); return true; }
+      if (act === 'nc-related') { toast('Opened: ' + btn.dataset.label); return true; }
     }
     if (id === 'nav-search') {
       if (act === 'ns-cat') { s.cat = btn.dataset.cat; patDraw(); return true; }
@@ -47712,13 +47877,15 @@ const PAT_NAV = {
     }
     if (id === 'nav-resp') {
       if (act === 'nr-mode') { s.forceMobile = !s.forceMobile; s.drawerOpen = false; patDraw(); return true; }
+      if (act === 'nr-route' && btn.dataset.route) { s.route = btn.dataset.route; if (!/Top Header/i.test(PAT_M.v || '')) s.drawerOpen = false; patDraw(); return true; }
       if (act === 'nr-drawer') { s.drawerOpen = !s.drawerOpen; patDraw(); return true; }
       if (act === 'nr-route') { s.route = btn.dataset.route; s.drawerOpen = false; patDraw(); return true; }
     }
     if (id === 'nav-workspace') {
-      if (act === 'nws-tog') { s.open = !s.open; s.creating = false; patDraw(); return true; }
+      if (act === 'nws-tog') { s.open = !s.open; s.creating = false; patDraw(); const f = document.querySelector(s.open ? '#p-pv .pat-nv-popitem.is-cur, #p-pv .pat-nv-wcard .mb, #p-pv .pat-nv-org.is-tog' : '#p-pv .pat-nv-wbtn, #p-pv .pat-nv-wsum .mb, #p-pv .pat-nv-org.is-tog'); if (f) f.focus(); return true; }
+      if (act === 'nws-edit') { toast('Editing tokens in ' + s.activeWs); return true; }
       if (act === 'nws-pick') { s.activeWs = btn.dataset.ws; s.open = false; s.creating = false; toast('Switched workspace: ' + s.activeWs); patDraw(); return true; }
-      if (act === 'nws-add-form') { s.creating = !s.creating; patDraw(); return true; }
+      if (act === 'nws-add-form') { s.creating = !s.creating; if (s.creating && !/Org Rail/i.test(PAT_M.v || '')) s.open = true; patDraw(); if (s.creating) { const f = document.querySelector('#p-pv [data-pat-field="wsNewName"]'); if (f) f.focus(); } return true; }
       if (act === 'nws-create') {
         const nm = (s.newWsName || '').trim() || ('Client Workspace #' + (s.workspaces.length + 1));
         s.workspaces.push({ name: nm, plan: 'Pro', role: 'Admin', members: 1 });
@@ -47729,10 +47896,126 @@ const PAT_NAV = {
     return false;
   },
 
+  nestedTree() {
+    return [{ id: 'root', l: 'Meld System', d: 'Meld System', kids: [
+      { id: 'patterns', l: '02. Patterns', b: '125', d: 'Patterns Library', kids: [
+        { id: 'pat-forms', l: 'Forms (15)', d: 'Forms Directory (15 Patterns)' },
+        { id: 'navgroup', l: 'Navigation & IA', d: 'Navigation & IA (14 Patterns)', kids: [{ id: 'nav-nested-spec', l: 'Nested Tree Spec', d: '3rd-Tier Specification' }] }
+      ] },
+      { id: 'tokens', l: '01. Foundations', d: 'Foundations', kids: [{ id: 'tok-color', l: 'Color Matrix', d: 'Semantic Color Matrix' }] }
+    ] }];
+  },
+
+  nestedPath(nodes, id, trail = []) {
+    for (const n of nodes) {
+      const t = [...trail, n];
+      if (n.id === id) return t;
+      if (n.kids) { const r = this.nestedPath(n.kids, id, t); if (r) return r; }
+    }
+    return null;
+  },
+
+  contextDoc(mode) {
+    return mode === 'ops' ? {
+      title: 'Deployment Release Runbook',
+      actions: ['Trigger Staging Deploy', 'Inspect Commit Diff'],
+      sections: [
+        { a: 'Pipeline Gates', body: 'Every release passes lint, visual regression and the WCAG 2.2 AA contrast audit before it can be promoted to staging.' },
+        { a: 'Rollback Policy', body: 'A failed health check reverts to the last green build within five minutes and posts the reason in the release channel.' },
+        { a: 'Approval History', body: 'Two reviewers sign off on each production push. Their approvals and comments stay attached to the release record.' }
+      ]
+    } : {
+      title: 'Semantic Architecture Reference',
+      actions: ['Download tokens.json', 'Open Contrast Checker'],
+      sections: [
+        { a: 'Typography Scale', body: 'Space Grotesk on a 1.25 ratio from 12px captions to 40px display headings, with line heights between 1.2 and 1.5.' },
+        { a: 'Contrast Matrix', body: 'Body text meets 4.5:1 and large text 3:1 against every surface token in both Light and Dark themes.' },
+        { a: 'Dark Mode Bindings', body: 'Each semantic token maps to a dark value, so components switch themes without overrides of their own.' }
+      ]
+    };
+  },
+
+  // Keeps the active section of Contextual Navigation in view inside its own scroll area.
+  scrollContext(anchor) {
+    document.querySelectorAll('#p-pv [data-nc-scroll]').forEach(a => {
+      const sec = [...a.querySelectorAll('[data-nc-sec]')].find(x => x.dataset.ncSec === anchor);
+      if (sec) a.scrollTop = Math.max(0, sec.offsetTop - 6);
+    });
+  },
+
+  // Maps the live pattern state back to its Interaction State label so in-preview actions keep the dropdown in sync.
+  deriveState(id, cur) {
+    const st = (PAT_SPEC[id] && PAT_SPEC[id].states) || [];
+    const pick = re => st.find(x => re.test(x)) || null;
+    const s = this.state[id];
+    if (!s || /Disabled/i.test(cur || '')) return null;
+    const v = PAT_M.v || '';
+    if (id === 'nav-top') {
+      if (s.subOpen) return pick(/Submenu Open/i);
+      if (s.moreOpen) return pick(/More Overflow Open/i);
+      if (s.activeLink === 'Directory') return pick(/Directory/i);
+      if (s.activeLink === 'Overview') return pick(/Overview/i);
+      return null;
+    }
+    if (id === 'nav-side') {
+      if (s.drawerOpen) return pick(/Mobile Drawer/i);
+      if (s.collapsed && !/Icon-Only/i.test(v)) return pick(/Collapsed/i);
+      if (s.activeLink === 'Analytics') return pick(/Analytics/i);
+      if (s.activeLink === 'Design Tokens') return pick(/Design Tokens/i);
+      return null;
+    }
+    if (id === 'nav-nested') {
+      if (!s.expanded.length) return pick(/All Branches Collapsed/i);
+      if (s.expanded.length >= 4) return pick(/Expand All/i);
+      if (s.selected === 'nav-nested-spec') return pick(/3rd-Tier/i);
+      if (s.expanded.includes('patterns')) return pick(/Branch Expanded/i);
+      return null;
+    }
+    if (id === 'nav-masterdetail') {
+      const q = (s.q || '').trim().toLowerCase();
+      if (q && !s.items.some(it => it.t.toLowerCase().includes(q) || it.id.toLowerCase().includes(q))) return pick(/Empty/i);
+      if (s.mobileDetail && /Mobile Drill-Down/i.test(v)) return pick(/Drill-In/i);
+      if (s.activeId === 'N1') return pick(/Item 1/i);
+      if (s.activeId === 'N3') return pick(/Item 3/i);
+      return null;
+    }
+    if (id === 'nav-contextual') {
+      if (s.mode === 'ops') return pick(/Release Ops/i);
+      if (s.activeAnchor === 'Contrast Matrix') return pick(/Jumped/i);
+      if (s.activeAnchor === 'Typography Scale') return pick(/Token Context/i);
+      return null;
+    }
+    if (id === 'nav-resp') {
+      const mob = s.forceMobile || PAT_M.vp === '390px' || PAT_M.vp === '320px';
+      if (!mob) return pick(/Desktop Mode/i);
+      if (s.drawerOpen) return pick(/Drawer Open/i);
+      if (s.route !== 'Patterns') return pick(/Route Switched/i);
+      return pick(/Mobile Bar/i);
+    }
+    if (id === 'nav-workspace') {
+      if (s.creating) return pick(/Create/i);
+      if (s.open) return pick(/Switcher Open/i);
+      if (s.activeWs === 'Mayo Health Studio') return pick(/Mayo/i);
+      return pick(/Closed/i);
+    }
+    return null;
+  },
+
+  syncStateLabel(pat) {
+    if (typeof PAT_M === 'undefined' || PAT_M.activePatId !== pat.id) return;
+    const next = this.deriveState(pat.id, PAT_M.st);
+    if (!next || next === PAT_M.st) return;
+    PAT_M.st = next;
+    const sel = document.getElementById('pat-ctl-st');
+    if (sel) sel.value = next;
+    if (typeof patUpdateMetaBar === 'function') patUpdateMetaBar();
+  },
+
   render(pat, variant, state, theme) {
     const isDis = /Disabled/i.test(state);
     const fn = this.renderers[pat.id];
     if (!fn) return null;
+    if (pat.id === 'nav-contextual' && typeof setTimeout !== 'undefined') { const a = this.ensure(pat.id).activeAnchor; setTimeout(() => this.scrollContext(a), 0); }
     return fn.call(this, pat, this.ensure(pat.id), { variant, state, theme, isDis, disAttr: isDis ? 'disabled' : '' });
   },
 
@@ -47764,63 +48047,94 @@ const PAT_NAV = {
           ${s.userMenu ? `<div class="pat-subbox" style="border-radius:0;border-bottom:1px solid var(--color-border-subtle);padding:8px 12px;font-size:12px;display:flex;justify-content:space-between"><span>Signed in as <b>Ana Kapoor (Admin)</b></span><span>Profile &middot; Sign Out</span></div>` : ''}
           <div style="padding:14px;background:var(--color-surface-default)">
             <b style="font-size:14px">${E(s.route)} Workspace</b>
-            <p class="pat-hint" style="margin:4px 0 0">Active top-level product route loaded cleanly inside global application shell.</p>
+            <p class="pat-hint" style="margin:4px 0 0">${ctx.isDis ? 'Navigation is unavailable during scheduled maintenance. Links return when the session resumes.' : 'Active top-level product route loaded cleanly inside global application shell.'}</p>
           </div>
         </div>
       `;
     },
 
     'nav-side'(pat, s, ctx) {
-      const iconOnly = s.collapsed || /Icon-Only/i.test(ctx.variant);
+      const isRailV = /Icon-Only/i.test(ctx.variant);
       const isMin = /Minimal/i.test(ctx.variant);
+      const iconOnly = isRailV ? !s.railOpen : s.collapsed;
+      const isMobVp = PAT_M.vp === '390px' || PAT_M.vp === '320px';
       const groups = [
         { g: 'Core Library', items: [{ n: 'Design Tokens', b: '124', ic: 'T' }, { n: 'Patterns Index', b: '125', ic: 'P' }] },
         { g: 'Operations', items: [{ n: 'Analytics', b: '3', ic: 'A' }, { n: 'Audit History', b: '', ic: 'H' }] }
       ];
-      return `
-        <div class="${iconOnly?'':'pat-split-2'}" style="${iconOnly?'display:grid;grid-template-columns:64px 1fr;gap:10px':''};border:1px solid var(--color-border-default);border-radius:8px;overflow:hidden;padding:10px">
-          <aside aria-label="Primary sidebar" class="pat-side-nav" style="${isMin?'border-right:1px solid var(--color-border-subtle);background:transparent;padding-right:8px':'padding:8px'}">
-            <div style="display:flex;justify-content:${iconOnly?'center':'space-between'};align-items:center;margin-bottom:8px">
-              ${iconOnly ? '' : '<b style="font-size:12px">Workspace Nav</b>'}
-              <button type="button" class="mb v-ghost" style="--mb-h:24px;padding:0 6px;font-size:11px" aria-expanded="${!iconOnly}" data-pat-act="ns-collapse" title="Toggle rail width">${iconOnly?'&rarr;':'&larr;'}</button>
+      const groupOf = n => (groups.find(g => g.items.some(it => it.n === n)) || groups[0]).g;
+      const link = (it, full) => {
+        const act = s.activeLink === it.n;
+        const cur = act ? 'aria-current="page"' : '';
+        if (!full) return `<button type="button" class="pat-nav-link pat-nv-iconlink ${act ? 'is-active' : ''}" ${cur} data-pat-act="ns-link" data-link="${it.n}" aria-label="${it.n}" title="${it.n}"><span class="pat-nv-ic" aria-hidden="true">${it.ic}</span>${it.b ? `<span class="pat-nv-dot" aria-hidden="true"></span>` : ''}</button>`;
+        return `<button type="button" class="pat-nav-link ${isMin ? 'pat-nv-min' : ''} ${act ? 'is-active' : ''}" ${cur} data-pat-act="ns-link" data-link="${it.n}"><span class="pat-nv-lbl">${isMin ? '' : `<span class="pat-nv-ic" aria-hidden="true">${it.ic}</span>`}${it.n}</span>${!isMin && it.b ? `<span class="bdg bd-inf" style="font-size:9px">${it.b}</span>` : ''}</button>`;
+      };
+      const linksHtml = full => groups.map((grp, gi) => `
+        <div class="pat-nv-group">
+          ${!full ? (gi ? '<hr class="pat-nv-sep">' : '') : isMin ? (gi ? '<hr class="pat-nv-sep">' : '') : `<span class="pat-nv-glabel">${grp.g}</span>`}
+          ${grp.items.map(it => link(it, full)).join('')}
+        </div>`).join('');
+      const main = `
+        <div class="pat-nv-main">
+          <span class="pat-hint" style="margin:0 0 4px;display:block">Workspace / ${groupOf(s.activeLink)}</span>
+          <h4 style="margin:0 0 4px;font-size:15px">${E(s.activeLink)}</h4>
+          <p class="pat-hint" style="margin:0">${isMin ? 'Minimal sidebar: flat list, no counts, active item marked by the left bar.' : iconOnly ? 'Icon rail keeps the content wide. Hover or focus an icon for its name; expand the rail for labels.' : 'Grouped sidebar with section labels and badge counts.'}</p>
+        </div>`;
+      if (s.drawerOpen || (isMobVp && !isRailV)) {
+        return `
+          <div class="pat-nv-frame">
+            <div class="pat-nv-mbar">
+              <button type="button" class="mb v-ghost pat-nv-menu" data-pat-act="ns-drawer" aria-expanded="${!!s.drawerOpen}" aria-controls="ns-drawer-${ctx.theme}">&#9776; Menu</button>
+              <b style="font-size:12px">${E(s.activeLink)}</b>
             </div>
-            ${groups.map(grp => `
-              <div style="margin-bottom:8px">
-                ${iconOnly ? '' : `<span class="pat-hint" style="font-size:10px;text-transform:uppercase;display:block;margin-bottom:3px">${grp.g}</span>`}
-                ${grp.items.map(it => {
-                  const act = s.activeLink === it.n;
-                  return `<button type="button" class="pat-nav-link ${act?'is-active':''}" ${act?'aria-current="page"':''} data-pat-act="ns-link" data-link="${it.n}" title="${it.n}"><span>${iconOnly ? it.ic : it.n}</span>${!iconOnly&&it.b?`<span class="bdg bd-inf" style="font-size:9px">${it.b}</span>`:''}</button>`;
-                }).join('')}
-              </div>
-            `).join('')}
+            ${main}
+            ${s.drawerOpen ? `
+              <div class="pat-nv-scrim" data-pat-act="ns-drawer" aria-hidden="true"></div>
+              <aside class="pat-nv-drawer" id="ns-drawer-${ctx.theme}" role="dialog" aria-modal="true" aria-label="Workspace navigation">
+                <div class="pat-nv-dhead"><b style="font-size:12px">Workspace Nav</b><button type="button" class="mb v-ghost" style="--mb-h:24px;padding:0 6px;font-size:12px" data-pat-act="ns-drawer" aria-label="Close navigation">&#10005;</button></div>
+                <nav aria-label="Primary sidebar">${linksHtml(true)}</nav>
+              </aside>` : ''}
+          </div>`;
+      }
+      return `
+        <div class="pat-nv-shell ${iconOnly ? 'is-rail' : ''} ${isMin ? 'is-min' : ''}">
+          <aside class="pat-side-nav pat-nv-side" aria-label="Primary sidebar">
+            <div class="pat-nv-shead">
+              ${iconOnly ? '' : '<b style="font-size:12px">Workspace Nav</b>'}
+              <button type="button" class="mb v-ghost" style="--mb-h:24px;padding:0 6px;font-size:11px" aria-expanded="${!iconOnly}" aria-label="${iconOnly ? 'Expand sidebar' : 'Collapse sidebar to icons'}" data-pat-act="ns-collapse">${iconOnly ? '&rarr;' : '&larr;'}</button>
+            </div>
+            <nav aria-label="Workspace sections">${linksHtml(!iconOnly)}</nav>
           </aside>
-          <div class="pat-subbox" style="padding:12px">
-            ${s.drawerOpen ? `<div class="msg inf" style="margin-bottom:8px;padding:6px 10px;font-size:11px"><b>Mobile Slide-Over Drawer Open</b> &middot; Tap any link to navigate cleanly.</div>` : ''}
-            <span class="bdg bd-su" style="font-size:10px;margin-bottom:6px;display:inline-block">ACTIVE MODULE</span>
-            <h4 style="margin:0 0 4px;font-size:15px">${E(s.activeLink)}</h4>
-            <p class="pat-hint" style="margin:0">Vertical rail supports grouped hierarchy, badge counts, and collapse-to-icon mode.</p>
-          </div>
-        </div>
-      `;
+          ${main}
+        </div>`;
     },
 
+
     'nav-top'(pat, s, ctx) {
-      const showMore = s.moreOpen || /More Overflow/i.test(ctx.variant);
-      const showSub = s.subOpen || /Submenu Popover/i.test(ctx.variant);
-      const links = ['Overview', 'Directory', 'Guidelines', 'Releases'];
+      const isPop = /Submenu Popover/i.test(ctx.variant);
+      const isMoreBar = /More Overflow/i.test(ctx.variant);
+      const all = ['Overview', 'Directory', 'Guidelines', 'Releases'];
+      const shown = isMoreBar ? all.slice(0, 2) : all;
+      const hidden = isMoreBar ? all.slice(2) : [];
+      const overflow = [...hidden, 'Team Permissions', 'Changelog', 'Support'];
+      const resources = ['Figma Library', 'Token JSON Spec', 'Migration Guide'];
+      const linkBtn = l => `<button type="button" class="pat-top-link ${s.activeLink === l ? 'is-active' : ''}" data-pat-act="nt-link" data-link="${l}" ${s.activeLink === l ? 'aria-current="page"' : ''}>${l}</button>`;
+      const menu = (label, items, pick) => `<div class="pat-nv-pop is-top" role="menu" aria-label="${label}">${items.map(x => `<button type="button" role="menuitem" class="pat-nv-popitem ${pick && s.activeLink === x ? 'is-cur' : ''}" ${pick && all.includes(x) ? `data-pat-act="nt-link" data-link="${x}"` : `data-pat-act="nt-item" data-item="${x}"`}>${x}</button>`).join('')}</div>`;
+      const hiddenActive = hidden.includes(s.activeLink);
       return `
-        <div style="border:1px solid var(--color-border-default);border-radius:8px;overflow:visible">
-          <nav aria-label="Horizontal navigation" class="pat-top-nav">
+        <div class="pat-nv-frame is-desk" style="overflow:visible">
+          <nav aria-label="Horizontal navigation" class="pat-top-nav" style="position:relative">
             <b style="font-size:13px;margin-right:8px">IDEO Hub</b>
-            ${links.map(l => `<button type="button" class="pat-top-link ${s.activeLink===l?'is-active':''}" data-pat-act="nt-link" data-link="${l}" ${s.activeLink===l?'aria-current="page"':''}>${l}</button>`).join('')}
-            <button type="button" class="pat-top-link" aria-expanded="${showSub}" data-pat-act="nt-sub">Resources &#9662;</button>
-            <button type="button" class="pat-top-link" aria-expanded="${showMore}" data-pat-act="nt-more">More &#8943;</button>
+            ${shown.map(linkBtn).join('')}
+            ${isMoreBar ? '' : `<span style="display:inline-flex"><button type="button" class="pat-top-link" aria-haspopup="${isPop ? 'menu' : 'true'}" aria-expanded="${!!s.subOpen}" data-pat-act="nt-sub">Resources &#9662;</button>${isPop && s.subOpen ? menu('Resources', resources) : ''}</span>`}
+            <span style="display:inline-flex"><button type="button" class="pat-top-link ${hiddenActive ? 'is-active' : ''}" aria-haspopup="menu" aria-expanded="${!!(s.moreOpen || (isMoreBar && s.subOpen))}" data-pat-act="nt-more">More${hiddenActive ? ': ' + E(s.activeLink) : ''} &#8943;</button>${isMoreBar && (s.moreOpen || s.subOpen) ? menu(s.subOpen ? 'Resources' : 'More', s.subOpen ? resources : overflow, !s.subOpen) : ''}</span>
           </nav>
-          ${showSub ? `<div class="pat-subbox" style="margin:8px;padding:8px 10px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap"><b>Resources Submenu:</b><span>Figma Library</span><span>&middot; Token JSON Spec</span><span>&middot; Migration Guide</span></div>` : ''}
-          ${showMore ? `<div class="pat-subbox" style="margin:8px;padding:8px 10px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap"><b>Overflow Links:</b><span>Team Permissions</span><span>&middot; Changelog</span><span>&middot; Support</span></div>` : ''}
+          ${!isPop && !isMoreBar && s.subOpen ? `<div class="pat-subbox" style="margin:8px;padding:8px 10px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap"><b>Resources:</b>${resources.map(x => `<span>${x}</span>`).join('<span aria-hidden="true">&middot;</span>')}</div>` : ''}
+          ${!isMoreBar && s.moreOpen ? (isPop ? '' : `<div class="pat-subbox" style="margin:8px;padding:8px 10px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap"><b>More:</b>${overflow.map(x => `<span>${x}</span>`).join('<span aria-hidden="true">&middot;</span>')}</div>`) : ''}
+          ${isPop && s.moreOpen ? `<div style="position:relative;height:0">${menu('More', overflow, true)}</div>` : ''}
           <div style="padding:14px">
             <b style="font-size:14px">${E(s.activeLink)}</b>
-            <p class="pat-hint" style="margin:4px 0 0">Horizontal navigation bar for shallow hierarchies with dropdown submenus and overflow control.</p>
+            <p class="pat-hint" style="margin:4px 0 0">${isPop ? 'Submenus open as floating menus over the page.' : isMoreBar ? 'Compact bar: only the top two links stay visible; the rest move into More.' : 'Horizontal bar for shallow hierarchies; submenus open inline below the bar.'}</p>
           </div>
         </div>
       `;
@@ -47893,77 +48207,106 @@ const PAT_NAV = {
 
     'nav-nested'(pat, s, ctx) {
       const isCompact = /Compact Indented/i.test(ctx.variant);
-      const isTreeOnly = /Tree-Only/i.test(ctx.variant);
+      const isCrumb = /Breadcrumb \+ Tree/i.test(ctx.variant);
+      const tree = this.nestedTree();
       const exp = k => s.expanded.includes(k);
+      const trail = this.nestedPath(tree, s.selected) || [];
+      const trailIds = trail.map(n => n.id);
+      const sel = trail[trail.length - 1] || tree[0];
+      const indent = isCompact ? 12 : 16;
+      const rows = (nodes, depth) => nodes.map(n => {
+        const branch = !!(n.kids && n.kids.length);
+        const open = branch && exp(n.id);
+        const isSel = s.selected === n.id;
+        const holdsSel = !isSel && branch && !open && trailIds.includes(n.id);
+        return `
+          <li role="treeitem" aria-level="${depth + 1}" ${branch ? `aria-expanded="${open}"` : ''} aria-selected="${isSel}">
+            <button type="button" class="pat-nv-row ${isSel ? 'is-sel' : ''} ${holdsSel ? 'has-sel' : ''}" style="padding-left:${6 + depth * indent}px" tabindex="${isSel ? 0 : -1}"
+              data-pat-act="${branch ? 'ntree-tog' : 'ntree-sel'}" data-node="${n.id}" ${ctx.disAttr}>
+              <span class="pat-nv-tw" aria-hidden="true">${branch ? (open ? '&#9662;' : '&#9656;') : ''}</span>
+              <span class="pat-nv-rl">${E(n.l)}</span>
+              ${holdsSel ? '<span class="pat-nv-dot" title="Contains the selected item" aria-hidden="true"></span>' : ''}
+              ${n.b ? `<span class="bdg bd-inf" style="font-size:9px">${n.b}</span>` : ''}
+            </button>
+            ${open ? `<ul role="group" class="pat-nv-tree-g ${isCompact ? 'has-guides' : ''}" style="--nv-guide:${12 + depth * indent}px">${rows(n.kids, depth + 1)}</ul>` : ''}
+          </li>`;
+      }).join('');
+      const head = `
+        <div class="pat-nv-thead">
+          <b style="font-size:12px">${isCompact ? 'Directory' : 'Explorer Tree'}</b>
+          <button type="button" class="mb v-ghost" style="--mb-h:22px;padding:0 6px;font-size:10px" data-pat-act="ntree-all">${s.expanded.length >= 4 ? 'Collapse All' : 'Expand All'}</button>
+        </div>`;
       const treeHtml = `
-        <div role="tree" class="pat-subbox" style="padding:${isCompact?'6px':'10px'}">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-            <b style="font-size:12px">Explorer Tree</b>
-            <button type="button" class="mb v-ghost" style="--mb-h:22px;padding:0 5px;font-size:10px" data-pat-act="ntree-all">Toggle All</button>
-          </div>
-          <div role="treeitem" aria-expanded="${exp('root')}">
-            <button type="button" class="pat-nav-link" data-pat-act="ntree-tog" data-node="root"><span>${exp('root')?'&#9660;':'&#9654;'} Meld System</span></button>
-            ${exp('root') ? `
-              <div style="padding-left:14px;border-left:1px solid var(--color-border-subtle);margin-left:8px">
-                <button type="button" class="pat-nav-link" data-pat-act="ntree-tog" data-node="patterns"><span>${exp('patterns')?'&#9660;':'&#9654;'} 02. Patterns</span><span class="bdg bd-inf" style="font-size:9px">125</span></button>
-                ${exp('patterns') ? `
-                  <div style="padding-left:14px;border-left:1px solid var(--color-border-subtle);margin-left:8px">
-                    <button type="button" class="pat-nav-link ${s.selected==='pat-forms'?'is-active':''}" data-pat-act="ntree-sel" data-node="pat-forms"><span>Forms (15)</span></button>
-                    <button type="button" class="pat-nav-link" data-pat-act="ntree-tog" data-node="navgroup"><span>${exp('navgroup')?'&#9660;':'&#9654;'} Navigation &amp; IA</span></button>
-                    ${exp('navgroup') ? `<div style="padding-left:14px;border-left:1px solid var(--color-border-subtle);margin-left:8px"><button type="button" class="pat-nav-link ${s.selected==='nav-nested-spec'?'is-active':''}" data-pat-act="ntree-sel" data-node="nav-nested-spec"><span>Nested Tree Spec</span></button></div>` : ''}
-                  </div>
-                ` : ''}
-                <button type="button" class="pat-nav-link" data-pat-act="ntree-tog" data-node="tokens"><span>${exp('tokens')?'&#9660;':'&#9654;'} 01. Foundations</span></button>
-                ${exp('tokens') ? `<div style="padding-left:14px"><button type="button" class="pat-nav-link ${s.selected==='tok-color'?'is-active':''}" data-pat-act="ntree-sel" data-node="tok-color"><span>Color Matrix</span></button></div>` : ''}
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `;
-      if (isTreeOnly) return treeHtml;
+        <div class="pat-nv-tree ${isCompact ? 'is-compact' : ''}">
+          ${head}
+          <ul role="tree" aria-label="Meld system tree">${rows(tree, 0)}</ul>
+        </div>`;
+      const crumbs = `
+        <nav aria-label="Selected location" class="pat-nv-crumbs">
+          <ol>${trail.map((n, i) => i === trail.length - 1
+            ? `<li><span aria-current="location">${E(n.l)}</span></li>`
+            : `<li><button type="button" class="pat-nv-crumb" data-pat-act="ntree-reveal" data-node="${n.id}" ${ctx.disAttr}>${E(n.l)}</button><span aria-hidden="true">&rsaquo;</span></li>`).join('')}</ol>
+        </nav>`;
+      if (isCrumb) return `<div class="pat-nv-stack">${crumbs}${treeHtml}</div>`;
+      if (isCompact) {
+        return `<div class="pat-nv-stack">${treeHtml}<div class="pat-nv-status" role="status"><span class="pat-hint" style="margin:0">Selected</span> <b>${E(trail.map(n => n.l).join(' / '))}</b></div></div>`;
+      }
+      const kids = sel.kids || [];
       return `
         <div class="pat-split-2">
           ${treeHtml}
           <div class="pat-box" style="padding:12px">
-            <span class="pat-hint" style="margin:0 0 4px;display:block">Selected Node ID: <code>${E(s.selected)}</code></span>
-            <b style="font-size:14px">${s.selected==='nav-nested-spec'?'3rd-Tier Specification':s.selected==='tok-color'?'Semantic Color Matrix':'Forms Directory (15 Patterns)'}</b>
-            <p class="pat-hint" style="margin:4px 0 0">Tree indentation preserves branch expansion independently when inspecting leaf nodes.</p>
+            <span class="pat-hint" style="margin:0 0 4px;display:block">${E(trail.slice(0, -1).map(n => n.l).join(' / ')) || 'Root'}</span>
+            <b style="font-size:14px">${E(sel.d || sel.l)}</b>
+            <p class="pat-hint" style="margin:4px 0 8px">${kids.length ? `${kids.length} items inside. Pick one to open it.` : 'Leaf item. Branches above stay as you left them while you inspect it.'}</p>
+            ${kids.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${kids.map(k => `<button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="ntree-reveal" data-node="${k.id}">${E(k.l)} &rarr;</button>`).join('')}</div>` : ''}
           </div>
         </div>
       `;
     },
 
     'nav-masterdetail'(pat, s, ctx) {
-      if (s.filterEmpty) {
-        return `<div class="pat-subbox" style="text-align:center;padding:20px"><p style="margin:0 0 8px;font-size:13px">No specifications match filter.</p><button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px" data-pat-act="nmd-reset">Show Navigation Specs</button></div>`;
-      }
-      const curIdx = Math.max(0, s.items.findIndex(x => x.id === s.activeId));
-      const cur = s.items[curIdx];
       const isComp = /Compact List/i.test(ctx.variant);
-      const isMobileDrill = /Mobile Drill-Down/i.test(ctx.variant) || s.mobileDetail;
+      const isDrill = /Mobile Drill-Down/i.test(ctx.variant);
+      const q = (s.q || '').trim().toLowerCase();
+      const items = s.items.filter(it => !q || it.t.toLowerCase().includes(q) || it.id.toLowerCase().includes(q));
+      const cur = items.find(x => x.id === s.activeId) || items[0];
+      const curIdx = cur ? items.indexOf(cur) : -1;
+      const filter = `<input type="search" class="pat-ctrl pat-nv-filter" placeholder="Filter specs" aria-label="Filter specs" data-pat-field="nmdQ" value="${E(s.q || '')}">`;
+      const empty = `<div class="pat-nv-empty" role="status"><p style="margin:0 0 8px;font-size:12px">No specs match &ldquo;${E(s.q)}&rdquo;.</p><button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px" data-pat-act="nmd-reset">Clear Filter</button></div>`;
       const listHtml = `
-        <div style="display:flex;flex-direction:column;gap:${isComp?'3px':'5px'}">
-          ${s.items.map(it => {
-            const act = it.id === cur.id;
-            return `<button type="button" class="pat-nav-link ${act?'is-active':''}" ${act?'aria-current="true"':''} style="padding:${isComp?'4px 7px;font-size:11px':'6px 8px'};border:1px solid ${act?'var(--color-action-primary)':'var(--color-border-subtle)'}" data-pat-act="nmd-pick" data-row="${it.id}"><span>${E(it.t)}</span></button>`;
-          }).join('')}
-        </div>
-      `;
-      const detailHtml = `
-        <div class="pat-box" style="padding:12px">
+        <div class="pat-nv-mlist ${isComp ? 'is-compact' : ''}">
+          ${filter}
+          ${items.length ? `<ul role="listbox" aria-label="Specs">${items.map(it => {
+            const act = cur && it.id === cur.id;
+            return `<li role="option" aria-selected="${act}"><button type="button" class="pat-nv-mrow ${act ? 'is-sel' : ''}" data-pat-act="nmd-pick" data-row="${it.id}">
+              ${isComp ? `<code>${it.id}</code><span class="pat-nv-rl">${E(it.t)}</span>` : `<span class="pat-nv-rl"><b>${E(it.t)}</b><span class="pat-hint" style="margin:2px 0 0;display:block">${E(it.owner)} &middot; ${E(it.updated)}</span></span>`}
+              ${isDrill ? '<span aria-hidden="true">&rsaquo;</span>' : ''}
+            </button></li>`;
+          }).join('')}</ul>` : empty}
+        </div>`;
+      const stepper = `<div style="display:flex;gap:4px">
+          <button type="button" class="mb v-secondary" style="--mb-h:24px;padding:0 8px;font-size:11px" data-pat-act="nmd-step" data-delta="-1" aria-label="Previous spec" ${items.length < 2 ? 'disabled' : ''}>Prev</button>
+          <button type="button" class="mb v-secondary" style="--mb-h:24px;padding:0 8px;font-size:11px" data-pat-act="nmd-step" data-delta="1" aria-label="Next spec" ${items.length < 2 ? 'disabled' : ''}>Next</button>
+        </div>`;
+      const detailHtml = !cur ? `<div class="pat-box pat-nv-empty"><p class="pat-hint" style="margin:0">Nothing selected. Clear the filter to see specs.</p></div>` : `
+        <div class="pat-box" style="padding:12px" aria-live="polite">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
-            ${isMobileDrill ? `<button type="button" class="mb v-ghost" style="--mb-h:24px;padding:0;font-size:11px" data-pat-act="nmd-back">&larr; All Specs</button>` : `<span class="pat-hint" style="margin:0">Spec ${curIdx+1} of ${s.items.length}</span>`}
-            <div style="display:flex;gap:4px">
-              <button type="button" class="mb v-secondary" style="--mb-h:24px;padding:0 8px;font-size:11px" data-pat-act="nmd-step" data-delta="-1">Prev</button>
-              <button type="button" class="mb v-secondary" style="--mb-h:24px;padding:0 8px;font-size:11px" data-pat-act="nmd-step" data-delta="1">Next</button>
-            </div>
+            ${isDrill ? `<button type="button" class="mb v-ghost" style="--mb-h:24px;padding:0 4px;font-size:11px" data-pat-act="nmd-back">&larr; All Specs</button>` : `<span class="pat-hint" style="margin:0">Spec ${curIdx + 1} of ${items.length}</span>`}
+            ${stepper}
           </div>
           <h4 style="margin:0 0 6px;font-size:14px">${E(cur.t)}</h4>
           <p style="margin:0;font-size:12px">${E(cur.c)}</p>
-        </div>
-      `;
-      if (/Mobile Drill-Down/i.test(ctx.variant)) return s.mobileDetail ? detailHtml : listHtml;
-      return `<div class="pat-split-2">${listHtml}${detailHtml}</div>`;
+          ${isComp ? `
+            <dl class="pat-nv-props">
+              <dt>ID</dt><dd><code>${cur.id}</code></dd>
+              <dt>Owner</dt><dd>${E(cur.owner)}</dd>
+              <dt>Status</dt><dd><span class="bdg ${cur.status === 'Stable' ? 'bd-su' : 'bd-wa'}" style="font-size:9px">${E(cur.status)}</span></dd>
+              <dt>Updated</dt><dd>${E(cur.updated)}</dd>
+            </dl>` : ''}
+        </div>`;
+      if (isDrill) return `<div class="pat-nv-phone">${s.mobileDetail && cur ? detailHtml : listHtml}</div>`;
+      return `<div class="pat-split-2 ${isComp ? 'pat-nv-split-wide' : ''}">${listHtml}${detailHtml}</div>`;
     },
 
     'nav-step'(pat, s, ctx) {
@@ -47998,34 +48341,63 @@ const PAT_NAV = {
 
     'nav-contextual'(pat, s, ctx) {
       const isTok = s.mode === 'tokens';
-      const anchors = isTok ? ['Typography Scale', 'Contrast Matrix', 'Dark Mode Bindings'] : ['Pipeline Gates', 'Rollback Policy', 'Approval History'];
-      const actions = isTok ? ['Download tokens.json', 'Open Contrast Checker'] : ['Trigger Staging Deploy', 'Inspect Commit Diff'];
+      const doc = this.contextDoc(s.mode);
       const isInline = /Compact Inline/i.test(ctx.variant);
       const isStrip = /Action Strip/i.test(ctx.variant);
-      const rail = `
-        <nav aria-label="On this page" class="pat-subbox" style="padding:10px">
-          <b style="font-size:11px;text-transform:uppercase;display:block;margin-bottom:6px">On This Page</b>
-          ${anchors.map(a => `<button type="button" class="pat-nav-link ${s.activeAnchor===a?'is-active':''}" data-pat-act="nc-anchor" data-anchor="${a}" ${ctx.disAttr}><span># ${a}</span></button>`).join('')}
-          <hr style="border:0;border-top:1px solid var(--color-border-subtle);margin:8px 0">
-          <b style="font-size:11px;display:block;margin-bottom:4px">Related Context</b>
-          ${actions.map(ac => `<div class="pat-hint" style="margin:2px 0">&rarr; ${ac}</div>`).join('')}
-        </nav>
-      `;
-      return `
-        <div style="display:flex;gap:6px;margin-bottom:8px">
-          <button type="button" class="mb ${isTok?'v-primary':'v-secondary'}" style="--mb-h:26px;font-size:11px" data-pat-act="nc-mode" data-mode="tokens" ${ctx.disAttr}>Context: Token Specs</button>
-          <button type="button" class="mb ${!isTok?'v-primary':'v-secondary'}" style="--mb-h:26px;font-size:11px" data-pat-act="nc-mode" data-mode="ops" ${ctx.disAttr}>Context: Release Ops</button>
-        </div>
-        <div class="${isInline||isStrip?'':'pat-split-2'}">
-          ${isInline ? rail : ''}
-          <div class="pat-box" style="padding:12px">
-            <span class="bdg bd-inf" style="font-size:10px;margin-bottom:6px;display:inline-block">ACTIVE SECTION: #${E(s.activeAnchor)}</span>
-            <h4 style="margin:0 0 6px;font-size:14px">${isTok?'Semantic Architecture Reference':'Deployment Release Runbook'}</h4>
-            <p class="pat-hint" style="margin:0">Local jump rail adapts strictly to current article context (zero global header bloat).</p>
+      const dis = ctx.disAttr;
+      const modeSwitch = `
+        <div class="pat-nv-seg" role="group" aria-label="Page context">
+          <button type="button" class="pat-nv-segb ${isTok ? 'on' : ''}" aria-pressed="${isTok}" data-pat-act="nc-mode" data-mode="tokens" ${dis}>Token Specs</button>
+          <button type="button" class="pat-nv-segb ${!isTok ? 'on' : ''}" aria-pressed="${!isTok}" data-pat-act="nc-mode" data-mode="ops" ${dis}>Release Ops</button>
+        </div>`;
+      const anchorBtn = (a, cls) => `<button type="button" class="${cls} ${s.activeAnchor === a ? 'is-active' : ''}" ${s.activeAnchor === a ? 'aria-current="location"' : ''} data-pat-act="nc-anchor" data-anchor="${a}" ${dis}>${cls === 'pat-nav-link' ? '<span>' : ''}${a}${cls === 'pat-nav-link' ? '</span>' : ''}</button>`;
+      const article = `
+        <article class="pat-nv-article" data-nc-scroll tabindex="0" aria-label="${E(doc.title)}">
+          <h4 style="margin:0 0 2px;font-size:14px">${E(doc.title)}</h4>
+          <p class="pat-hint" style="margin:0 0 8px">${isTok ? 'Foundations / Tokens' : 'Operations / Releases'}</p>
+          ${doc.sections.map(sec => `
+            <section class="pat-nv-sec ${s.activeAnchor === sec.a ? 'is-active' : ''}" data-nc-sec="${sec.a}">
+              <h5>${sec.a}</h5>
+              <p>${sec.body}</p>
+            </section>`).join('')}
+        </article>`;
+      const related = `
+        <div class="pat-nv-related">
+          <b style="font-size:11px;display:block;margin-bottom:4px">Related</b>
+          ${doc.actions.map(ac => `<button type="button" class="pat-nv-textlink" data-pat-act="nc-related" data-label="${ac}" ${dis}>&rarr; ${ac}</button>`).join('')}
+        </div>`;
+      const lockNote = ctx.isDis ? `<div class="pat-hint" role="status" style="margin:0 0 8px">Navigation is locked while this page publishes.</div>` : '';
+      if (isStrip) {
+        return `
+          ${lockNote}
+          <div class="pat-nv-strip">
+            <div class="pat-nv-strip-row">${modeSwitch}<div class="pat-nv-strip-acts">${doc.actions.map(ac => `<button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="nc-related" data-label="${ac}" ${dis}>${ac}</button>`).join('')}</div></div>
+            <nav aria-label="On this page" class="pat-nv-chips">${doc.sections.map(sec => anchorBtn(sec.a, 'pat-nv-chip')).join('')}</nav>
           </div>
-          ${!isInline ? rail : ''}
-        </div>
-      `;
+          ${article}`;
+      }
+      if (isInline) {
+        return `
+          ${lockNote}
+          <div style="margin-bottom:8px">${modeSwitch}</div>
+          <nav aria-label="On this page" class="pat-nv-toc">
+            <button type="button" class="pat-nv-toc-h" aria-expanded="${s.tocOpen !== false}" data-pat-act="nc-toc" ${dis}><span>On this page (${doc.sections.length})</span><span aria-hidden="true">${s.tocOpen !== false ? '&#9662;' : '&#9656;'}</span></button>
+            ${s.tocOpen !== false ? `<ol>${doc.sections.map(sec => `<li>${anchorBtn(sec.a, 'pat-nv-textlink')}</li>`).join('')}</ol>` : ''}
+          </nav>
+          ${article}`;
+      }
+      return `
+        ${lockNote}
+        <div style="margin-bottom:8px">${modeSwitch}</div>
+        <div class="pat-nv-railgrid">
+          ${article}
+          <nav aria-label="On this page" class="pat-nv-jumprail">
+            <b class="pat-nv-glabel">On this page</b>
+            ${doc.sections.map(sec => anchorBtn(sec.a, 'pat-nav-link')).join('')}
+            <hr class="pat-nv-sep">
+            ${related}
+          </nav>
+        </div>`;
     },
 
     'nav-search'(pat, s, ctx) {
@@ -48113,7 +48485,7 @@ const PAT_NAV = {
         <div class="pat-box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--color-border-subtle)">
             <button type="button" class="mb v-secondary" style="--mb-h:30px;font-size:12px" data-pat-act="nbk-back" ${s.atRoot?'disabled':''}>&larr; ${isMob?'Back':'Back to Engagements'} ${!isMob&&!s.atRoot?'('+E(s.filterCtx)+')':''}</button>
-            <span class="pat-hint" style="margin:0">Scroll Pos #${s.scrollRow} Saved</span>
+            <span class="pat-hint" style="margin:0">${s.atRoot ? 'Top level: nothing to go back to' : 'Scroll Pos #' + s.scrollRow + ' Saved'}</span>
           </div>
           <h4 style="margin:0 0 4px;font-size:15px">Connected Mobility Hub &mdash; Audit Detail</h4>
           <p class="pat-hint" style="margin:0">${isStack?'History depth: Portfolio > Healthcare Filter > Record #14':'Clicking Back restores parent list with filters and scroll offset untouched.'}</p>
@@ -48122,77 +48494,136 @@ const PAT_NAV = {
     },
 
     'nav-resp'(pat, s, ctx) {
-      const isMobSim = s.forceMobile || PAT_M.vp === '390px' || PAT_M.vp === '320px';
+      const isMobVp = PAT_M.vp === '390px' || PAT_M.vp === '320px';
+      const isMob = isMobVp || s.forceMobile;
       const isTopHeader = /Top Header/i.test(ctx.variant);
       const isBottom = /Bottom Tab Bar/i.test(ctx.variant);
       const routes = ['Overview', 'Patterns', 'Tokens', 'Governance'];
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-          <span class="bdg bd-inf" style="font-size:10px">${isMobSim?'MOBILE ADAPTED CHROME':'DESKTOP PERSISTENT SHELL'}</span>
-          <button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="nr-mode">${s.forceMobile?'Switch to Desktop':'Preview Mobile Transform'}</button>
-        </div>
-        ${isMobSim ? `
-          <div style="border:1px solid var(--color-border-default);border-radius:8px;overflow:hidden;position:relative">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--color-surface-subtle);border-bottom:1px solid var(--color-border-subtle)">
-              <button type="button" class="mb v-ghost" style="--mb-h:28px;padding:0 8px;font-size:13px" aria-expanded="${s.drawerOpen}" data-pat-act="nr-drawer">&#9776; Menu</button>
-              <b style="font-size:12px">${E(s.route)}</b>
-              <span class="bdg bd-su" style="font-size:9px">${isTopHeader?'Accordion':isBottom?'Tab App':'Mobile'}</span>
-            </div>
+      const icons = { Overview: '&#8962;', Patterns: '&#9638;', Tokens: '&#9673;', Governance: '&#9878;' };
+      const subs = { Overview: ['Getting Started'], Patterns: ['Forms', 'Navigation & IA'], Tokens: ['Color', 'Type Scale'], Governance: ['Releases', 'Audits'] };
+      const cur = r => s.route === r ? 'aria-current="page"' : '';
+      const content = `<div class="pat-nv-main"><span class="pat-hint" style="margin:0 0 4px;display:block">${isMob ? 'Mobile layout' : 'Desktop layout'}</span><h4 style="margin:0 0 4px;font-size:15px">${E(s.route)}</h4><p class="pat-hint" style="margin:0">${isMob ? (isBottom ? 'Primary routes live in the bottom tab bar.' : isTopHeader ? 'The header collapses into an accordion sheet.' : 'The sidebar moves into a slide-over drawer.') : (isTopHeader ? 'Top header shell. Below 768px it becomes an accordion sheet.' : isBottom ? 'Persistent sidebar. Below 768px it becomes a bottom tab bar.' : 'Persistent sidebar. Below 768px it becomes a drawer.')}</p></div>`;
+      const modeCtl = isMobVp
+        ? `<span class="pat-hint" style="margin:0">Mobile viewport: the desktop shell shows at 768px and wider.</span>`
+        : `<button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px" aria-pressed="${!!s.forceMobile}" data-pat-act="nr-mode">${s.forceMobile ? 'Back to Desktop Layout' : 'Preview Mobile Layout'}</button>`;
+      const bar = `<div class="pat-nv-respbar"><span class="bdg ${isMob ? 'bd-wa' : 'bd-inf'}" style="font-size:10px">${isMob ? 'MOBILE' : 'DESKTOP'}</span>${modeCtl}</div>`;
+      if (!isMob) {
+        if (isTopHeader) {
+          return `${bar}<div class="pat-nv-frame is-desk"><nav class="pat-top-nav" aria-label="Primary">${routes.map(r => `<button type="button" class="pat-top-link ${s.route === r ? 'is-active' : ''}" ${cur(r)} data-pat-act="nr-route" data-route="${r}">${r}</button>`).join('')}</nav>${content}</div>`;
+        }
+        return `${bar}<div class="pat-nv-shell pat-nv-frame is-desk"><nav class="pat-side-nav pat-nv-side" aria-label="Primary">${routes.map(r => `<button type="button" class="pat-nav-link ${s.route === r ? 'is-active' : ''}" ${cur(r)} data-pat-act="nr-route" data-route="${r}"><span class="pat-nv-lbl"><span class="pat-nv-ic" aria-hidden="true">${icons[r]}</span>${r}</span></button>`).join('')}</nav>${content}</div>`;
+      }
+      if (isBottom) {
+        return `${bar}
+          <div class="pat-nv-frame is-phone">
+            <div class="pat-nv-mbar"><b style="font-size:12px">${E(s.route)}</b></div>
+            ${content}
             ${s.drawerOpen ? `
-              <div class="pat-subbox" style="margin:8px;padding:8px;border:1px solid var(--color-action-primary)">
-                <div style="display:flex;justify-content:space-between;margin-bottom:4px"><b style="font-size:11px">${isTopHeader?'Mobile Accordion Sheet':'Navigation Drawer'}</b><button type="button" class="mb v-ghost" style="--mb-h:20px;padding:0 4px;font-size:11px" data-pat-act="nr-drawer">&#10005;</button></div>
-                ${routes.map(r => `<button type="button" class="pat-nav-link ${s.route===r?'is-active':''}" data-pat-act="nr-route" data-route="${r}">${r}</button>`).join('')}
-              </div>
-            ` : `<div style="padding:14px;font-size:12px">Active Route: <b>${E(s.route)}</b>. Tap <b>Menu</b> to open navigation.</div>`}
-            ${isBottom ? `<div style="display:flex;justify-content:space-around;padding:6px;background:var(--color-surface-subtle);border-top:1px solid var(--color-border-subtle)">${routes.map(r => `<button type="button" class="mb v-ghost" style="--mb-h:24px;padding:0 4px;font-size:10px;font-weight:${s.route===r?700:400}" data-pat-act="nr-route" data-route="${r}">${r}</button>`).join('')}</div>` : ''}
-          </div>
-        ` : isTopHeader ? `
-          <div style="border:1px solid var(--color-border-default);border-radius:8px;overflow:hidden">
-            <div class="pat-top-nav">${routes.map(r => `<button type="button" class="pat-top-link ${s.route===r?'is-active':''}" data-pat-act="nr-route" data-route="${r}">${r}</button>`).join('')}</div>
-            <div style="padding:12px;font-size:12px"><b>Top Header Shell (${E(s.route)})</b> &middot; Compresses into mobile accordion sheet at &lt;768px.</div>
-          </div>
-        ` : `
-          <div class="pat-split-2" style="border:1px solid var(--color-border-default);border-radius:8px;padding:10px">
-            <div class="pat-side-nav">${routes.map(r => `<button type="button" class="pat-nav-link ${s.route===r?'is-active':''}" data-pat-act="nr-route" data-route="${r}">${r}</button>`).join('')}</div>
-            <div class="pat-subbox"><b>Desktop Shell: ${E(s.route)}</b><p class="pat-hint" style="margin:4px 0 0">${isBottom?'Bottom tab bar activates cleanly on mobile viewports.':'Switch Viewport to Mobile 390px or toggle Preview Mobile above to inspect Drawer transform.'}</p></div>
-          </div>
-        `}
-      `;
+              <div class="pat-nv-scrim" data-pat-act="nr-drawer" aria-hidden="true"></div>
+              <div class="pat-nv-sheet" role="dialog" aria-modal="true" aria-label="More">
+                <span class="pat-nv-handle" aria-hidden="true"></span>
+                ${['Settings', 'Help Center', 'Sign Out'].map(x => `<button type="button" class="pat-nav-link" data-pat-act="nr-drawer">${x}</button>`).join('')}
+              </div>` : ''}
+            <nav class="pat-nv-tabbar" aria-label="Primary">
+              ${routes.map(r => `<button type="button" class="pat-nv-tab ${s.route === r ? 'is-active' : ''}" ${cur(r)} data-pat-act="nr-route" data-route="${r}"><span aria-hidden="true">${icons[r]}</span>${r === 'Governance' ? 'Govern' : r}</button>`).join('')}
+              <button type="button" class="pat-nv-tab ${s.drawerOpen ? 'is-active' : ''}" aria-expanded="${!!s.drawerOpen}" data-pat-act="nr-drawer"><span aria-hidden="true">&#8943;</span>More</button>
+            </nav>
+          </div>`;
+      }
+      if (isTopHeader) {
+        return `${bar}
+          <div class="pat-nv-frame is-phone">
+            <div class="pat-nv-mbar"><b style="font-size:12px">IDEO Hub</b><button type="button" class="mb v-ghost pat-nv-menu" aria-expanded="${!!s.drawerOpen}" data-pat-act="nr-drawer">${s.drawerOpen ? 'Close &#9652;' : 'Menu &#9662;'}</button></div>
+            ${s.drawerOpen ? `
+              <nav class="pat-nv-accordion" aria-label="Primary">
+                ${routes.map(r => `
+                  <div class="pat-nv-acc ${s.route === r ? 'is-open' : ''}">
+                    <button type="button" class="pat-nav-link ${s.route === r ? 'is-active' : ''}" ${cur(r)} data-pat-act="nr-route" data-route="${r}"><span>${r}</span><span aria-hidden="true">${s.route === r ? '&#9662;' : '&#9656;'}</span></button>
+                    ${s.route === r ? `<div class="pat-nv-acc-sub">${subs[r].map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+                  </div>`).join('')}
+              </nav>` : ''}
+            ${content}
+          </div>`;
+      }
+      return `${bar}
+        <div class="pat-nv-frame is-phone">
+          <div class="pat-nv-mbar"><button type="button" class="mb v-ghost pat-nv-menu" aria-expanded="${!!s.drawerOpen}" data-pat-act="nr-drawer">&#9776; Menu</button><b style="font-size:12px">${E(s.route)}</b></div>
+          ${content}
+          ${s.drawerOpen ? `
+            <div class="pat-nv-scrim" data-pat-act="nr-drawer" aria-hidden="true"></div>
+            <aside class="pat-nv-drawer" role="dialog" aria-modal="true" aria-label="Navigation">
+              <div class="pat-nv-dhead"><b style="font-size:12px">Navigation</b><button type="button" class="mb v-ghost" style="--mb-h:24px;padding:0 6px;font-size:12px" data-pat-act="nr-drawer" aria-label="Close navigation">&#10005;</button></div>
+              <nav aria-label="Primary">${routes.map(r => `<button type="button" class="pat-nav-link ${s.route === r ? 'is-active' : ''}" ${cur(r)} data-pat-act="nr-route" data-route="${r}"><span class="pat-nv-lbl"><span class="pat-nv-ic" aria-hidden="true">${icons[r]}</span>${r}</span></button>`).join('')}</nav>
+            </aside>` : ''}
+        </div>`;
     },
 
     'nav-workspace'(pat, s, ctx) {
       const cur = s.workspaces.find(w => w.name === s.activeWs) || s.workspaces[0];
       const isFull = /Full-Width/i.test(ctx.variant);
       const isRail = /Compact Org Rail/i.test(ctx.variant);
+      const ini = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+      const av = (w, big) => `<span class="pat-nv-av ${big ? 'is-big' : ''}" aria-hidden="true">${E(ini(w.name))}</span>`;
+      const readOnly = cur.role === 'Viewer';
+      const createForm = `
+        <div class="pat-nv-create">
+          <input type="text" class="pat-ctrl" style="flex:1;min-width:0;height:30px;padding:3px 8px;font-size:12px" placeholder="Workspace name" aria-label="New workspace name" data-pat-field="wsNewName" value="${E(s.newWsName)}">
+          <button type="button" class="mb v-primary" style="--mb-h:30px;font-size:11px" data-pat-act="nws-create">Create</button>
+          <button type="button" class="mb v-ghost" style="--mb-h:30px;font-size:11px" data-pat-act="nws-add-form">Cancel</button>
+        </div>`;
+      const addBtn = `<button type="button" class="mb v-ghost" style="--mb-h:26px;font-size:11px" data-pat-act="nws-add-form">+ Create Workspace</button>`;
+      const tenant = `
+        <div class="pat-nv-main">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+            <span class="pat-hint" style="margin:0">Active workspace</span>
+            <span class="bdg ${readOnly ? 'bd-wa' : 'bd-su'}" style="font-size:9px">${readOnly ? 'Read-only' : 'Can edit'}</span>
+          </div>
+          <h4 style="margin:0 0 4px;font-size:14px">${E(cur.name)}</h4>
+          <p class="pat-hint" style="margin:0 0 8px">${E(cur.plan)} plan &middot; ${cur.members} members &middot; You are ${E(cur.role)}</p>
+          <button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px" data-pat-act="nws-edit" ${readOnly ? 'disabled aria-describedby="nws-ro"' : ''}>Edit Tokens</button>
+          ${readOnly ? `<p class="pat-hint" id="nws-ro" style="margin:6px 0 0">Viewers can browse but not edit. Ask an admin for edit access.</p>` : ''}
+        </div>`;
+      if (isFull) {
+        if (!s.open) {
+          return `
+            <div class="pat-nv-wsum">${av(cur, true)}<div style="flex:1;min-width:0"><b style="font-size:13px">${E(cur.name)}</b><div class="pat-hint" style="margin:0">${E(cur.role)} &middot; ${E(cur.plan)}</div></div><button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px" aria-expanded="false" data-pat-act="nws-tog">Change</button></div>
+            ${tenant}`;
+        }
+        return `
+          <div class="pat-nv-wlist">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px"><b style="font-size:13px">Choose a workspace</b><button type="button" class="mb v-ghost" style="--mb-h:24px;font-size:11px" data-pat-act="nws-tog">Done</button></div>
+            <ul role="list">${s.workspaces.map(w => `
+              <li class="pat-nv-wcard ${w.name === s.activeWs ? 'is-cur' : ''}">
+                ${av(w, true)}
+                <div style="flex:1;min-width:0"><b style="font-size:12px">${E(w.name)}</b><div class="pat-hint" style="margin:0">${E(w.plan)} &middot; ${w.members} members &middot; ${E(w.role)}</div></div>
+                ${w.name === s.activeWs ? '<span class="bdg bd-su" style="font-size:9px">Current</span>' : `<button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="nws-pick" data-ws="${E(w.name)}">Switch</button>`}
+              </li>`).join('')}</ul>
+            ${s.creating ? createForm : addBtn}
+          </div>`;
+      }
+      if (isRail) {
+        return `
+          <div class="pat-nv-orgshell ${s.open ? 'is-open' : ''}">
+            <nav class="pat-nv-orgrail" aria-label="Workspaces">
+              ${s.workspaces.map(w => `<button type="button" class="pat-nv-org ${w.name === s.activeWs ? 'is-cur' : ''}" ${w.name === s.activeWs ? 'aria-current="true"' : ''} data-pat-act="nws-pick" data-ws="${E(w.name)}" title="${E(w.name)}" aria-label="${E(w.name)}">${av(w)}${s.open ? `<span class="pat-nv-orgname">${E(w.name)}</span>` : ''}</button>`).join('')}
+              <button type="button" class="pat-nv-org is-add" data-pat-act="nws-add-form" aria-label="Create workspace" title="Create workspace"><span class="pat-nv-av" aria-hidden="true">+</span>${s.open ? '<span class="pat-nv-orgname">New</span>' : ''}</button>
+              <button type="button" class="pat-nv-org is-tog" data-pat-act="nws-tog" aria-expanded="${!!s.open}" aria-label="${s.open ? 'Hide names' : 'Show names'}"><span aria-hidden="true">${s.open ? '&laquo;' : '&raquo;'}</span></button>
+            </nav>
+            <div style="min-width:0">${s.creating ? `<div style="margin-bottom:8px">${createForm}</div>` : ''}${tenant}</div>
+          </div>`;
+      }
       return `
-        <div class="${isRail?'pat-subbox':'pat-box'}" style="${isFull?'border-color:var(--color-action-primary)':''}">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px">
-            <button type="button" class="mb v-secondary" style="--mb-h:34px;font-size:12px;font-weight:700;${isFull?'width:100%;justify-content:space-between;':''}" aria-expanded="${s.open}" data-pat-act="nws-tog">${E(cur.name)} (${E(cur.role)}) &#9662;</button>
-            ${isFull ? '' : `<span class="bdg bd-inf" style="font-size:10px">${E(cur.plan)} Tier &middot; ${cur.members} members</span>`}
-          </div>
+        <div class="pat-nv-whead">
+          <button type="button" class="pat-nv-wbtn" aria-haspopup="menu" aria-expanded="${!!s.open}" data-pat-act="nws-tog">${av(cur)}<span class="pat-nv-rl"><b>${E(cur.name)}</b></span><span aria-hidden="true">&#9662;</span></button>
+          <span class="bdg bd-inf" style="font-size:9px">${E(cur.plan)}</span>
           ${s.open ? `
-            <div class="pat-subbox" style="margin-bottom:10px;padding:10px;border:1px solid var(--color-border-strong)">
-              <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:8px">
-                ${s.workspaces.map(w => `
-                  <button type="button" class="pat-nav-link ${w.name===s.activeWs?'is-active':''}" data-pat-act="nws-pick" data-ws="${E(w.name)}">
-                    <span><b>${E(w.name)}</b> ${isRail?'':`<span class="pat-hint" style="margin:0">&middot; ${E(w.role)}</span>`}</span>
-                    ${w.name===s.activeWs?'<span>&#10003;</span>':''}
-                  </button>
-                `).join('')}
-              </div>
-              ${s.creating ? `
-                <div style="display:flex;gap:6px">
-                  <input type="text" class="pat-ctrl" style="flex:1;height:30px;padding:3px 8px;font-size:12px" placeholder="Workspace name..." data-pat-field="wsNewName" value="${E(s.newWsName)}">
-                  <button type="button" class="mb v-primary" style="--mb-h:30px;font-size:11px" data-pat-act="nws-create">Create</button>
-                </div>
-              ` : `<button type="button" class="mb v-ghost" style="--mb-h:26px;font-size:11px" data-pat-act="nws-add-form">+ Create New Workspace</button>`}
-            </div>
-          ` : ''}
-          <div class="pat-subbox" style="font-size:12px">
-            <b>Active Tenant Context:</b> ${E(cur.name)} (${cur.role === 'Viewer' ? 'Read-Only Access Mode' : 'Full Edit Capabilities Active'})
-          </div>
+            <div class="pat-nv-pop" role="menu" aria-label="Switch workspace">
+              ${s.workspaces.map(w => `<button type="button" role="menuitemradio" aria-checked="${w.name === s.activeWs}" class="pat-nv-popitem ${w.name === s.activeWs ? 'is-cur' : ''}" data-pat-act="nws-pick" data-ws="${E(w.name)}">${av(w)}<span class="pat-nv-rl"><b>${E(w.name)}</b><span class="pat-hint" style="margin:0;display:block">${E(w.role)}</span></span>${w.name === s.activeWs ? '<span aria-hidden="true">&#10003;</span>' : ''}</button>`).join('')}
+              <hr class="pat-nv-sep">
+              ${s.creating ? createForm : addBtn}
+            </div>` : ''}
         </div>
-      `;
+        ${tenant}`;
     }
   }
 };
@@ -57263,6 +57694,38 @@ cdInit();
   const CHANGELOG_FALLBACK = {
     "entries":  [
                     {
+                        "id":  "navigation-ia-behavior-fixes-v1129",
+                        "version":  "1.12.9",
+                        "date":  "2026-12-02",
+                        "timestamp":  "12:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Navigation & IA: variant, state and responsive behavior fixes (UXD-201)",
+                        "summary":  "Side, Nested, Master-Detail, Contextual, Responsive and Workspace navigation patterns now have distinct variants, working states synced to the State dropdown, real drawers and menus, and layouts that no longer crush at narrow preview widths.",
+                        "description":  "Variants in Navigation & IA were mostly copies with styling differences, interactions did not update the State dropdown, drawers and menus were placeholders, and split layouts collapsed into letter-per-line text inside narrow canvases because they used viewport media queries. Each pattern now renders structurally distinct variants, every interaction syncs the State control, and pattern canvases use container queries so layouts stack based on the preview width.",
+                        "changes":  [
+                            "Side navigation: grouped sidebar, expandable icon-only rail, minimal flat list, and a real slide-over drawer (role=dialog, scrim, focus handling) for the drawer state.",
+                            "Nested navigation: proper tree (role=tree, aria-level, aria-expanded, aria-selected) with arrow-key navigation, Expand/Collapse All, selection dot on collapsed branches, compact directory and breadcrumb + tree variants.",
+                            "Master-Detail: working filter with empty state and Clear Filter, compact list + inspector properties, and a mobile drill-down with Back.",
+                            "Contextual navigation: scrollable article that jumps to the active section (aria-current=location), context switch, action-strip and collapsible inline TOC variants, locked Disabled state.",
+                            "Responsive navigation: Desktop/Mobile switching with drawer, accordion sheet and bottom tab bar variants; misleading desktop toggle hidden at mobile viewports.",
+                            "Navigation between workspaces: popover switcher (menuitemradio, Escape closes and returns focus), full-width account list, org rail, read-only vs editable tenant state, create-workspace flow.",
+                            "Top navigation: inline submenu, floating popover and More-overflow variants now differ in behavior; Global and Back navigation duplicate states fixed.",
+                            "All Navigation interactions now update the State dropdown to match.",
+                            "Pattern canvases use container queries so two-column layouts stack when the preview is narrow (also fixes crushed layouts in some Auth, Data and AI patterns).",
+                            "Bumped platform version to v1.12.9."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Navigation & IA (PAT_NAV)",
+                            "Pattern preview canvas layout (.pat-canvas container queries)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.9)"
+                        ],
+                        "commitMessage":  "fix(patterns): Navigation & IA variant, state and responsive behavior (UXD-201)",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "forms-pattern-behavior-sync-v1128",
                         "version":  "1.12.8",
                         "date":  "2026-11-30",
@@ -58715,10 +59178,10 @@ cdInit();
       <!-- Floating Footer: Full Metadata in Expanded | Compact GitHub Icon in Collapsed -->
       <div class="side-footer fluent-sidebar-footer">
         <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-footer-gh-link f2-footer-expanded-only">
-          <span>Meld by IDEO &middot; v1.12.8</span>
+          <span>Meld by IDEO &middot; v1.12.9</span>
           <span class="f2-footer-ext">GitHub &#8599;</span>
         </a>
-        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.8)" aria-label="GitHub Repository">
+        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.9)" aria-label="GitHub Repository">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
       </div>
@@ -61333,7 +61796,7 @@ const html = window.MeldLogo({
           <div class="card" style="margin-top:16px;background:var(--surface-subtle);border:1px solid var(--border-default);border-radius:12px;padding:20px">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
               <div>
-                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.8</span>
+                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.9</span>
                 <h3 style="margin:6px 0 2px 0;font-size:18px">Claude &amp; Figma MCP Source of Truth</h3>
                 <p class="m" style="margin:0">Deterministic design system knowledge base for LLMs, Claude Projects, and Figma Model Context Protocol (MCP) tooling.</p>
               </div>
