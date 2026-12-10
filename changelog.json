@@ -1,6 +1,39 @@
 ﻿{
     "entries":  [
                     {
+                        "id":  "data-interaction-behavior-fixes-v11210",
+                        "version":  "1.12.10",
+                        "date":  "2026-12-10",
+                        "timestamp":  "13:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Data Interaction: variant and state behavior fixes (UXD-229)",
+                        "summary":  "Data Interaction patterns now keep the State dropdown in sync with the preview, variants no longer override or silently ignore states, and nine patterns get structurally distinct variants.",
+                        "description":  "Several Data Interaction variants forced their own condition over the selected state (Empty Data States, Import, Comparison, Row Expansion), which made the State dropdown disagree with the preview and left some buttons dead. Other variants differed only by padding, and no in-preview interaction updated the State dropdown. The State now always wins, variants that name a condition move the State to match when picked, each variant has its own structure, and every interaction syncs the State control.",
+                        "changes":  [
+                            "Empty Data States: variants are now layouts (filtered table, new-workspace page, error panel) and the selected state always decides the copy; picking a variant moves the State to its condition.",
+                            "Data Table: row action menu (Escape closes), compact variant adds ID, Lead, Risk and Progress columns, density toggle works in every variant, variant-matched loading and empty states.",
+                            "Row Expansion: Collapse all works in the Expand All variant; Sub-Table variant shows a real milestone table.",
+                            "Bulk Actions: distinct top toolbar, bottom dock and pill strip, plus Clear selection.",
+                            "Saved Views: dropdown variant uses a real select with Modified, Revert and Update; split manager gets a saved-views side list.",
+                            "Data Export: export shows progress with percent before completing; split card variant uses format tiles and a summary; format preview; modal footer.",
+                            "Import Data: dry-run variant respects every step as a compact checklist; split variant shows a live preview table with mapped headers.",
+                            "Master-Detail: compact inspector with dense rows and property list; mobile Record states open the detail with Back.",
+                            "Data Comparison: diff variant shows a change list and honours All Attributes; card variant can choose A or B.",
+                            "Disabled and Read-only states show a visible lock note.",
+                            "All 16 Data Interaction patterns update the State dropdown after clicks, typing and selects.",
+                            "Bumped platform version to v1.12.10."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Data Interaction (PAT_DATA)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.10)"
+                        ],
+                        "commitMessage":  "fix(patterns): Data Interaction variant and state behavior (UXD-229)",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "navigation-ia-behavior-fixes-v1129",
                         "version":  "1.12.9",
                         "date":  "2026-12-02",

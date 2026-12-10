@@ -19070,7 +19070,7 @@ body.is-landing .wrap,
 
     <a href="#changelog" class="fluent-util-btn fluent-version-badge" title="View changelog history">
       <span class="v-dot"></span>
-      <span>v1.12.9</span>
+      <span>v1.12.10</span>
     </a>
 
     <!-- Legacy compatibility handles -->
@@ -19800,7 +19800,7 @@ body.is-landing .wrap,
     <div class="f2-footer-inner">
       <div class="f2-footer-brand">
         <span class="f2-footer-mark meld-logo-mark" data-logo-variant="symbol"><svg class="meld-symbol-svg" width="22" height="23.2" viewBox="0 0 180 190" aria-hidden="true"><use href="#meld-mark-light" class="meld-mark-for-light"/><use href="#meld-mark-dark" class="meld-mark-for-dark"/></svg></span>
-        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.9</span>
+        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.10</span>
       </div>
       <div class="f2-footer-links" aria-label="Meld 11-Module Platform Index">
         <a href="#foundations">01. Foundations</a>
@@ -39129,6 +39129,53 @@ ps4.textContent = `
   .pat-nv-org.is-cur { border-color: var(--color-action-primary); }
   .pat-nv-org.is-tog { font-size: 12px; color: var(--color-text-secondary); }
   .pat-nv-orgname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Data Interaction patterns (UXD-229) */
+  .pat-da-rowmenu { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-start; position: sticky; left: 0; width: max-content; max-width: 100%; padding: 6px; margin-top: 6px; border: 1px solid var(--color-border-default); border-radius: 6px; background: var(--color-surface-default); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+  .pat-da-pill { display: inline-flex; align-items: center; gap: 2px; flex-wrap: wrap; justify-content: center; padding: 3px 4px 3px 8px; border-radius: 999px; background: var(--color-surface-interactive); border: 1px solid var(--color-action-primary); }
+  .pat-da-dock { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--color-border-default); background: var(--color-surface-default); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); }
+  .pat-da-rowhead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; border: 0; background: var(--color-surface-default); color: var(--color-text-primary); font: inherit; text-align: left; cursor: pointer; }
+  .pat-da-rowhead:disabled { cursor: not-allowed; opacity: 0.7; }
+  .pat-da-svsplit { display: grid; grid-template-columns: minmax(120px, 170px) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .pat-da-svlist { display: flex; flex-direction: column; gap: 2px; padding-right: 10px; border-right: 1px solid var(--color-border-subtle); }
+  .pat-da-svitem { display: flex; justify-content: space-between; gap: 6px; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--color-text-primary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+  .pat-da-svitem.is-act { background: var(--color-surface-interactive); font-weight: 700; }
+  .pat-da-esframe { border: 1px solid var(--color-border-default); border-radius: 8px; overflow: hidden; background: var(--color-surface-default); }
+  .pat-da-esicon { width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; background: var(--color-surface-subtle); color: var(--color-text-secondary); }
+  .pat-da-esicon.is-sm { width: 34px; height: 34px; margin: 0; font-size: 16px; flex: none; }
+  .pat-da-espanel { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--color-border-default); border-left: 4px solid var(--color-border-default); border-radius: 8px; background: var(--color-surface-default); }
+  .pat-da-espanel.is-err { border-left-color: var(--color-border-error); }
+  .pat-da-fmt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border: 1px solid var(--color-border-default); border-radius: 8px; background: var(--color-surface-default); color: var(--color-text-primary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+  .pat-da-fmt.is-sel { border-color: var(--color-action-primary); background: var(--color-surface-interactive); box-shadow: inset 0 0 0 1px var(--color-action-primary); }
+  .pat-da-fmt:disabled { cursor: not-allowed; opacity: 0.6; }
+  .pat-da-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 8px 0 10px; font-size: 12px; }
+  .pat-da-dl dt { color: var(--color-text-muted); }
+  .pat-da-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .pat-da-pre { margin: 0 0 10px; padding: 8px 10px; border-radius: 6px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pat-da-check { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+  .pat-da-check li { display: flex; gap: 8px; align-items: flex-start; opacity: 0.6; }
+  .pat-da-check li.is-done, .pat-da-check li.is-cur { opacity: 1; }
+  .pat-da-chk { width: 20px; height: 20px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border: 1px solid var(--color-border-default); }
+  .pat-da-check li.is-done .pat-da-chk { background: var(--color-surface-success); border-color: var(--color-border-success); color: var(--color-text-success); }
+  .pat-da-check li.is-cur .pat-da-chk { border-color: var(--color-action-primary); color: var(--color-action-primary); }
+  .pat-da-mdgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; align-items: start; }
+  .pat-da-mdlist { border: 1px solid var(--color-border-default); border-radius: 6px; overflow: hidden; }
+  .pat-da-mdrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; padding: 5px 8px; border: 0; border-bottom: 1px solid var(--color-border-subtle); background: transparent; color: var(--color-text-primary); font: inherit; font-size: 11px; text-align: left; cursor: pointer; }
+  .pat-da-mdrow:last-child { border-bottom: 0; }
+  .pat-da-mdrow.is-act { background: var(--color-surface-interactive); box-shadow: inset 3px 0 0 var(--color-action-primary); font-weight: 700; }
+  .pat-da-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pat-da-diff { list-style: none; margin: 0; padding: 0; border: 1px solid var(--color-border-default); border-radius: 6px; overflow: hidden; font-size: 12px; }
+  .pat-da-diff li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--color-border-subtle); border-left: 3px solid transparent; }
+  .pat-da-diff li:last-child { border-bottom: 0; }
+  .pat-da-diff li.is-chg { border-left-color: var(--color-action-primary); background: var(--color-surface-interactive); }
+  .pat-da-diff-k { font-weight: 700; }
+  .pat-da-diff del { color: var(--color-text-error); }
+  .pat-da-diff ins { text-decoration: none; font-weight: 700; }
+  .pat-da-lock { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; padding: 6px 10px; border-radius: 6px; background: var(--color-surface-subtle); border: 1px dashed var(--color-border-default); font-size: 12px; }
+  @container (max-width: 460px) {
+    .pat-da-svsplit, .pat-da-mdgrid, .pat-split-2.pat-da-split { grid-template-columns: minmax(0, 1fr); }
+    .pat-da-svlist { flex-direction: row; flex-wrap: wrap; padding: 0 0 8px; border-right: 0; border-bottom: 1px solid var(--color-border-subtle); }
+    .pat-da-diff li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
   .pat-skel-clamp { height: 56px; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 `;
 document.head.append(ps4);
@@ -45715,8 +45762,8 @@ const PAT_DATA = {
       else if (/Step 3/i.test(st)) s.step = 3;
       else if (/Completed/i.test(st)) { s.step = 3; s.done = true; }
     } else if (id === 'data-masterdetail') {
-      if (/Record 3/i.test(st)) s.activeId = 'D-103';
-      else if (/Updated/i.test(st)) { s.activeId = 'D-102'; s.rows[1].status = 'Review'; }
+      if (/Record 3/i.test(st)) { s.activeId = 'D-103'; s.mobileDetail = true; }
+      else if (/Updated/i.test(st)) { s.activeId = 'D-102'; s.rows[1].status = 'Review'; s.mobileDetail = true; }
       else if (/Empty/i.test(st)) s.activeId = '';
     } else if (id === 'data-dashfilter') {
       if (/San Francisco/i.test(st)) s.studio = 'San Francisco';
@@ -45737,7 +45784,7 @@ const PAT_DATA = {
     return `<span class="bdg ${cls}" style="font-size:10px">${E(st)}</span>`;
   },
 
-  handleInput(pat, el) {
+  inputAction(pat, el) {
     const s = this.ensure(pat.id);
     const k = el.dataset.patField;
     if (pat.id === 'data-searchfilter' && k === 'q') { s.query = el.value; patDraw(); return true; }
@@ -45751,7 +45798,7 @@ const PAT_DATA = {
     return false;
   },
 
-  handleChange(pat, el) {
+  changeAction(pat, el) {
     const s = this.ensure(pat.id);
     const k = el.dataset.patField;
     if (pat.id === 'data-advfilter') {
@@ -45778,6 +45825,11 @@ const PAT_DATA = {
       if (k === 'studio') { s.studio = el.value; s.resetBanner = false; patDraw(); return true; }
       if (k === 'quarter') { s.quarter = el.value; s.resetBanner = false; patDraw(); return true; }
     }
+    if (pat.id === 'data-savedviews' && k === 'viewSel') {
+      const s2 = this.ensure(pat.id); const vw = s2.views.find(v => v.name === el.value);
+      if (vw) { s2.activeView = vw.name; s2.filterStatus = vw.status; s2.minBudget = vw.minBudget; s2.dirty = false; }
+      patDraw(); return true;
+    }
     if (pat.id === 'data-compare') {
       if (k === 'itemA') { s.itemA = el.value; patDraw(); return true; }
       if (k === 'itemB') { s.itemB = el.value; patDraw(); return true; }
@@ -45785,7 +45837,11 @@ const PAT_DATA = {
     return false;
   },
 
-  handleKeydown(pat, e) {
+  keyAction(pat, e) {
+    if (pat.id === 'data-table' && e.key === 'Escape') {
+      const s = this.ensure('data-table');
+      if (s.menuRow) { const rid = s.menuRow; s.menuRow = null; e.preventDefault(); patDraw(); const f = document.querySelector(`#p-pv [data-pat-act="dt-menu"][data-row="${rid}"]`); if (f) f.focus(); return true; }
+    }
     if (pat.id === 'data-inlineedit' && e.target.dataset && e.target.dataset.patField === 'inlineVal') {
       if (e.key === 'Enter') { e.preventDefault(); this.commitInlineEdit(); return true; }
       if (e.key === 'Escape') { e.preventDefault(); const s = this.ensure('data-inlineedit'); s.editRowId = null; s.err = ''; patDraw(); return true; }
@@ -45806,9 +45862,38 @@ const PAT_DATA = {
     patDraw();
   },
 
-  handleClick(pat, act, btn) {
+  handleAction(pat, act, btn) {
     const id = pat.id;
     const s = this.ensure(id);
+    if (id === 'data-table' && act === 'dt-menu') {
+      const rid = btn.dataset.row; s.menuRow = s.menuRow === rid ? null : rid; patDraw();
+      const f = document.querySelector(s.menuRow ? '#p-pv [role="menu"] [role="menuitem"]' : `#p-pv [data-pat-act="dt-menu"][data-row="${rid}"]`);
+      if (f) f.focus();
+      return true;
+    }
+    if (id === 'data-table' && act === 'dt-density') s.menuRow = null;
+    if (id === 'data-table' && act === 'dt-open') { const r = s.rows.find(x => x.id === btn.dataset.row); s.menuRow = null; toast('Opening ' + (r ? r.name : 'record')); patDraw(); return true; }
+    if (id === 'data-bulkactions') {
+      if (act === 'ba-clear') { s.selected = []; s.confirmArchive = false; s.banner = ''; patDraw(); return true; }
+      if (act === 'ba-toggle-row' || act === 'ba-toggle-all') s.banner = '';
+    }
+    if (id === 'data-rowexpansion' && act === 're-set') { s.expanded = btn.dataset.mode === 'all' ? s.rows.map(r => r.id) : []; patDraw(); return true; }
+    if (id === 'data-savedviews') {
+      const vw = s.views.find(v => v.name === s.activeView);
+      if (act === 'sv-revert') { if (vw) { s.filterStatus = vw.status; s.minBudget = vw.minBudget; } s.dirty = false; patDraw(); return true; }
+      if (act === 'sv-update') { if (vw) { vw.status = s.filterStatus; vw.minBudget = s.minBudget; } s.dirty = false; toast('Updated view "' + s.activeView + '"'); patDraw(); return true; }
+    }
+    if (id === 'data-emptystates' && act === 'es-secondary') { toast((btn.dataset.msg || 'Action') + ' (demo)'); return true; }
+    if (id === 'data-export') {
+      if (act === 'ex-run') {
+        if (s.status === 'exporting') return true;
+        s.status = 'exporting'; s.progress = 35; s.dlMsg = ''; patDraw();
+        this.later(id, s, 450, () => { s.progress = 75; });
+        this.later(id, s, 900, () => { this.handleAction(pat, 'ex-run-now', btn); });
+        return true;
+      }
+      if (act === 'ex-cancel') { if (s.status === 'exporting') { s.status = 'ready'; s.progress = 0; toast('Export cancelled'); } else toast('Export dialog closed (demo)'); patDraw(); return true; }
+    }
 
     if (id === 'data-table') {
       if (act === 'dt-density') { s.density = btn.dataset.mode; patDraw(); return true; }
@@ -45908,7 +45993,7 @@ const PAT_DATA = {
         if (!s.cols[col] || checkedCnt > 1) s.cols[col] = !s.cols[col];
         patDraw(); return true;
       }
-      if (act === 'ex-run') {
+      if (act === 'ex-run-now') {
         const rows = s.scope === 'active' ? this.baseRecords().filter(r => r.status === 'Active') : this.baseRecords();
         const cols = Object.keys(s.cols).filter(k => s.cols[k]);
         let content = '';
@@ -45951,57 +46036,162 @@ const PAT_DATA = {
     const isDis = /Disabled|Read-Only/i.test(state);
     const fn = this.renderers[pat.id];
     if (!fn) return null;
-    return fn.call(this, pat, this.ensure(pat.id), { variant, state, theme, isDis, disAttr: isDis ? 'disabled' : '' });
+    const s = this.ensure(pat.id);
+    this.lastVariant = this.lastVariant || {};
+    const prev = this.lastVariant[pat.id];
+    this.lastVariant[pat.id] = variant;
+    if (prev !== undefined && prev !== variant && typeof PAT_M !== 'undefined' && PAT_M.activePatId === pat.id && !isDis) {
+      if (this.applyVariantDefaults(pat.id, variant, s)) setTimeout(() => this.syncStateLabel(pat), 0);
+    }
+    const html = fn.call(this, pat, s, { variant, state, theme, isDis, disAttr: isDis ? 'disabled' : '' });
+    if (!isDis || !html) return html;
+    const ro = /Read-Only/i.test(state);
+    return `<div class="pat-da-lock" role="note"><span class="bdg bd-inf" style="font-size:10px">${ro ? 'Read-only' : 'Disabled'}</span><span>${ro ? 'Viewing only. Editing is locked for your role.' : 'Controls are locked until data access is restored.'}</span></div>` + html;
   },
+
+  // Variants whose name is a condition move the state to that condition when picked, so the State dropdown and the preview never disagree.
+  applyVariantDefaults(id, variant, s) {
+    if (id === 'data-emptystates') {
+      s.mode = /Zero Data/i.test(variant) ? 'zero-data' : /Fetch Error/i.test(variant) ? 'error' : 'filter-zero';
+      s.restored = false; return true;
+    }
+    if (id === 'data-compare') { s.diffOnly = /Differences-Only/i.test(variant); return true; }
+    if (id === 'data-rowexpansion' && /Expand All/i.test(variant)) { s.expanded = s.rows.map(r => r.id); return true; }
+    return false;
+  },
+
+  // Runs fn after a short simulated delay, unless the pattern was reset or switched meanwhile.
+  later(id, s, ms, fn) {
+    setTimeout(() => {
+      if (this.state[id] !== s) return;
+      fn();
+      if (typeof PAT_M !== 'undefined' && PAT_M.activePatId === id) { patDraw(); this.syncStateLabel({ id }); }
+    }, ms);
+  },
+
+  sfMatches(s) {
+    const q = (s.query || '').trim().toLowerCase();
+    return s.rows.filter(r => (s.statusFilter === 'All' || r.status === s.statusFilter) && (!q || (r.name + ' ' + r.client + ' ' + r.studio + ' ' + r.lead).toLowerCase().includes(q)));
+  },
+
+  afMatches(s) {
+    const evalRule = (r, rule) => {
+      const v = String(rule.val || '').trim().toLowerCase();
+      if (rule.field === 'budget') { const num = parseFloat(v); if (isNaN(num)) return true; return rule.op === 'gte' ? r.budget >= num : rule.op === 'lte' ? r.budget <= num : r.budget === num; }
+      const rv = String(r[rule.field] || '').toLowerCase();
+      return rule.op === 'contains' ? rv.includes(v) : rv === v;
+    };
+    return s.rows.filter(r => !s.rules.length || (s.conjunction === 'AND' ? s.rules.every(ru => evalRule(r, ru)) : s.rules.some(ru => evalRule(r, ru))));
+  },
+
+  // Maps the live demo data back to the State dropdown after an interaction.
+  deriveState(id, cur) {
+    if (/Disabled|Read-Only/i.test(cur || '')) return null;
+    const s = this.ensure(id);
+    const base = this.baseRecords();
+    if (id === 'data-table') return s.loading ? 'Loading Rows Skeleton' : s.empty ? 'Empty Table State' : s.menuRow ? 'Row Action Focused' : s.density === 'compact' ? 'High-Density View' : 'Default (Populated)';
+    if (id === 'data-searchfilter') return !this.sfMatches(s).length ? 'No Matching Results' : (s.query.trim() || s.statusFilter !== 'All') ? 'Filtered by Query & Chip' : 'Default (All 6 Records)';
+    if (id === 'data-advfilter') return s.err ? 'Validation Error' : !this.afMatches(s).length ? 'Zero Matches (Over-Constrained)' : s.conjunction === 'OR' ? 'OR Conjunction Active' : 'Default (2 Active Conditions)';
+    if (id === 'data-sort') return s.key === 'name' ? 'Sorted Name (Ascending)' : s.key === 'status' ? 'Sorted Status' : 'Sorted Budget (Descending)';
+    if (id === 'data-pagination') { const tp = Math.max(1, Math.ceil(s.allRows.length / s.pageSize)); return s.pageSize === 9 ? 'Large Page Size (9/page)' : s.page === tp ? 'Last Page (Next Disabled)' : s.page > 1 ? 'Middle Page (Page 2)' : 'Page 1 Active'; }
+    if (id === 'data-bulkselect') return !s.selected.length ? 'None Selected (0)' : s.selected.length === s.rows.length ? 'All Page Selected (5 of 5)' : 'Partial / Indeterminate (2 of 5)';
+    if (id === 'data-bulkactions') return s.confirmArchive ? 'Archive Warning / Confirmation' : s.banner ? 'Batch Status Updated' : !s.selected.length ? '0 Items Selected (Idle Prompt)' : '3 Items Selected (Toolbar Active)';
+    if (id === 'data-inlineedit') return s.err ? 'Validation Error (Empty / Bad Value)' : s.editRowId ? 'Cell Actively Editing' : s.savedRowId ? 'Saved Successfully Highlight' : 'Read Mode (Click to Edit)';
+    if (id === 'data-rowexpansion') return !s.expanded.length ? 'All Rows Collapsed' : s.expanded.length === s.rows.length ? 'All Rows Expanded' : '1 Row Expanded (Default)';
+    if (id === 'data-colcustom') { const d = this.defaults(id); return s.banner ? 'Reset to Baseline' : s.cols.some(c => !c.vis) ? 'Hidden Columns (2 Disabled)' : s.cols.map(c => c.k).join() !== d.cols.map(c => c.k).join() ? 'Reordered Columns + Pinned Name' : 'Default (All 5 Columns Active)'; }
+    if (id === 'data-savedviews') return s.dirty ? 'Custom Modified Dirty View' : !['All', 'Active Review', 'High Budget ($150k+)'].includes(s.activeView) ? 'New Custom View Created' : s.activeView === 'Active Review' ? 'Review Queue View' : s.activeView === 'All' ? 'All Engagements View' : null;
+    if (id === 'data-emptystates') return s.restored ? 'Sample Data Restored' : s.mode === 'zero-data' ? 'Clean Workspace (0 Records)' : s.mode === 'error' ? 'Permission / Fetch Error' : 'Filter Zero Matches (Clear Filters)';
+    if (id === 'data-export') return s.status === 'exporting' ? 'Exporting Progress (75%)' : s.status === 'done' ? 'Export Downloaded Banner' : s.format === 'JSON' ? 'JSON Structured Schema Selected' : 'Ready to Configure (CSV)';
+    if (id === 'data-import') return s.done ? 'Import Completed' : s.step === 3 ? 'Step 3: Dry-Run (1 Warning Detected)' : s.step === 2 ? 'Step 2: Column Header Mapping' : 'Step 1: Select CSV Source';
+    if (id === 'data-masterdetail') { if (!s.activeId) return 'Empty / Deselected'; if (s.rows.some(r => (base.find(x => x.id === r.id) || {}).status !== r.status)) return 'Status Updated inline'; return s.activeId === 'D-103' ? 'Record 3 Selected (Review Status)' : s.activeId === 'D-101' ? 'Record 1 Selected (Connected Mobility)' : null; }
+    if (id === 'data-dashfilter') return s.resetBanner ? 'Reset Filters' : s.studio === 'San Francisco' ? 'San Francisco Studio Filter' : s.studio === 'Europe' ? 'Europe Region Slice' : s.studio === 'All' ? 'All Studios (Q4 Baseline)' : null;
+    if (id === 'data-compare') return s.itemA === s.itemB ? 'Identical Items Notice' : s.diffOnly ? 'Differences Only Filtered' : 'All Attributes Compared';
+    return null;
+  },
+
+  syncStateLabel(pat) {
+    if (typeof PAT_M === 'undefined' || PAT_M.activePatId !== pat.id) return;
+    const next = this.deriveState(pat.id, PAT_M.st);
+    if (!next || next === PAT_M.st) return;
+    const spec = (typeof PAT_SPEC !== 'undefined' && PAT_SPEC[pat.id]) || {};
+    if (spec.states && !spec.states.includes(next)) return;
+    PAT_M.st = next;
+    const sel = document.getElementById('pat-ctl-st');
+    if (sel) sel.value = next;
+    if (typeof patUpdateMetaBar === 'function') patUpdateMetaBar();
+  },
+
+  handleClick(pat, act, btn) { const h = this.handleAction(pat, act, btn); if (h) this.syncStateLabel(pat); return h; },
+  handleInput(pat, el) { const h = this.inputAction(pat, el); if (h) this.syncStateLabel(pat); return h; },
+  handleChange(pat, el) { const h = this.changeAction(pat, el); if (h) this.syncStateLabel(pat); return h; },
+  handleKeydown(pat, e) { const h = this.keyAction(pat, e); if (h) this.syncStateLabel(pat); return h; },
 
   renderers: {
     'data-table'(pat, s, ctx) {
-      const compact = s.density === 'compact' || /Compact/i.test(ctx.variant);
+      const isCompactVar = /Compact/i.test(ctx.variant);
       const isCardVar = /Card Stack/i.test(ctx.variant);
-      const pad = compact ? '5px 8px' : '10px 12px';
+      const dense = s.density === 'compact';
+      const D = ctx.disAttr;
+      const pad = dense ? '4px 8px' : isCompactVar ? '6px 8px' : '10px 12px';
+      const fs = isCompactVar || dense ? '11px' : '12px';
+      const cols = isCompactVar
+        ? [['ID', 'left'], ['Engagement', 'left'], ['Client', 'left'], ['Lead', 'left'], ['Budget', 'right'], ['Risk', 'left'], ['Progress', 'left'], ['Status', 'left'], ['', 'right']]
+        : [['Engagement', 'left'], ['Client', 'left'], ['Budget', 'right'], ['Status', 'left'], ['Actions', 'right']];
+      const headRow = `<tr style="background:var(--color-surface-subtle);border-bottom:1px solid var(--color-border-default)">${cols.map(([l, a]) => `<th scope="col" style="padding:${pad};text-align:${a};white-space:nowrap">${l}</th>`).join('')}</tr>`;
+      const header = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div><b style="font-size:14px">Studio Engagements${s.loading || s.empty ? '' : ' (' + s.rows.length + ')'}</b>${s.notice ? ` <span class="bdg bd-su" style="font-size:10px">${E(s.notice)}</span>` : ''}${s.loading ? ` <span class="bdg bd-inf" style="font-size:10px">Loading rows...</span>` : ''}</div>
+          <div role="group" aria-label="Row density" style="display:flex;gap:4px">
+            <button type="button" class="mb ${!dense?'v-primary':'v-secondary'}" aria-pressed="${!dense}" style="--mb-h:26px;font-size:11px;padding:0 8px" data-pat-act="dt-density" data-mode="comfortable" ${D || (s.loading || s.empty ? 'disabled' : '')}>Comfortable</button>
+            <button type="button" class="mb ${dense?'v-primary':'v-secondary'}" aria-pressed="${dense}" style="--mb-h:26px;font-size:11px;padding:0 8px" data-pat-act="dt-density" data-mode="compact" ${D || (s.loading || s.empty ? 'disabled' : '')}>High density</button>
+          </div>
+        </div>`;
       if (s.loading) {
-        return `<div class="pat-box"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>Engagements Directory</b><span class="bdg bd-inf" style="font-size:10px">Loading...</span></div>${[1,2,3].map(() => `<div class="pat-skel" style="height:32px;margin-bottom:8px"></div>`).join('')}</div>`;
+        const sk = isCardVar
+          ? [1, 2, 3].map(() => `<div class="pat-subbox" style="padding:10px;margin-bottom:8px"><div class="pat-skel" style="height:12px;width:60%;margin-bottom:6px"></div><div class="pat-skel" style="height:10px;width:40%"></div></div>`).join('')
+          : `<div class="pat-table-wrap"><table style="width:100%;border-collapse:collapse;font-size:${fs}"><thead>${headRow}</thead><tbody>${[...Array(isCompactVar ? 6 : 3)].map(() => `<tr><td colspan="${cols.length}" style="padding:${isCompactVar ? '3px 8px' : '6px 12px'}"><div class="pat-skel" style="height:${isCompactVar ? 14 : 22}px"></div></td></tr>`).join('')}</tbody></table></div>`;
+        return `<div aria-busy="true">${header}${sk}</div>`;
       }
       if (s.empty) {
-        return `<div class="pat-subbox" style="text-align:center;padding:24px"><p style="margin:0 0 8px;font-weight:700">No table records loaded</p><button type="button" class="mb v-primary" style="--mb-h:32px;font-size:12px" data-pat-act="dt-restore" ${ctx.disAttr}>Load Engagements</button></div>`;
+        const msg = `<p style="margin:0 0 4px;font-weight:700">No engagement records yet</p><p class="pat-hint" style="margin:0 0 10px">Rows appear here once a project is created or imported.</p><button type="button" class="mb v-primary" style="--mb-h:32px;font-size:12px" data-pat-act="dt-restore" ${D}>Load Engagements</button>`;
+        return header + (isCardVar
+          ? `<div class="pat-subbox" style="text-align:center;padding:24px">${msg}</div>`
+          : `<div class="pat-table-wrap"><table style="width:100%;border-collapse:collapse;font-size:${fs}"><thead>${headRow}</thead><tbody><tr><td colspan="${cols.length}" style="padding:24px 12px;text-align:center">${msg}</td></tr></tbody></table></div>`);
       }
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <div><b style="font-size:14px">Studio Engagements (${s.rows.length})</b>${s.notice ? ` <span class="bdg bd-su" style="font-size:10px">${E(s.notice)}</span>` : ''}</div>
-          <div style="display:flex;gap:4px">
-            <button type="button" class="mb ${!compact?'v-primary':'v-secondary'}" style="--mb-h:26px;font-size:11px;padding:0 8px" data-pat-act="dt-density" data-mode="comfortable" ${ctx.disAttr}>Comfortable</button>
-            <button type="button" class="mb ${compact?'v-primary':'v-secondary'}" style="--mb-h:26px;font-size:11px;padding:0 8px" data-pat-act="dt-density" data-mode="compact" ${ctx.disAttr}>Compact</button>
-          </div>
+      const menuBtn = r => `<button type="button" class="mb ${s.menuRow===r.id?'v-primary':'v-ghost'}" style="--mb-h:24px;padding:0 8px;font-size:13px;line-height:1" aria-label="Row actions for ${E(r.name)}" aria-haspopup="menu" aria-expanded="${s.menuRow===r.id}" data-pat-act="dt-menu" data-row="${r.id}" ${D}>&#8943;</button>`;
+      const menu = r => `<div role="menu" aria-label="Actions for ${E(r.name)}" class="pat-da-rowmenu"><button type="button" role="menuitem" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="dt-flag" data-row="${r.id}" ${D}>Mark as ${r.status === 'Review' ? 'Active' : 'Review'}</button><button type="button" role="menuitem" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="dt-open" data-row="${r.id}" ${D}>Open record</button></div>`;
+      if (isCardVar) {
+        return header + `<div style="display:flex;flex-direction:column;gap:8px">${s.rows.slice(0, 4).map(r => `
+          <div class="pat-subbox" style="padding:${dense ? '6px 10px' : '10px'}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+              <div style="min-width:0"><b style="font-size:13px">${E(r.name)}</b><div class="pat-hint" style="margin:2px 0 0">${E(r.client)} &middot; Lead: ${E(r.lead)}</div></div>
+              ${menuBtn(r)}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px"><span style="font-family:monospace;font-weight:700;font-size:12px">${this.fmtMoney(r.budget)}</span>${this.statusBadge(r.status)}</div>
+            ${s.menuRow === r.id ? menu(r) : ''}
+          </div>`).join('')}</div>`;
+      }
+      return header + `
+        <div class="pat-table-wrap">
+          <table style="width:100%;border-collapse:collapse;font-size:${fs}">
+            <thead>${headRow}</thead>
+            <tbody>
+              ${s.rows.map((r, i) => `
+                <tr style="border-bottom:1px solid var(--color-border-subtle);background:${!isCompactVar && i % 2 === 1 ? 'var(--color-surface-subtle)' : 'transparent'}">
+                  ${isCompactVar ? `<td style="padding:${pad};font-family:monospace;white-space:nowrap">${r.id}</td>` : ''}
+                  <td style="padding:${pad}"><b>${E(r.name)}</b></td>
+                  <td style="padding:${pad}">${E(r.client)}</td>
+                  ${isCompactVar ? `<td style="padding:${pad};white-space:nowrap">${E(r.lead)}</td>` : ''}
+                  <td style="padding:${pad};text-align:right;font-family:monospace">${this.fmtMoney(r.budget)}</td>
+                  ${isCompactVar ? `<td style="padding:${pad}">${E(r.risk)}</td><td style="padding:${pad};min-width:70px"><div class="pat-prog-track" style="height:4px" aria-label="${r.pct}% complete"><div class="pat-prog-fill" style="width:${r.pct}%"></div></div></td>` : ''}
+                  <td style="padding:${pad}">${this.statusBadge(r.status)}</td>
+                  <td style="padding:${pad};text-align:right;white-space:nowrap">${menuBtn(r)}</td>
+                </tr>
+                ${s.menuRow === r.id ? `<tr><td colspan="${cols.length}" style="padding:0 8px 8px">${menu(r)}</td></tr>` : ''}
+              `).join('')}
+            </tbody>
+          </table>
         </div>
-        ${isCardVar ? `
-          <div style="display:flex;flex-direction:column;gap:8px">
-            ${s.rows.slice(0, 4).map(r => `
-              <div class="pat-subbox" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:10px">
-                <div><b style="font-size:13px">${E(r.name)}</b><div class="pat-hint" style="margin:2px 0 0">${E(r.client)} &middot; Lead: ${E(r.lead)}</div></div>
-                <div style="display:flex;align-items:center;gap:8px"><span style="font-family:monospace;font-weight:700;font-size:12px">${this.fmtMoney(r.budget)}</span>${this.statusBadge(r.status)}</div>
-              </div>
-            `).join('')}
-          </div>
-        ` : `
-          <div class="pat-table-wrap">
-            <table style="width:100%;border-collapse:collapse;font-size:${compact?'11px':'12px'}">
-              <thead><tr style="background:var(--color-surface-subtle);border-bottom:1px solid var(--color-border-default)"><th style="padding:${pad};text-align:left">Engagement</th><th style="padding:${pad};text-align:left">Client</th><th style="padding:${pad};text-align:right">Budget</th><th style="padding:${pad};text-align:left">Status</th><th style="padding:${pad};text-align:right">Action</th></tr></thead>
-              <tbody>
-                ${s.rows.map((r, i) => `
-                  <tr style="border-bottom:1px solid var(--color-border-subtle);background:${i%2===1?'var(--color-surface-subtle)':'transparent'}">
-                    <td style="padding:${pad}"><b>${E(r.name)}</b></td>
-                    <td style="padding:${pad}">${E(r.client)}</td>
-                    <td style="padding:${pad};text-align:right;font-family:monospace">${this.fmtMoney(r.budget)}</td>
-                    <td style="padding:${pad}">${this.statusBadge(r.status)}</td>
-                    <td style="padding:${pad};text-align:right;white-space:nowrap">
-                      <button type="button" class="mb ${s.menuRow===r.id?'v-primary':'v-ghost'}" style="--mb-h:24px;padding:0 6px;font-size:11px;${s.menuRow===r.id?'outline:2px solid var(--color-border-focus);outline-offset:1px;':''}" data-pat-act="dt-flag" data-row="${r.id}" ${ctx.disAttr}>Toggle Status</button>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        `}
       `;
     },
 
@@ -46247,24 +46437,17 @@ const PAT_DATA = {
     },
 
     'data-bulkactions'(pat, s, ctx) {
-      const cnt = s.selected.length;
+      const cnt = s.selected.length, total = s.rows.length;
       const isDock = /Floating Bottom/i.test(ctx.variant);
       const isPill = /Pill Strip/i.test(ctx.variant);
-      const toolbar = cnt > 0 ? `
-        <div role="region" aria-label="Bulk actions" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:${isPill?'4px 10px':'8px 12px'};border-radius:${isPill?'999px':'6px'};background:var(--color-surface-interactive);border:1px solid var(--color-action-primary);margin-${isDock?'top':'bottom'}:10px">
-          <span style="font-size:12px;font-weight:700">${cnt} Items Selected</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="mb v-primary" style="--mb-h:28px;font-size:11px" data-pat-act="ba-approve" ${ctx.disAttr}>Approve Selected</button>
-            <button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px;color:var(--color-text-error)" data-pat-act="ba-ask-archive" ${ctx.disAttr}>Archive (${cnt})</button>
-          </div>
-        </div>
-      ` : `<div class="pat-subbox" style="margin-${isDock?'top':'bottom'}:10px;padding:8px 12px;font-size:12px">Select 1 or more rows to reveal batch mutation actions.</div>`;
+      const D = ctx.disAttr;
+      const triIcon = cnt === total ? '&#9745;' : cnt ? '&#9635;' : '&#9744;';
       const rowsHtml = `
-        <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;flex-direction:column;gap:${isPill ? 3 : 5}px">
           ${s.rows.map(r => {
             const sel = s.selected.includes(r.id);
             return `
-              <button type="button" class="pat-file-row" style="width:100%;text-align:left;cursor:pointer;padding:7px 10px;background:${sel?'var(--color-surface-interactive)':'var(--color-surface-default)'}" data-pat-act="ba-toggle-row" data-row="${r.id}" ${ctx.disAttr}>
+              <button type="button" class="pat-file-row" aria-pressed="${sel}" style="width:100%;text-align:left;cursor:pointer;padding:${isPill ? '5px 8px' : '7px 10px'};background:${sel?'var(--color-surface-interactive)':'var(--color-surface-default)'}" data-pat-act="ba-toggle-row" data-row="${r.id}" ${D}>
                 <span style="font-size:12px">${sel?'&#9745;':'&#9744;'} <b>${E(r.name)}</b></span>
                 ${this.statusBadge(r.status)}
               </button>
@@ -46272,18 +46455,48 @@ const PAT_DATA = {
           }).join('')}
         </div>
       `;
+      let bar;
+      if (isPill) {
+        bar = `<div style="display:flex;justify-content:center;margin-bottom:10px">${cnt ? `
+          <div role="toolbar" aria-label="Bulk actions" class="pat-da-pill">
+            <b style="font-size:11px;padding:0 4px">${cnt} selected</b>
+            <button type="button" class="mb v-ghost" style="--mb-h:24px;font-size:11px;padding:0 8px" data-pat-act="ba-approve" ${D}>Approve</button>
+            <button type="button" class="mb v-ghost" style="--mb-h:24px;font-size:11px;padding:0 8px;color:var(--color-text-error)" data-pat-act="ba-ask-archive" ${D}>Archive</button>
+            <button type="button" class="mb v-ghost" style="--mb-h:24px;font-size:11px;padding:0 6px" aria-label="Clear selection" data-pat-act="ba-clear" ${D}>&#10005;</button>
+          </div>` : `<span class="pat-hint" style="margin:0">Tick rows to show the action pill.</span>`}</div>`;
+      } else if (isDock) {
+        bar = `<div class="pat-da-dock" role="toolbar" aria-label="Bulk actions">${cnt ? `
+            <b style="font-size:12px">${cnt} of ${total} selected</b>
+            <span style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="mb v-ghost" style="--mb-h:28px;font-size:11px" data-pat-act="ba-clear" ${D}>Deselect</button>
+              <button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px;color:var(--color-text-error)" data-pat-act="ba-ask-archive" ${D}>Archive</button>
+              <button type="button" class="mb v-primary" style="--mb-h:28px;font-size:11px" data-pat-act="ba-approve" ${D}>Approve</button>
+            </span>` : `<span class="pat-hint" style="margin:0">Select rows above. Actions dock here.</span>`}</div>`;
+      } else {
+        bar = `<div role="toolbar" aria-label="Bulk actions" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-radius:6px;background:${cnt ? 'var(--color-surface-interactive)' : 'var(--color-surface-subtle)'};border:1px solid ${cnt ? 'var(--color-action-primary)' : 'var(--color-border-subtle)'};margin-bottom:10px">
+            <span style="display:flex;align-items:center;gap:6px">
+              <button type="button" class="mb v-ghost" style="--mb-h:26px;padding:0 6px;font-size:13px" aria-label="${cnt === total ? 'Deselect all' : 'Select all'}" data-pat-act="ba-toggle-all" ${D}>${triIcon}</button>
+              <b style="font-size:12px">${cnt ? cnt + ' Items Selected' : 'Select rows to act on them'}</b>
+            </span>
+            ${cnt ? `<div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="mb v-primary" style="--mb-h:28px;font-size:11px" data-pat-act="ba-approve" ${D}>Approve Selected</button>
+              <button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px;color:var(--color-text-error)" data-pat-act="ba-ask-archive" ${D}>Archive (${cnt})</button>
+              <button type="button" class="mb v-ghost" style="--mb-h:28px;font-size:11px" data-pat-act="ba-clear" ${D}>Clear</button>
+            </div>` : ''}
+          </div>`;
+      }
       return `
         ${s.banner ? `<div class="msg su" role="status" style="margin-bottom:8px;padding:6px 10px;font-size:12px">&#10003; ${E(s.banner)}</div>` : ''}
         ${s.confirmArchive ? `
-          <div class="msg er" role="alertdialog" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 10px;font-size:12px">
-            <span>Archive <b>${cnt} selected records</b>?</span>
+          <div class="msg er" role="alertdialog" aria-label="Confirm archive" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 10px;font-size:12px">
+            <span>Archive <b>${cnt} selected records</b>? They leave active views.</span>
             <span style="display:flex;gap:6px">
-              <button type="button" class="mb v-destructive" style="--mb-h:26px;font-size:11px" data-pat-act="ba-exec-archive" ${ctx.disAttr}>Confirm Archive</button>
-              <button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="ba-cancel" ${ctx.disAttr}>Cancel</button>
+              <button type="button" class="mb v-destructive" style="--mb-h:26px;font-size:11px" data-pat-act="ba-exec-archive" ${D}>Confirm Archive</button>
+              <button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="ba-cancel" ${D}>Cancel</button>
             </span>
           </div>
         ` : ''}
-        ${!isDock ? toolbar + rowsHtml : rowsHtml + toolbar}
+        ${isDock ? rowsHtml + bar : bar + rowsHtml}
       `;
     },
 
@@ -46329,38 +46542,45 @@ const PAT_DATA = {
     },
 
     'data-rowexpansion'(pat, s, ctx) {
-      const isExpandAllVar = /Expand All/i.test(ctx.variant);
+      const isMulti = /Expand All/i.test(ctx.variant);
       const isSub = /Sub-Table/i.test(ctx.variant);
-      const expList = isExpandAllVar && s.expanded.length < s.rows.length ? s.rows.map(r => r.id) : s.expanded;
-      const allExp = expList.length === s.rows.length;
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <span style="font-size:12px;font-weight:700">${expList.length} of ${s.rows.length} Rows Expanded</span>
-          <button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px" data-pat-act="re-all" ${ctx.disAttr}>${allExp ? 'Collapse All' : 'Expand All'}</button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px">
+      const D = ctx.disAttr;
+      const n = s.expanded.length, total = s.rows.length;
+      const milestones = r => [
+        ['Discovery readout', 'Sep 12', 'Done'],
+        ['Prototype review', 'Oct 24', r.pct >= 60 ? 'Done' : 'In progress'],
+        ['Architecture QA signoff', 'Dec 18', r.pct >= 95 ? 'Done' : 'Next']
+      ];
+      const detail = r => isSub ? `
+          <table style="width:100%;border-collapse:collapse;font-size:11px" aria-label="Milestones for ${E(r.name)}">
+            <thead><tr style="border-bottom:1px solid var(--color-border-subtle)"><th scope="col" style="text-align:left;padding:4px 6px">Milestone</th><th scope="col" style="text-align:left;padding:4px 6px">Due</th><th scope="col" style="text-align:left;padding:4px 6px">Status</th></tr></thead>
+            <tbody>${milestones(r).map(([m, d, st]) => `<tr><td style="padding:4px 6px">${m}</td><td style="padding:4px 6px">${d}</td><td style="padding:4px 6px"><span class="bdg ${st === 'Done' ? 'bd-su' : st === 'Next' ? 'bd-wa' : 'bd-inf'}" style="font-size:9px">${st}</span></td></tr>`).join('')}</tbody>
+          </table>` : `
+          <div class="pat-grid-2">
+            <div><b>Lead:</b> ${E(r.lead)}</div>
+            <div><b>Studio:</b> ${E(r.studio)}</div>
+            <div><b>Completion:</b> ${r.pct}%</div>
+            <div><b>Risk Rating:</b> ${E(r.risk)}</div>
+          </div>`;
+      const top = isMulti ? `
+        <div role="toolbar" aria-label="Expansion controls" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;padding:6px 8px;border-radius:6px;background:var(--color-surface-subtle)">
+          <b style="font-size:12px">${n} of ${total} rows expanded</b>
+          <span style="display:flex;gap:6px">
+            <button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="re-set" data-mode="all" ${D || (n === total ? 'disabled' : '')}>Expand all</button>
+            <button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px" data-pat-act="re-set" data-mode="none" ${D || (n === 0 ? 'disabled' : '')}>Collapse all</button>
+          </span>
+        </div>` : `<p class="pat-hint" style="margin:0 0 8px">${n} of ${total} expanded &middot; ${isSub ? 'open a row to see its milestone sub-table' : 'open a row to see its detail panel'}.</p>`;
+      return top + `
+        <div style="display:flex;flex-direction:column;gap:${isMulti ? 4 : 6}px">
           ${s.rows.map(r => {
-            const exp = expList.includes(r.id);
+            const exp = s.expanded.includes(r.id);
             return `
               <div style="border:1px solid var(--color-border-default);border-radius:6px;overflow:hidden">
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--color-surface-default)">
-                  <div style="display:flex;align-items:center;gap:8px">
-                    <button type="button" class="mb v-ghost" style="--mb-h:26px;padding:0 6px;font-size:12px" aria-expanded="${exp?'true':'false'}" data-pat-act="re-toggle" data-row="${r.id}" ${ctx.disAttr}>${exp ? '&#9660;' : '&#9654;'}</button>
-                    <b style="font-size:12px">${E(r.name)}</b>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:8px;font-size:12px"><span>${this.fmtMoney(r.budget)}</span>${this.statusBadge(r.status)}</div>
-                </div>
-                ${exp ? `
-                  <div class="pat-subbox" style="border:0;border-top:1px solid var(--color-border-subtle);border-radius:0;padding:10px 12px 10px 34px;font-size:12px">
-                    <div class="pat-grid-2">
-                      <div><b>Lead:</b> ${E(r.lead)}</div>
-                      <div><b>Studio:</b> ${E(r.studio)}</div>
-                      <div><b>Completion:</b> ${r.pct}%</div>
-                      <div><b>Risk Rating:</b> ${E(r.risk)}</div>
-                    </div>
-                    ${isSub ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--color-border-subtle)">Next Milestone: Architecture QA Signoff &middot; Due Friday</div>` : ''}
-                  </div>
-                ` : ''}
+                <button type="button" class="pat-da-rowhead" aria-expanded="${exp}" data-pat-act="re-toggle" data-row="${r.id}" ${D} style="padding:${isMulti ? '6px 10px' : '8px 10px'}">
+                  <span style="display:flex;align-items:center;gap:8px;min-width:0"><span aria-hidden="true" style="font-size:10px">${exp ? '&#9660;' : '&#9654;'}</span><b style="font-size:12px">${E(r.name)}</b></span>
+                  <span style="display:flex;align-items:center;gap:8px;font-size:12px"><span>${this.fmtMoney(r.budget)}</span>${this.statusBadge(r.status)}</span>
+                </button>
+                ${exp ? `<div class="pat-subbox" style="border:0;border-top:1px solid var(--color-border-subtle);border-radius:0;padding:10px 12px 10px 30px;font-size:12px">${detail(r)}</div>` : ''}
               </div>
             `;
           }).join('')}
@@ -46414,64 +46634,134 @@ const PAT_DATA = {
     },
 
     'data-savedviews'(pat, s, ctx) {
-      const rows = s.rows.filter(r => (s.filterStatus === 'All' || r.status === s.filterStatus) && r.budget >= s.minBudget);
+      const match = (st, min) => s.rows.filter(r => (st === 'All' || r.status === st) && r.budget >= min);
+      const rows = match(s.filterStatus, s.minBudget);
       const isDrop = /Dropdown/i.test(ctx.variant);
       const isSplit = /Compact Split/i.test(ctx.variant);
-      return `
-        ${isDrop ? `
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
-            <span style="font-size:12px;font-weight:700">Preset View:</span>
-            ${s.views.map(v => `<button type="button" class="mb ${s.activeView===v.name?'v-primary':'v-ghost'}" style="--mb-h:26px;font-size:11px;padding:0 8px" data-pat-act="sv-pick" data-view="${E(v.name)}">${E(v.name)}</button>`).join('')}
+      const dirtyBadge = s.dirty ? `<span class="bdg bd-wa" style="font-size:10px">Modified</span>` : '';
+      const dirtyActs = s.dirty ? `
+        <button type="button" class="mb v-ghost" style="--mb-h:26px;font-size:11px;padding:0 8px" data-pat-act="sv-revert">Revert</button>
+        <button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px;padding:0 8px" data-pat-act="sv-update">Update "${E(s.activeView)}"</button>` : '';
+      const saveRow = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+          <button type="button" class="mb v-secondary" style="--mb-h:30px;font-size:11px" data-pat-act="sv-tweak">Status filter: ${E(s.filterStatus)}</button>
+          <div style="display:flex;gap:6px;flex:1;min-width:180px">
+            <input type="text" class="pat-ctrl" style="flex:1;min-width:100px;height:30px;padding:4px 8px;font-size:12px" placeholder="Name new view..." aria-label="New view name" data-pat-field="newName" value="${E(s.newName)}">
+            <button type="button" class="mb v-primary" style="--mb-h:30px;font-size:11px" data-pat-act="sv-save">Save as View</button>
           </div>
-        ` : `
-          <div role="tablist" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;border-bottom:1px solid var(--color-border-subtle);padding-bottom:8px">
+        </div>`;
+      const list = `
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${rows.length ? rows.map(r => `<div class="pat-file-row" style="padding:${isSplit ? '4px 8px' : '6px 10px'};font-size:12px"><b>${E(r.name)}</b><span>${this.fmtMoney(r.budget)} &middot; ${E(r.status)}</span></div>`).join('') : `<p class="pat-hint" style="margin:0">No rows in this view.</p>`}
+        </div>`;
+      if (isSplit) {
+        return `
+          <div class="pat-da-svsplit">
+            <nav aria-label="Saved views" class="pat-da-svlist">
+              <span class="ey" style="margin:0 0 4px;font-size:10px">Saved views</span>
+              ${s.views.map(v => {
+                const act = s.activeView === v.name;
+                return `<button type="button" class="pat-da-svitem ${act ? 'is-act' : ''}" aria-current="${act ? 'true' : 'false'}" data-pat-act="sv-pick" data-view="${E(v.name)}"><span>${E(v.name)}${act && s.dirty ? ' *' : ''}</span><span class="pat-hint" style="margin:0">${match(v.status, v.minBudget).length}</span></button>`;
+              }).join('')}
+            </nav>
+            <div style="min-width:0">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><b style="font-size:13px">${E(s.activeView)}</b>${dirtyBadge}${dirtyActs}</div>
+              ${saveRow}${list}
+            </div>
+          </div>`;
+      }
+      const top = isDrop ? `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+            <span style="font-size:12px;font-weight:700">View</span>
+            <select class="pat-ctrl" style="width:auto;min-width:170px;height:30px;font-size:12px" aria-label="Saved view" data-pat-field="viewSel">
+              ${s.views.map(v => `<option value="${E(v.name)}" ${s.activeView === v.name ? 'selected' : ''}>${E(v.name)}${s.activeView === v.name && s.dirty ? ' (modified)' : ''}</option>`).join('')}
+            </select>
+            ${dirtyBadge}${dirtyActs}
+          </div>` : `
+          <div role="tablist" aria-label="Saved views" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;border-bottom:1px solid var(--color-border-subtle);padding-bottom:8px">
             ${s.views.map(v => {
               const act = s.activeView === v.name;
               return `<button type="button" role="tab" aria-selected="${act?'true':'false'}" class="mb ${act?'v-primary':'v-secondary'}" style="--mb-h:28px;font-size:11px;padding:0 10px" data-pat-act="sv-pick" data-view="${E(v.name)}">${E(v.name)}${act&&s.dirty?' *':''}</button>`;
             }).join('')}
-            ${s.dirty ? `<span class="bdg bd-wa" style="font-size:10px;align-self:center">Modified</span>` : ''}
-          </div>
-        `}
-        <div class="${isSplit?'pat-grid-2':''}" style="${isSplit?'margin-bottom:8px':'display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px'}">
-          <button type="button" class="mb v-secondary" style="--mb-h:30px;font-size:11px" data-pat-act="sv-tweak">Toggle Filter (${E(s.filterStatus)})</button>
-          <div style="display:flex;gap:6px;flex:1">
-            <input type="text" class="pat-ctrl" style="flex:1;min-width:110px;height:30px;padding:4px 8px;font-size:12px" placeholder="Name new preset view..." data-pat-field="newName" value="${E(s.newName)}">
-            <button type="button" class="mb v-primary" style="--mb-h:30px;font-size:11px" data-pat-act="sv-save">Save View</button>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:5px">
-          ${rows.map(r => `<div class="pat-file-row" style="padding:6px 10px;font-size:12px"><b>${E(r.name)}</b><span>${this.fmtMoney(r.budget)} &middot; ${E(r.status)}</span></div>`).join('')}
-        </div>
-      `;
+            ${dirtyBadge}${dirtyActs}
+          </div>`;
+      return top + saveRow + list;
     },
 
     'data-emptystates'(pat, s, ctx) {
-      if (s.restored) {
-        return `
-          <div class="msg su" role="status" style="margin-bottom:10px;font-size:12px">&#10003; Dataset restored (${s.rows.length} rows ready).</div>
-          ${s.rows.map(r => `<div class="pat-file-row" style="margin-bottom:5px;padding:7px 10px;font-size:12px"><b>${E(r.name)}</b><span>${E(r.status)}</span></div>`).join('')}
-          <button type="button" class="mb v-ghost" style="--mb-h:28px;font-size:11px;margin-top:6px" data-pat-act="es-empty">Return to Empty Scenario</button>
-        `;
-      }
-      const effMode = /Zero Data/i.test(ctx.variant) && s.mode === 'filter-zero' ? 'zero-data' : /Fetch Error/i.test(ctx.variant) && s.mode === 'filter-zero' ? 'error' : s.mode;
-      const cfg = effMode === 'zero-data'
-        ? { badge: 'EMPTY WORKSPACE (0 ROWS)', t: 'No engagements created yet', b: 'Create your first studio record or import an existing CSV dataset.', act: '+ Load Starter Records', cls: 'bd-inf' }
-        : effMode === 'error'
-          ? { badge: 'UPSTREAM FETCH ERROR (502)', t: 'Unable to load warehouse table', b: 'Data warehouse connection timed out before returning rows.', act: 'Retry Query', cls: 'bd-er' }
-          : { badge: '0 FILTER MATCHES', t: 'No rows match "Archived + $250k+"', b: '3 active filters excluded all 18 rows in your portfolio.', act: 'Clear All Filters', cls: 'bd-wa' };
-      return `
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      // Variant = where the empty condition appears (inside a filtered table, a brand new workspace page, a failed data panel).
+      // State = which condition is shown. The State dropdown always wins; picking a variant moves the state to that variant's own condition.
+      const layout = /Zero Data/i.test(ctx.variant) ? 'page' : /Fetch Error/i.test(ctx.variant) ? 'panel' : 'table';
+      const C = {
+        'filter-zero': { badge: '0 FILTER MATCHES', cls: 'bd-wa', icon: '&#8856;', t: 'No rows match "Archived + $250k+"', b: '2 active filters excluded all 6 engagements.', act: 'Clear All Filters', act2: 'Edit filters' },
+        'zero-data': { badge: 'EMPTY WORKSPACE (0 ROWS)', cls: 'bd-inf', icon: '&#43;', t: 'No engagements created yet', b: 'Create your first studio record, import a CSV, or load sample data to explore.', act: '+ Load Starter Records', act2: 'Import CSV' },
+        'error': { badge: 'FETCH ERROR (502)', cls: 'bd-er', icon: '!', t: 'Unable to load engagements', b: 'The data warehouse timed out before returning rows. Your filters are kept.', act: 'Retry Query', act2: 'View status page' }
+      };
+      const c = C[s.mode] || C['filter-zero'];
+      const sim = `
+        <div role="group" aria-label="Simulate condition" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+          <span class="pat-hint" style="margin:0">Simulate:</span>
           ${[['filter-zero','Filter Zero'],['zero-data','Zero Data'],['error','Fetch Error']].map(([m,l]) => `
-            <button type="button" class="mb ${effMode===m?'v-primary':'v-secondary'}" style="--mb-h:26px;font-size:11px;padding:0 8px" data-pat-act="es-mode" data-mode="${m}">${l}</button>
+            <button type="button" class="mb ${!s.restored && s.mode===m?'v-primary':'v-secondary'}" aria-pressed="${!s.restored && s.mode===m}" style="--mb-h:26px;font-size:11px;padding:0 8px" data-pat-act="es-mode" data-mode="${m}">${l}</button>
           `).join('')}
-        </div>
-        <div class="pat-subbox" style="text-align:center;padding:24px 16px">
-          <span class="bdg ${cfg.cls}" style="font-size:10px;margin-bottom:8px;display:inline-block">${cfg.badge}</span>
-          <h4 style="margin:0 0 6px;font-size:15px">${cfg.t}</h4>
-          <p class="pat-hint" style="margin:0 auto 14px;max-width:340px">${cfg.b}</p>
-          <button type="button" class="mb v-primary" style="--mb-h:32px;font-size:12px" data-pat-act="es-recover">${cfg.act}</button>
-        </div>
-      `;
+        </div>`;
+      const acts = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:${layout === 'panel' ? 'flex-start' : 'center'}">
+          <button type="button" class="mb v-primary" style="--mb-h:32px;font-size:12px" data-pat-act="es-recover">${c.act}</button>
+          <button type="button" class="mb v-secondary" style="--mb-h:32px;font-size:12px" data-pat-act="es-secondary" data-msg="${c.act2}">${c.act2}</button>
+        </div>`;
+      const restoredRows = `
+        <div class="msg su" role="status" style="margin-bottom:8px;font-size:12px">&#10003; Sample data restored (${s.rows.length} rows ready).</div>
+        ${s.rows.map(r => `<div class="pat-file-row" style="margin-bottom:5px;padding:7px 10px;font-size:12px"><b>${E(r.name)}</b><span>${E(r.status)}</span></div>`).join('')}
+        <button type="button" class="mb v-ghost" style="--mb-h:28px;font-size:11px;margin-top:4px" data-pat-act="es-empty">Return to Empty Scenario</button>`;
+      if (layout === 'table') {
+        const filtering = s.mode === 'filter-zero' && !s.restored;
+        return sim + `
+          <div class="pat-da-esframe">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;border-bottom:1px solid var(--color-border-subtle)">
+              <input type="search" class="pat-ctrl" style="flex:1;min-width:120px;height:28px;font-size:12px" aria-label="Search engagements" placeholder="Search engagements" value="${filtering ? 'archived' : ''}" readonly>
+              ${filtering ? `<span class="bdg bd-wa" style="font-size:10px">Status: Archived</span><span class="bdg bd-wa" style="font-size:10px">Budget &ge; $250k</span>` : ''}
+            </div>
+            <div class="pat-table-wrap" style="border:0">
+              <table style="width:100%;border-collapse:collapse;font-size:12px">
+                <thead><tr style="background:var(--color-surface-subtle)"><th scope="col" style="padding:6px 10px;text-align:left">Engagement</th><th scope="col" style="padding:6px 10px;text-align:left">Client</th><th scope="col" style="padding:6px 10px;text-align:left">Status</th></tr></thead>
+                <tbody>${s.restored
+                  ? s.rows.map(r => `<tr style="border-top:1px solid var(--color-border-subtle)"><td style="padding:6px 10px"><b>${E(r.name)}</b></td><td style="padding:6px 10px">${E(r.client)}</td><td style="padding:6px 10px">${this.statusBadge(r.status)}</td></tr>`).join('')
+                  : `<tr><td colspan="3" style="padding:22px 12px;text-align:center"><span class="bdg ${c.cls}" style="font-size:10px;margin-bottom:6px;display:inline-block">${c.badge}</span><p style="margin:0 0 4px;font-weight:700;font-size:13px">${c.t}</p><p class="pat-hint" style="margin:0 auto 10px;max-width:320px">${c.b}</p>${acts}</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          ${s.restored ? `<button type="button" class="mb v-ghost" style="--mb-h:28px;font-size:11px;margin-top:8px" data-pat-act="es-empty">Return to Empty Scenario</button>` : ''}`;
+      }
+      if (layout === 'page') {
+        return sim + `
+          <div class="pat-da-esframe">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--color-border-subtle)">
+              <b style="font-size:14px">Engagements</b>
+              <button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px" data-pat-act="es-secondary" data-msg="New engagement">+ New engagement</button>
+            </div>
+            <div style="padding:${s.restored ? '12px' : '28px 16px'};text-align:${s.restored ? 'left' : 'center'}">
+              ${s.restored ? restoredRows : `
+                <div class="pat-da-esicon" aria-hidden="true">${c.icon}</div>
+                <span class="bdg ${c.cls}" style="font-size:10px;margin-bottom:8px;display:inline-block">${c.badge}</span>
+                <h4 style="margin:0 0 6px;font-size:16px">${c.t}</h4>
+                <p class="pat-hint" style="margin:0 auto 14px;max-width:360px">${c.b}</p>
+                ${acts}`}
+            </div>
+          </div>`;
+      }
+      return sim + (s.restored ? `<div class="pat-da-esframe" style="padding:12px">${restoredRows}</div>` : `
+        <div class="pat-da-espanel ${s.mode === 'error' ? 'is-err' : ''}" role="${s.mode === 'error' ? 'alert' : 'status'}">
+          <div class="pat-da-esicon is-sm" aria-hidden="true">${c.icon}</div>
+          <div style="min-width:0;flex:1">
+            <span class="bdg ${c.cls}" style="font-size:10px;margin-bottom:6px;display:inline-block">${c.badge}</span>
+            <p style="margin:0 0 4px;font-weight:700;font-size:13px">${c.t}</p>
+            <p class="pat-hint" style="margin:0 0 6px">${c.b}</p>
+            <p class="pat-hint" style="margin:0 0 10px;font-family:monospace;font-size:11px">${s.mode === 'error' ? 'Request req_7f3a2c &middot; last good sync 11:52 AM' : 'Engagements table &middot; checked just now'}</p>
+            ${acts}
+          </div>
+        </div>`);
     },
 
     'data-export'(pat, s, ctx) {
@@ -46480,105 +46770,181 @@ const PAT_DATA = {
       const colCnt = Object.values(s.cols).filter(Boolean).length;
       const isModal = /Modal/i.test(ctx.variant);
       const isSplit = /Split Card/i.test(ctx.variant);
+      const busy = s.status === 'exporting';
+      const BD = ctx.disAttr || (busy ? 'disabled' : '');
+      const fmtDesc = { CSV: 'Comma separated, opens in any spreadsheet', JSON: 'Structured schema for APIs and scripts', TSV: 'Tab separated, safe for commas in text' };
+      const pick = colKeys.filter(([k]) => s.cols[k]);
+      const r0 = this.baseRecords()[0];
+      const preview = s.format === 'JSON'
+        ? '[\n  { ' + pick.map(([k]) => `"${k}": ${typeof r0[k] === 'number' ? r0[k] : '"' + r0[k] + '"'}`).join(', ') + ' },\n  ...\n]'
+        : pick.map(([k]) => k).join(s.format === 'TSV' ? ' ⇥ ' : ',') + '\n' + pick.map(([k]) => r0[k]).join(s.format === 'TSV' ? ' ⇥ ' : ',');
+      const doneMsg = s.dlMsg ? `<div class="msg su" role="status" style="margin-bottom:10px;font-size:12px">&#10003; ${E(s.dlMsg)}</div>` : '';
+      const progress = busy ? `
+        <div role="status" aria-live="polite" style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span>Exporting ${rowCnt} rows as ${E(s.format)}...</span><b>${s.progress}%</b></div>
+          <div class="pat-prog-track" role="progressbar" aria-label="Export progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.progress}"><div class="pat-prog-fill" style="width:${s.progress}%"></div></div>
+        </div>` : '';
+      const scopeBtns = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="mb ${s.scope==='all'?'v-primary':'v-secondary'}" aria-pressed="${s.scope==='all'}" style="--mb-h:26px;font-size:11px" data-pat-act="ex-scope" data-scope="all" ${BD}>All Rows (6)</button>
+          <button type="button" class="mb ${s.scope==='active'?'v-primary':'v-secondary'}" aria-pressed="${s.scope==='active'}" style="--mb-h:26px;font-size:11px" data-pat-act="ex-scope" data-scope="active" ${BD}>Active Only (3)</button>
+        </div>`;
+      const colBtns = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${colKeys.map(([k, lbl]) => `<button type="button" class="mb v-ghost" aria-pressed="${!!s.cols[k]}" style="--mb-h:26px;padding:0 6px;font-size:11px" data-pat-act="ex-col" data-col="${k}" ${BD}>${s.cols[k]?'&#9745;':'&#9744;'} ${lbl}</button>`).join('')}
+        </div>`;
+      const runBtn = `<button type="button" class="mb v-primary" style="--mb-h:34px;font-size:12px" data-pat-act="ex-run" ${BD}>${busy ? 'Exporting...' : 'Download ' + E(s.format) + ' Export'}</button>`;
+      const pre = `<pre class="pat-da-pre" aria-label="${E(s.format)} preview">${E(preview)}</pre>`;
+      if (isSplit) {
+        return doneMsg + `
+          <div class="pat-split-2 pat-da-split">
+            <div role="radiogroup" aria-label="Export format" style="display:flex;flex-direction:column;gap:6px">
+              ${['CSV','JSON','TSV'].map(f => `<button type="button" role="radio" aria-checked="${s.format===f}" class="pat-da-fmt ${s.format===f?'is-sel':''}" data-pat-act="ex-fmt" data-fmt="${f}" ${BD}><b>${f}</b><span class="pat-hint" style="margin:0">${fmtDesc[f]}</span></button>`).join('')}
+            </div>
+            <div class="pat-subbox" style="min-width:0">
+              <b style="font-size:13px">Export summary</b>
+              <dl class="pat-da-dl"><dt>Format</dt><dd>${E(s.format)}</dd><dt>Rows</dt><dd>${rowCnt}</dd><dt>Columns</dt><dd>${colCnt} of 5</dd><dt>Size</dt><dd>~${rowCnt * colCnt * 18} bytes</dd></dl>
+              <div style="margin-bottom:8px">${scopeBtns}</div>
+              ${pre}${progress}${runBtn}
+            </div>
+          </div>`;
+      }
       const body = `
-        ${s.dlMsg ? `<div class="msg su" role="status" style="margin-bottom:10px;font-size:12px">&#10003; ${E(s.dlMsg)}</div>` : ''}
-        <div class="pat-subbox ${isSplit?'pat-grid-2':''}" style="margin-bottom:10px">
-          <div>
-            <span style="display:block;font-size:11px;font-weight:700;margin-bottom:6px">1. Export File Format</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-              ${['CSV','JSON','TSV'].map(f => `<button type="button" class="mb ${s.format===f?'v-primary':'v-secondary'}" style="--mb-h:28px;font-size:11px" data-pat-act="ex-fmt" data-fmt="${f}" ${ctx.disAttr}>${f}</button>`).join('')}
-            </div>
-            <span style="display:block;font-size:11px;font-weight:700;margin-bottom:6px">2. Scope (${rowCnt} rows)</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-              <button type="button" class="mb ${s.scope==='all'?'v-primary':'v-secondary'}" style="--mb-h:26px;font-size:11px" data-pat-act="ex-scope" data-scope="all" ${ctx.disAttr}>All Rows (6)</button>
-              <button type="button" class="mb ${s.scope==='active'?'v-primary':'v-secondary'}" style="--mb-h:26px;font-size:11px" data-pat-act="ex-scope" data-scope="active" ${ctx.disAttr}>Active Only (3)</button>
-            </div>
+        ${doneMsg}
+        <div class="pat-subbox" style="margin-bottom:10px">
+          <span style="display:block;font-size:11px;font-weight:700;margin-bottom:6px">1. Export File Format</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+            ${['CSV','JSON','TSV'].map(f => `<button type="button" class="mb ${s.format===f?'v-primary':'v-secondary'}" aria-pressed="${s.format===f}" style="--mb-h:28px;font-size:11px" data-pat-act="ex-fmt" data-fmt="${f}" ${BD}>${f}</button>`).join('')}
           </div>
-          <div>
-            <span style="display:block;font-size:11px;font-weight:700;margin-bottom:6px">3. Columns (${colCnt} selected)</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              ${colKeys.map(([k, lbl]) => `
-                <button type="button" class="mb v-ghost" style="--mb-h:26px;padding:0 6px;font-size:11px" data-pat-act="ex-col" data-col="${k}" ${ctx.disAttr}>${s.cols[k]?'&#9745;':'&#9744;'} ${lbl}</button>
-              `).join('')}
-            </div>
+          <span style="display:block;font-size:11px;font-weight:700;margin-bottom:6px">2. Scope (${rowCnt} rows)</span>
+          <div style="margin-bottom:10px">${scopeBtns}</div>
+          <span style="display:block;font-size:11px;font-weight:700;margin-bottom:6px">3. Columns (${colCnt} selected)</span>
+          ${colBtns}
+        </div>
+        ${pre}
+        ${progress}`;
+      if (isModal) {
+        return `<div class="pat-modal-stage"><div class="pat-modal-card" role="dialog" aria-label="Export Studio Portfolio">
+          <div style="font-weight:700;font-size:14px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--color-border-subtle)">Export Studio Portfolio</div>
+          ${body}
+          <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--color-border-subtle)">
+            <button type="button" class="mb v-secondary" style="--mb-h:34px;font-size:12px" data-pat-act="ex-cancel" ${ctx.disAttr}>${busy ? 'Cancel export' : 'Close'}</button>
+            ${runBtn}
           </div>
-        </div>
-        ${s.status === 'exporting' ? `<div class="pat-prog-track" style="margin-bottom:8px"><div class="pat-prog-fill" style="width:${s.progress}%"></div></div>` : ''}
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-          <span class="pat-hint" style="margin:0">Payload: ~${rowCnt * colCnt * 18} bytes (${E(s.format)})</span>
-          <button type="button" class="mb v-primary" style="--mb-h:34px;font-size:12px" data-pat-act="ex-run" ${ctx.disAttr}>Download ${E(s.format)} Export</button>
-        </div>
-      `;
-      if (isModal) return `<div class="pat-modal-stage"><div class="pat-modal-card"><div style="font-weight:700;font-size:14px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--color-border-subtle)">Export Studio Portfolio</div>${body}</div></div>`;
-      return body;
+        </div></div>`;
+      }
+      return body + `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><span class="pat-hint" style="margin:0">Payload: ~${rowCnt * colCnt * 18} bytes (${E(s.format)})</span>${runBtn}</div>`;
     },
 
     'data-import'(pat, s, ctx) {
       const isDry = /Dry-Run/i.test(ctx.variant);
       const isSplit = /Split Mapping/i.test(ctx.variant);
-      const stepEff = isDry && s.step === 1 ? 3 : s.step;
-      return `
+      const step = s.step;
+      const fields = { name: 'Engagement Name', client: 'Client Organization', budget: 'Budget (Currency)' };
+      const srcCols = [['col0', 'proj_title'], ['col1', 'client_org'], ['col2', 'est_budget']];
+      const sample = [['Connected Mobility Hub', 'Toyota Labs', '280000'], ['Patient Triage Mobile', 'Mayo Clinic', '145000'], ['Civic Transit Kiosk', 'SFMTA', '-400']];
+      const btn = (act, label, primary) => `<button type="button" class="mb ${primary ? 'v-primary' : 'v-secondary'}" style="--mb-h:32px;font-size:12px" data-pat-act="${act}">${label}</button>`;
+      const doneBox = `
+        <div class="msg su" role="status" style="margin-bottom:10px;font-size:12px">&#10003; Imported 4 clean rows into Engagements (1 warning row skipped).</div>
+        ${btn('imp-reset', 'Start Another Import')}`;
+      if (isDry) {
+        const item = (n, label, detail) => {
+          const st = s.done || step > n ? 'is-done' : step === n ? 'is-cur' : '';
+          return `<li class="${st}" ${step === n && !s.done ? 'aria-current="step"' : ''}><span class="pat-da-chk" aria-hidden="true">${st === 'is-done' ? '&#10003;' : n}</span><span><b>${label}</b><span class="pat-hint" style="margin:0;display:block">${detail}</span></span></li>`;
+        };
+        return `
+          <div class="pat-subbox" style="padding:10px 12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px"><b style="font-size:13px">Import summary</b><code style="font-size:11px">${E(s.sourceName)}</code></div>
+            <ol class="pat-da-check">
+              ${item(1, 'Source parsed', '5 rows, 4 columns')}
+              ${item(2, 'Columns mapped', step >= 2 || s.done ? '3 of 3 auto-mapped' : 'Waiting')}
+              ${item(3, 'Dry-run', step >= 3 || s.done ? '4 valid &middot; 1 warning (row 3 budget -$400)' : 'Not run yet')}
+            </ol>
+            ${s.done ? doneBox : `
+              ${step === 3 ? `<label class="ck2" style="font-size:12px;margin:4px 0 10px"><input type="checkbox" data-pat-field="skipWarn" ${s.skipWarnings?'checked':''}> Skip the warning row</label>` : ''}
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                ${step > 1 ? btn('imp-prev', '&larr; Back') : ''}
+                ${step === 1 ? btn('imp-next', 'Auto-map Columns', true) : step === 2 ? btn('imp-next', 'Run Dry-Run', true) : btn('imp-finish', 'Commit ' + (s.skipWarnings ? 4 : 5) + ' Rows', true)}
+              </div>`}
+          </div>`;
+      }
+      const stepper = `
         <div class="pat-stepper" style="margin-bottom:10px">
-          ${[1,2,3].map(n => `<span class="pat-step-pill ${stepEff===n?'is-active':stepEff>n||s.done?'is-done':''}">${stepEff>n||s.done?'&#10003;':n} ${n===1?'Upload':n===2?'Map Columns':'Validate'}</span>`).join('')}
-        </div>
-        ${s.done ? `
-          <div class="msg su" role="status" style="margin-bottom:10px;font-size:12px">&#10003; Imported 4 clean rows into Engagements (1 warning row skipped).</div>
-          <button type="button" class="mb v-secondary" style="--mb-h:30px;font-size:12px" data-pat-act="imp-reset">Start Another Import</button>
-        ` : stepEff === 1 ? `
+          ${[1,2,3].map(n => `<span class="pat-step-pill ${step===n && !s.done?'is-active':step>n||s.done?'is-done':''}">${step>n||s.done?'&#10003;':n} ${n===1?'Upload':n===2?'Map Columns':'Validate'}</span>`).join('')}
+        </div>`;
+      const stepBody = s.done ? doneBox : step === 1 ? `
           <div class="pat-subbox" style="margin-bottom:10px">
             <b style="font-size:13px;display:block;margin-bottom:4px">Source Dataset Ready</b>
             <div class="pat-file-row"><span><b>${E(s.sourceName)}</b> &middot; 5 rows, 4 columns</span><span class="bdg bd-su" style="font-size:10px">Parsed</span></div>
           </div>
-          ${isSplit ? `<div class="pat-hint" style="margin-bottom:8px">Preview: row 1 = Connected Mobility Hub ($280,000)</div>` : ''}
-          <button type="button" class="mb v-primary" style="--mb-h:32px;font-size:12px" data-pat-act="imp-next">Continue to Mapping &rarr;</button>
-        ` : stepEff === 2 ? `
+          ${btn('imp-next', 'Continue to Mapping &rarr;', true)}
+        ` : step === 2 ? `
           <div class="pat-subbox" style="margin-bottom:10px;display:flex;flex-direction:column;gap:8px">
-            ${[['col0','proj_title','Project Name'],['col1','client_org','Client'],['col2','est_budget','Budget USD']].map(([k, src, def]) => `
+            ${srcCols.map(([k, src]) => `
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px">
                 <span>CSV <code>${src}</code> &rarr;</span>
-                <select class="pat-ctrl" style="width:auto;min-width:140px" data-pat-field="mapCol" data-col="${k}">
-                  <option value="name" ${s.mapping[k]==='name'?'selected':''}>Engagement Name</option>
-                  <option value="client" ${s.mapping[k]==='client'?'selected':''}>Client Organization</option>
-                  <option value="budget" ${s.mapping[k]==='budget'?'selected':''}>Budget (Currency)</option>
+                <select class="pat-ctrl" style="width:auto;min-width:140px" aria-label="Map ${src} to" data-pat-field="mapCol" data-col="${k}">
+                  ${Object.entries(fields).map(([fv, fl]) => `<option value="${fv}" ${s.mapping[k]===fv?'selected':''}>${fl}</option>`).join('')}
                 </select>
               </div>
             `).join('')}
           </div>
-          <div style="display:flex;gap:8px">
-            <button type="button" class="mb v-secondary" style="--mb-h:32px;font-size:12px" data-pat-act="imp-prev">&larr; Back</button>
-            <button type="button" class="mb v-primary" style="--mb-h:32px;font-size:12px" data-pat-act="imp-next">Run Validation Preview &rarr;</button>
-          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">${btn('imp-prev', '&larr; Back')}${btn('imp-next', 'Run Validation Preview &rarr;', true)}</div>
         ` : `
           <div class="msg wa" style="margin-bottom:8px;padding:8px 10px;font-size:12px"><b>Dry-Run:</b> 4 rows valid &bull; 1 row warning (Row 3 negative budget <code>-$400</code>).</div>
           <label class="ck2" style="font-size:12px;margin-bottom:10px"><input type="checkbox" data-pat-field="skipWarn" ${s.skipWarnings?'checked':''}> Skip warning rows and import 4 valid records</label>
-          <div style="display:flex;gap:8px">
-            <button type="button" class="mb v-secondary" style="--mb-h:32px;font-size:12px" data-pat-act="imp-prev">&larr; Back</button>
-            <button type="button" class="mb v-primary" style="--mb-h:32px;font-size:12px" data-pat-act="imp-finish">Commit 4 Valid Rows</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">${btn('imp-prev', '&larr; Back')}${btn('imp-finish', 'Commit ' + (s.skipWarnings ? 4 : 5) + ' Rows', true)}</div>
+        `;
+      if (!isSplit) return stepper + stepBody;
+      const preview = `
+        <div style="min-width:0">
+          <span class="ey" style="margin:0 0 6px;font-size:10px;display:block">Live preview (first 3 rows)</span>
+          <div class="pat-table-wrap">
+            <table style="width:100%;border-collapse:collapse;font-size:11px">
+              <thead><tr style="background:var(--color-surface-subtle)">${srcCols.map(([k, src]) => `<th scope="col" style="padding:5px 6px;text-align:left;white-space:nowrap">${step >= 2 || s.done ? fields[s.mapping[k]] : '<code>' + src + '</code>'}</th>`).join('')}</tr></thead>
+              <tbody>${sample.map((row, i) => `<tr style="border-top:1px solid var(--color-border-subtle);${(step === 3 || s.done) && i === 2 ? 'background:var(--color-surface-subtle)' : ''}">${row.map((v, j) => `<td style="padding:5px 6px">${E(v)}${(step === 3 || s.done) && i === 2 && j === 2 ? ' <span class="bdg bd-wa" style="font-size:9px">' + (s.done && s.skipWarnings ? 'skipped' : 'warning') + '</span>' : ''}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
           </div>
-        `}
-      `;
+        </div>`;
+      return stepper + `<div class="pat-split-2 pat-da-split"><div style="min-width:0">${stepBody}</div>${preview}</div>`;
     },
 
     'data-masterdetail'(pat, s, ctx) {
       const cur = s.rows.find(r => r.id === s.activeId);
-      const isStackVar = /Mobile Single-Pane/i.test(ctx.variant);
+      const isMob = /Mobile Single-Pane/i.test(ctx.variant);
       const isCompact = /Compact High-Density/i.test(ctx.variant);
-      const listPane = `
-        <div style="display:flex;flex-direction:column;gap:${isCompact?'3px':'5px'}">
+      const listPane = isCompact ? `
+        <div role="list" aria-label="Engagement index" class="pat-da-mdlist">
+          ${s.rows.map(r => {
+            const act = r.id === s.activeId;
+            return `<button type="button" role="listitem" class="pat-da-mdrow ${act ? 'is-act' : ''}" aria-current="${act}" data-pat-act="md-pick" data-row="${r.id}"><code>${r.id}</code><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${E(r.name)}</span>${this.statusBadge(r.status)}</button>`;
+          }).join('')}
+        </div>` : `
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${isMob ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px"><b style="font-size:13px">Engagements (${s.rows.length})</b><span class="pat-hint" style="margin:0">Tap a record to open it</span></div>` : ''}
           ${s.rows.map(r => {
             const act = r.id === s.activeId;
             return `
-              <button type="button" class="pat-file-row" style="width:100%;text-align:left;cursor:pointer;padding:${isCompact?'5px 8px':'8px 10px'};border-color:${act?'var(--color-action-primary)':'var(--color-border-subtle)'};background:${act?'var(--color-surface-interactive)':'var(--color-surface-default)'}" aria-current="${act?'true':'false'}" data-pat-act="md-pick" data-row="${r.id}">
-                <div><b style="font-size:12px;display:block">${E(r.name)}</b><span class="pat-hint" style="margin:0">${E(r.client)}</span></div>
-                ${this.statusBadge(r.status)}
+              <button type="button" class="pat-file-row" style="width:100%;text-align:left;cursor:pointer;padding:8px 10px;border-color:${act?'var(--color-action-primary)':'var(--color-border-subtle)'};background:${act?'var(--color-surface-interactive)':'var(--color-surface-default)'}" aria-current="${act?'true':'false'}" data-pat-act="md-pick" data-row="${r.id}">
+                <div style="min-width:0"><b style="font-size:12px;display:block">${E(r.name)}</b><span class="pat-hint" style="margin:0">${E(r.client)}</span></div>
+                <span style="display:flex;align-items:center;gap:6px">${this.statusBadge(r.status)}${isMob ? '<span aria-hidden="true">&rsaquo;</span>' : ''}</span>
               </button>
             `;
           }).join('')}
-        </div>
-      `;
-      const detailPane = cur ? `
-        <div class="pat-subbox" style="padding:12px">
-          ${isStackVar ? `<button type="button" class="mb v-ghost" style="--mb-h:26px;font-size:11px;margin-bottom:8px;padding:0" data-pat-act="md-back">&larr; Back to Master List</button>` : ''}
+        </div>`;
+      const toggle = cur ? `<button type="button" class="mb v-primary" style="--mb-h:30px;font-size:11px" data-pat-act="md-status">Mark as ${cur.status === 'Active' ? 'Review' : 'Active'}</button>` : '';
+      const detailPane = !cur ? `<div class="pat-subbox" style="padding:24px;text-align:center"><span class="pat-hint">No record selected. Pick one from the list to inspect it.</span></div>` : isCompact ? `
+        <div class="pat-subbox" style="padding:10px 12px;min-width:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span><code style="font-size:11px">${cur.id}</code> <b style="font-size:13px">${E(cur.name)}</b></span>${this.statusBadge(cur.status)}</div>
+          <dl class="pat-da-dl">
+            <dt>Client</dt><dd>${E(cur.client)}</dd><dt>Studio</dt><dd>${E(cur.studio)}</dd><dt>Lead</dt><dd>${E(cur.lead)}</dd>
+            <dt>Budget</dt><dd>${this.fmtMoney(cur.budget)}</dd><dt>Risk</dt><dd>${E(cur.risk)}</dd>
+            <dt>Progress</dt><dd><span class="pat-prog-track" style="display:inline-block;width:70px;height:4px;vertical-align:middle"><span class="pat-prog-fill" style="display:block;width:${cur.pct}%;height:100%"></span></span> ${cur.pct}%</dd>
+          </dl>
+          ${toggle}
+        </div>` : `
+        <div class="pat-subbox" style="padding:12px;min-width:0">
+          ${isMob ? `<button type="button" class="mb v-ghost" style="--mb-h:26px;font-size:11px;margin-bottom:8px;padding:0" data-pat-act="md-back">&larr; Back to list</button>` : ''}
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
             <h4 style="margin:0;font-size:15px">${E(cur.name)}</h4>
             ${this.statusBadge(cur.status)}
@@ -46589,11 +46955,10 @@ const PAT_DATA = {
             <div><b>Lead:</b> ${E(cur.lead)}</div>
             <div><b>Studio:</b> ${E(cur.studio)}</div>
           </div>
-          <button type="button" class="mb v-primary" style="--mb-h:30px;font-size:11px" data-pat-act="md-status">Toggle Active / Review</button>
-        </div>
-      ` : `<div class="pat-subbox" style="padding:24px;text-align:center"><span class="pat-hint">Select any record from the left master index to inspect.</span></div>`;
-      if (isStackVar) return s.mobileDetail && cur ? detailPane : listPane;
-      return `<div class="pat-split-2">${listPane}${detailPane}</div>`;
+          ${toggle}
+        </div>`;
+      if (isMob) return s.mobileDetail && cur ? detailPane : listPane;
+      return `<div class="${isCompact ? 'pat-da-mdgrid' : 'pat-split-2'}">${listPane}${detailPane}</div>`;
     },
 
     'data-dashfilter'(pat, s, ctx) {
@@ -46641,49 +47006,59 @@ const PAT_DATA = {
       const a = s.rows.find(x => x.id === s.itemA) || s.rows[0];
       const b = s.rows.find(x => x.id === s.itemB) || s.rows[2];
       const same = a.id === b.id;
-      const diffMode = s.diffOnly || /Differences-Only/i.test(ctx.variant);
+      const isDiffVar = /Differences-Only/i.test(ctx.variant);
       const isCard = /Compact Card/i.test(ctx.variant);
-      const attrs = [
+      const D = ctx.disAttr;
+      const all = [
         ['Client', a.client, b.client],
         ['Studio', a.studio, b.studio],
         ['Budget', this.fmtMoney(a.budget), this.fmtMoney(b.budget)],
         ['Status', a.status, b.status],
         ['Risk Tier', a.risk, b.risk]
-      ].filter(row => !diffMode || row[1] !== row[2]);
-      return `
+      ].map(r => [...r, r[1] !== r[2]]);
+      const nDiff = all.filter(r => r[3]).length;
+      const shown = s.diffOnly ? all.filter(r => r[3]) : all;
+      const head = `
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-          <select class="pat-ctrl" style="flex:1;min-width:110px" data-pat-field="itemA" ${ctx.disAttr}>
+          <select class="pat-ctrl" style="flex:1;min-width:110px" aria-label="Item A" data-pat-field="itemA" ${D}>
             ${s.rows.map(r => `<option value="${r.id}" ${r.id===s.itemA?'selected':''}>A: ${E(r.name)}</option>`).join('')}
           </select>
-          <button type="button" class="mb v-secondary" style="--mb-h:32px;padding:0 8px;font-size:11px" data-pat-act="dc-swap" ${ctx.disAttr}>&harr;</button>
-          <select class="pat-ctrl" style="flex:1;min-width:110px" data-pat-field="itemB" ${ctx.disAttr}>
+          <button type="button" class="mb v-secondary" style="--mb-h:32px;padding:0 8px;font-size:11px" aria-label="Swap A and B" data-pat-act="dc-swap" ${D}>&harr;</button>
+          <select class="pat-ctrl" style="flex:1;min-width:110px" aria-label="Item B" data-pat-field="itemB" ${D}>
             ${s.rows.map(r => `<option value="${r.id}" ${r.id===s.itemB?'selected':''}>B: ${E(r.name)}</option>`).join('')}
           </select>
         </div>
-        ${same ? `<div class="msg wa" style="margin-bottom:8px;padding:6px 10px;font-size:12px">Notice: Identical items selected for A and B.</div>` : ''}
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <button type="button" class="mb ${diffMode?'v-primary':'v-secondary'}" style="--mb-h:26px;font-size:11px" data-pat-act="dc-diff" ${ctx.disAttr}>${diffMode?'&#10003; Differences Only':'Highlight Differences Only'}</button>
-          <span class="pat-hint" style="margin:0">Delta: ${this.fmtMoney(Math.abs(a.budget - b.budget))}</span>
-        </div>
-        ${isCard ? `
-          <div class="pat-grid-2" style="font-size:12px">
-            <div class="pat-subbox"><b>${E(a.name)}</b><hr style="border:0;border-top:1px solid var(--color-border-subtle);margin:6px 0">${attrs.map(r => `<div>${r[0]}: <b>${E(r[1])}</b></div>`).join('')}</div>
-            <div class="pat-subbox"><b>${E(b.name)}</b><hr style="border:0;border-top:1px solid var(--color-border-subtle);margin:6px 0">${attrs.map(r => `<div>${r[0]}: <b>${E(r[2])}</b></div>`).join('')}</div>
-          </div>
-        ` : `
-          <div class="pat-table-wrap">
-            <table style="width:100%;border-collapse:collapse;font-size:12px">
-              <thead><tr style="background:var(--color-surface-subtle);border-bottom:1px solid var(--color-border-default)"><th style="padding:7px 8px;text-align:left">Attribute</th><th style="padding:7px 8px;text-align:left">${E(a.name)}</th><th style="padding:7px 8px;text-align:left">${E(b.name)}</th></tr></thead>
-              <tbody>
-                ${attrs.length ? attrs.map(([lbl, va, vb]) => {
-                  const diff = va !== vb;
-                  return `<tr style="border-bottom:1px solid var(--color-border-subtle);background:${diff?'var(--color-surface-interactive)':'transparent'}"><th scope="row" style="padding:7px 8px;text-align:left;background:transparent">${lbl}</th><td style="padding:7px 8px;font-weight:${diff?700:400}">${E(va)}</td><td style="padding:7px 8px;font-weight:${diff?700:400}">${E(vb)}</td></tr>`;
-                }).join('') : `<tr><td colspan="3" style="padding:12px;text-align:center">No differing attributes detected.</td></tr>`}
-              </tbody>
-            </table>
-          </div>
-        `}
-      `;
+        ${same ? `<div class="msg wa" role="status" style="margin-bottom:8px;padding:6px 10px;font-size:12px">Identical items: A and B are the same record, so nothing differs. Pick another item to compare.</div>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+          <button type="button" class="mb ${s.diffOnly?'v-primary':'v-secondary'}" aria-pressed="${s.diffOnly}" style="--mb-h:26px;font-size:11px" data-pat-act="dc-diff" ${D}>${s.diffOnly?'&#10003; Differences only':'Show differences only'}</button>
+          <span class="pat-hint" style="margin:0">${nDiff} of 5 attributes differ &middot; Budget delta ${this.fmtMoney(Math.abs(a.budget - b.budget))}</span>
+        </div>`;
+      const none = `No differing attributes: both items match on every field.`;
+      if (isDiffVar) {
+        return head + `
+          <ul class="pat-da-diff" aria-label="Changes from A to B">
+            ${shown.length ? shown.map(([l, va, vb, d]) => `<li class="${d ? 'is-chg' : 'is-same'}"><span class="pat-da-diff-k">${l}</span>${d ? `<span><del>${E(va)}</del> &rarr; <ins>${E(vb)}</ins></span>` : `<span class="pat-hint" style="margin:0">${E(va)} (unchanged)</span>`}</li>`).join('') : `<li class="is-same"><span class="pat-hint" style="margin:0">${none}</span></li>`}
+          </ul>`;
+      }
+      if (isCard) {
+        const card = (it, side, idx) => `
+          <div class="pat-subbox" style="min-width:0;${s.chosen === side ? 'border-color:var(--color-action-primary)' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b>${side}: ${E(it.name)}</b>${s.chosen === side ? '<span class="bdg bd-su" style="font-size:9px">Chosen</span>' : ''}</div>
+            <hr style="border:0;border-top:1px solid var(--color-border-subtle);margin:6px 0">
+            ${shown.length ? shown.map(r => `<div style="display:flex;justify-content:space-between;gap:6px;padding:2px 0;${r[3] ? 'font-weight:700' : ''}"><span>${r[0]}</span><span>${E(r[idx])}${r[3] ? ' <span class="bdg bd-wa" style="font-size:9px">diff</span>' : ''}</span></div>`).join('') : `<span class="pat-hint">${none}</span>`}
+            <button type="button" class="mb v-secondary" style="--mb-h:26px;font-size:11px;margin-top:8px" data-pat-act="dc-pick" data-choice="${side}" ${D}>Choose ${side}</button>
+          </div>`;
+        return head + `<div class="pat-grid-2" style="font-size:12px">${card(a, 'A', 1)}${card(b, 'B', 2)}</div>`;
+      }
+      return head + `
+        <div class="pat-table-wrap">
+          <table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="background:var(--color-surface-subtle);border-bottom:1px solid var(--color-border-default)"><th scope="col" style="padding:7px 8px;text-align:left">Attribute</th><th scope="col" style="padding:7px 8px;text-align:left">A: ${E(a.name)}</th><th scope="col" style="padding:7px 8px;text-align:left">B: ${E(b.name)}</th></tr></thead>
+            <tbody>
+              ${shown.length ? shown.map(([lbl, va, vb, diff]) => `<tr style="border-bottom:1px solid var(--color-border-subtle);background:${diff?'var(--color-surface-interactive)':'transparent'}"><th scope="row" style="padding:7px 8px;text-align:left;background:transparent">${lbl}</th><td style="padding:7px 8px;font-weight:${diff?700:400}">${E(va)}</td><td style="padding:7px 8px;font-weight:${diff?700:400}">${E(vb)}</td></tr>`).join('') : `<tr><td colspan="3" style="padding:12px;text-align:center">${none}</td></tr>`}
+            </tbody>
+          </table>
+        </div>`;
     }
   }
 };
@@ -57694,6 +58069,39 @@ cdInit();
   const CHANGELOG_FALLBACK = {
     "entries":  [
                     {
+                        "id":  "data-interaction-behavior-fixes-v11210",
+                        "version":  "1.12.10",
+                        "date":  "2026-12-10",
+                        "timestamp":  "13:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Data Interaction: variant and state behavior fixes (UXD-229)",
+                        "summary":  "Data Interaction patterns now keep the State dropdown in sync with the preview, variants no longer override or silently ignore states, and nine patterns get structurally distinct variants.",
+                        "description":  "Several Data Interaction variants forced their own condition over the selected state (Empty Data States, Import, Comparison, Row Expansion), which made the State dropdown disagree with the preview and left some buttons dead. Other variants differed only by padding, and no in-preview interaction updated the State dropdown. The State now always wins, variants that name a condition move the State to match when picked, each variant has its own structure, and every interaction syncs the State control.",
+                        "changes":  [
+                            "Empty Data States: variants are now layouts (filtered table, new-workspace page, error panel) and the selected state always decides the copy; picking a variant moves the State to its condition.",
+                            "Data Table: row action menu (Escape closes), compact variant adds ID, Lead, Risk and Progress columns, density toggle works in every variant, variant-matched loading and empty states.",
+                            "Row Expansion: Collapse all works in the Expand All variant; Sub-Table variant shows a real milestone table.",
+                            "Bulk Actions: distinct top toolbar, bottom dock and pill strip, plus Clear selection.",
+                            "Saved Views: dropdown variant uses a real select with Modified, Revert and Update; split manager gets a saved-views side list.",
+                            "Data Export: export shows progress with percent before completing; split card variant uses format tiles and a summary; format preview; modal footer.",
+                            "Import Data: dry-run variant respects every step as a compact checklist; split variant shows a live preview table with mapped headers.",
+                            "Master-Detail: compact inspector with dense rows and property list; mobile Record states open the detail with Back.",
+                            "Data Comparison: diff variant shows a change list and honours All Attributes; card variant can choose A or B.",
+                            "Disabled and Read-only states show a visible lock note.",
+                            "All 16 Data Interaction patterns update the State dropdown after clicks, typing and selects.",
+                            "Bumped platform version to v1.12.10."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Data Interaction (PAT_DATA)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.10)"
+                        ],
+                        "commitMessage":  "fix(patterns): Data Interaction variant and state behavior (UXD-229)",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "navigation-ia-behavior-fixes-v1129",
                         "version":  "1.12.9",
                         "date":  "2026-12-02",
@@ -59178,10 +59586,10 @@ cdInit();
       <!-- Floating Footer: Full Metadata in Expanded | Compact GitHub Icon in Collapsed -->
       <div class="side-footer fluent-sidebar-footer">
         <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-footer-gh-link f2-footer-expanded-only">
-          <span>Meld by IDEO &middot; v1.12.9</span>
+          <span>Meld by IDEO &middot; v1.12.10</span>
           <span class="f2-footer-ext">GitHub &#8599;</span>
         </a>
-        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.9)" aria-label="GitHub Repository">
+        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.10)" aria-label="GitHub Repository">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
       </div>
@@ -61796,7 +62204,7 @@ const html = window.MeldLogo({
           <div class="card" style="margin-top:16px;background:var(--surface-subtle);border:1px solid var(--border-default);border-radius:12px;padding:20px">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
               <div>
-                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.9</span>
+                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.10</span>
                 <h3 style="margin:6px 0 2px 0;font-size:18px">Claude &amp; Figma MCP Source of Truth</h3>
                 <p class="m" style="margin:0">Deterministic design system knowledge base for LLMs, Claude Projects, and Figma Model Context Protocol (MCP) tooling.</p>
               </div>
