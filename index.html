@@ -19070,7 +19070,7 @@ body.is-landing .wrap,
 
     <a href="#changelog" class="fluent-util-btn fluent-version-badge" title="View changelog history">
       <span class="v-dot"></span>
-      <span>v1.12.11</span>
+      <span>v1.12.12</span>
     </a>
 
     <!-- Legacy compatibility handles -->
@@ -19800,7 +19800,7 @@ body.is-landing .wrap,
     <div class="f2-footer-inner">
       <div class="f2-footer-brand">
         <span class="f2-footer-mark meld-logo-mark" data-logo-variant="symbol"><svg class="meld-symbol-svg" width="22" height="23.2" viewBox="0 0 180 190" aria-hidden="true"><use href="#meld-mark-light" class="meld-mark-for-light"/><use href="#meld-mark-dark" class="meld-mark-for-dark"/></svg></span>
-        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.11</span>
+        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.12</span>
       </div>
       <div class="f2-footer-links" aria-label="Meld 11-Module Platform Index">
         <a href="#foundations">01. Foundations</a>
@@ -39237,16 +39237,18 @@ ps4.textContent = `
   .pat-auth-ws { border: 1px solid var(--color-border-default); border-radius: 8px; background: var(--color-surface-page); overflow: hidden; min-width: 0; }
   .pat-auth-ws-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; padding: 8px 14px; background: var(--color-surface-default); border-bottom: 1px solid var(--color-border-subtle); }
   .pat-auth-ws-title { font-size: 11px; color: var(--color-text-secondary); min-width: 0; overflow-wrap: anywhere; }
-  .pat-auth-ws-body { display: grid; grid-template-columns: minmax(170px, 220px) minmax(300px, 420px); justify-content: center; align-items: start; gap: 16px; padding: 16px; }
-  .pat-auth-ws-body > * { min-width: 0; }
-  .pat-auth-ws-form { width: 100%; box-sizing: border-box; }
+  /* Flex-wrap layout: works with or without container-query support. DOM order is form then policy;
+     row-reverse puts policy on the left when both fit, and the form wraps first (on top) when they do not. */
+  .pat-auth-ws-body { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 16px; padding: 16px; }
+  .pat-auth-ws-body > * { min-width: 0; box-sizing: border-box; }
+  .pat-auth-ws-form { flex: 2 1 300px; max-width: 420px; }
+  .pat-auth-ws-aside { flex: 1 1 170px; max-width: 420px; }
   @container (max-width: 620px) {
-    .pat-auth-ws-body { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; }
-    .pat-auth-ws-form { order: -1; max-width: 420px; margin: 0 auto; }
-    .pat-auth-ws-aside { max-width: 420px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+    .pat-auth-ws-body { padding: 12px; gap: 12px; }
+    .pat-auth-ws-form, .pat-auth-ws-aside { flex-basis: 100%; }
   }
-  .pat-vp-mobile .pat-auth-ws-body { grid-template-columns: minmax(0, 1fr) !important; }
-  .pat-vp-mobile .pat-auth-ws-form { order: -1; }
+  .pat-vp-mobile .pat-auth-ws-body { padding: 12px; gap: 12px; }
+  .pat-vp-mobile .pat-auth-ws-form, .pat-vp-mobile .pat-auth-ws-aside { flex-basis: 100%; }
   .pat-skel-clamp { height: 56px; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 `;
 document.head.append(ps4);
@@ -39490,12 +39492,12 @@ const PAT_AUTH = {
             <span class="bdg bd-su" style="font-size:9px">Full Workspace</span>
           </div>
           <div class="pat-auth-ws-body">
+            <div class="pat-box pat-auth-ws-form" style="padding:18px">${innerHtml}</div>
             <div class="pat-subbox pat-auth-ws-aside" style="padding:12px">
               <div class="ey" style="font-size:10px;margin:0 0 4px">SECURITY POLICY</div>
               <p class="m" style="margin:0 0 8px;font-size:11px">TLS 1.3 &middot; SAML 2.0 &middot; WebAuthn L2 enforced for IDEO workspaces.</p>
               <span class="bdg bd-inf" style="font-size:9px">Zero-Trust Verified</span>
             </div>
-            <div class="pat-box pat-auth-ws-form" style="padding:18px">${innerHtml}</div>
           </div>
         </div>
       `;
@@ -58365,6 +58367,31 @@ cdInit();
   const CHANGELOG_FALLBACK = {
     "entries":  [
                     {
+                        "id":  "auth-fullpage-flex-layout-v11212",
+                        "version":  "1.12.12",
+                        "date":  "2026-12-10",
+                        "timestamp":  "19:30:00 IST",
+                        "category":  "fix",
+                        "title":  "Auth Full-Page / Workspace layout no longer depends on container queries (UXD-177)",
+                        "summary":  "The Sign In / Sign Up Full-Page / Workspace preview now wraps with flexbox, so the form never clips, even where container queries are not applied.",
+                        "description":  "The v1.12.11 fix stacked the policy panel and form with a container query. Where that query was not applied, the fixed two-column grid needed about 520px and the form overflowed the side-by-side light and dark previews. The body is now a wrapping flex row with the form first in the DOM, so it wraps on its own in narrow previews.",
+                        "changes":  [
+                            "Auth Full-Page / Workspace body uses a wrapping flex row instead of a fixed two-column grid.",
+                            "The form comes first in the DOM and shows on top when wrapped; the policy panel sits on the left when both fit.",
+                            "Container query and mobile rules kept as enhancements.",
+                            "Bumped platform version to v1.12.12."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Authentication (PAT_AUTH Full-Page / Workspace wrapper)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.12)"
+                        ],
+                        "commitMessage":  "fix(patterns): Auth Full-Page layout without container-query dependency (UXD-177)",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "forms-auth-behavior-fixes-v11211",
                         "version":  "1.12.11",
                         "date":  "2026-12-10",
@@ -59914,10 +59941,10 @@ cdInit();
       <!-- Floating Footer: Full Metadata in Expanded | Compact GitHub Icon in Collapsed -->
       <div class="side-footer fluent-sidebar-footer">
         <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-footer-gh-link f2-footer-expanded-only">
-          <span>Meld by IDEO &middot; v1.12.11</span>
+          <span>Meld by IDEO &middot; v1.12.12</span>
           <span class="f2-footer-ext">GitHub &#8599;</span>
         </a>
-        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.11)" aria-label="GitHub Repository">
+        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.12)" aria-label="GitHub Repository">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
       </div>
@@ -62532,7 +62559,7 @@ const html = window.MeldLogo({
           <div class="card" style="margin-top:16px;background:var(--surface-subtle);border:1px solid var(--border-default);border-radius:12px;padding:20px">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
               <div>
-                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.11</span>
+                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.12</span>
                 <h3 style="margin:6px 0 2px 0;font-size:18px">Claude &amp; Figma MCP Source of Truth</h3>
                 <p class="m" style="margin:0">Deterministic design system knowledge base for LLMs, Claude Projects, and Figma Model Context Protocol (MCP) tooling.</p>
               </div>

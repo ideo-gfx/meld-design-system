@@ -1,6 +1,31 @@
 ﻿{
     "entries":  [
                     {
+                        "id":  "auth-fullpage-flex-layout-v11212",
+                        "version":  "1.12.12",
+                        "date":  "2026-12-10",
+                        "timestamp":  "19:30:00 IST",
+                        "category":  "fix",
+                        "title":  "Auth Full-Page / Workspace layout no longer depends on container queries (UXD-177)",
+                        "summary":  "The Sign In / Sign Up Full-Page / Workspace preview now wraps with flexbox, so the form never clips, even where container queries are not applied.",
+                        "description":  "The v1.12.11 fix stacked the policy panel and form with a container query. Where that query was not applied, the fixed two-column grid needed about 520px and the form overflowed the side-by-side light and dark previews. The body is now a wrapping flex row with the form first in the DOM, so it wraps on its own in narrow previews.",
+                        "changes":  [
+                            "Auth Full-Page / Workspace body uses a wrapping flex row instead of a fixed two-column grid.",
+                            "The form comes first in the DOM and shows on top when wrapped; the policy panel sits on the left when both fit.",
+                            "Container query and mobile rules kept as enhancements.",
+                            "Bumped platform version to v1.12.12."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Authentication (PAT_AUTH Full-Page / Workspace wrapper)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.12)"
+                        ],
+                        "commitMessage":  "fix(patterns): Auth Full-Page layout without container-query dependency (UXD-177)",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "forms-auth-behavior-fixes-v11211",
                         "version":  "1.12.11",
                         "date":  "2026-12-10",
