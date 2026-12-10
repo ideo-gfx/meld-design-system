@@ -19070,7 +19070,7 @@ body.is-landing .wrap,
 
     <a href="#changelog" class="fluent-util-btn fluent-version-badge" title="View changelog history">
       <span class="v-dot"></span>
-      <span>v1.12.10</span>
+      <span>v1.12.11</span>
     </a>
 
     <!-- Legacy compatibility handles -->
@@ -19800,7 +19800,7 @@ body.is-landing .wrap,
     <div class="f2-footer-inner">
       <div class="f2-footer-brand">
         <span class="f2-footer-mark meld-logo-mark" data-logo-variant="symbol"><svg class="meld-symbol-svg" width="22" height="23.2" viewBox="0 0 180 190" aria-hidden="true"><use href="#meld-mark-light" class="meld-mark-for-light"/><use href="#meld-mark-dark" class="meld-mark-for-dark"/></svg></span>
-        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.10</span>
+        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.11</span>
       </div>
       <div class="f2-footer-links" aria-label="Meld 11-Module Platform Index">
         <a href="#foundations">01. Foundations</a>
@@ -39176,6 +39176,77 @@ ps4.textContent = `
     .pat-da-svlist { flex-direction: row; flex-wrap: wrap; padding: 0 0 8px; border-right: 0; border-bottom: 1px solid var(--color-border-subtle); }
     .pat-da-diff li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   }
+  /* Forms compact and sibling variants (UXD-189) */
+  .pat-fx-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .pat-fx-rows { display: flex; flex-direction: column; border: 1px solid var(--color-border-default); border-radius: 6px; overflow: hidden; }
+  .pat-fx-row, .pat-fx-vrow { display: grid; grid-template-columns: minmax(84px, 130px) minmax(0, 1fr); gap: 8px; align-items: center; padding: 5px 8px; border-bottom: 1px solid var(--color-border-subtle); }
+  .pat-fx-vrow { grid-template-columns: minmax(84px, 110px) minmax(0, 1fr) minmax(90px, 150px); }
+  .pat-fx-row:last-child, .pat-fx-vrow:last-child { border-bottom: 0; }
+  .pat-fx-rows .pat-ctrl { height: 30px; font-size: 12px; padding: 4px 8px; }
+  .pat-fx-vmsg { font-size: 11px; font-weight: 600; }
+  .pat-fx-vrow.is-ok .pat-fx-vmsg { color: var(--color-text-success); }
+  .pat-fx-vrow.is-err { background: var(--color-surface-error); }
+  .pat-fx-vrow.is-err .pat-fx-vmsg { color: var(--color-text-error); }
+  .pat-fx-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--color-border-default); border-radius: 6px; overflow: hidden; }
+  .pat-fx-seg button { border: 0; border-right: 1px solid var(--color-border-subtle); background: transparent; color: var(--color-text-primary); font: inherit; font-size: 11px; padding: 5px 10px; cursor: pointer; }
+  .pat-fx-seg button:last-child { border-right: 0; }
+  .pat-fx-seg button.is-on { background: var(--color-action-primary); color: var(--color-text-inverse, var(--color-surface-default)); font-weight: 700; }
+  .pat-fx-builder { display: grid; grid-template-columns: minmax(130px, 170px) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .pat-fx-q { margin-bottom: 12px; }
+  .pat-fx-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+  .pat-fx-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border: 1px solid var(--color-border-default); border-radius: 8px; background: var(--color-surface-default); color: var(--color-text-primary); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+  .pat-fx-choice.is-on { border-color: var(--color-action-primary); background: var(--color-surface-interactive); box-shadow: inset 0 0 0 1px var(--color-action-primary); }
+  .pat-fx-choice:disabled { cursor: not-allowed; opacity: 0.6; }
+  .pat-fx-acc { border: 1px solid var(--color-border-default); border-radius: 6px; margin-bottom: 6px; background: var(--color-surface-default); }
+  .pat-fx-acc summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .pat-fx-acc-body { padding: 0 10px 10px; }
+  .pat-fx-slug { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pat-fx-slug .pat-ctrl { flex: 1 1 120px; min-width: 0; height: 32px; }
+  .pat-fx-feedbar { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 8px; padding: 6px 10px; border-radius: 6px; font-size: 11px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); }
+  .pat-fx-feedbar span { color: var(--color-text-secondary); }
+  .pat-fx-feedbar span.is-ok { color: var(--color-text-success); font-weight: 600; }
+  .pat-fx-feedbar.is-ok { border-color: var(--color-border-success); }
+  .pat-fx-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px; border: 1px solid var(--color-border-default); border-radius: 8px; background: var(--color-surface-subtle); }
+  .pat-fx-toolbar .pat-ctrl { flex: 1 1 100px; min-width: 0; width: auto; height: 30px; font-size: 12px; }
+  .pat-fx-single { display: flex; align-items: center; gap: 8px; padding: 6px 10px; margin-bottom: 8px; border: 1px solid var(--color-action-primary); border-radius: 6px; background: var(--color-surface-interactive); font-size: 12px; }
+  .pat-fx-attach { display: flex; align-items: center; gap: 6px; padding: 3px 4px 3px 6px; border: 1px dashed var(--color-border-default); border-radius: 6px; min-width: 0; }
+  .pat-fx-attach.is-err { border-color: var(--color-border-error); }
+  .pat-fx-sheet { border: 1px solid var(--color-border-default); border-radius: 8px; overflow: hidden; }
+  .pat-fx-sheetsec { padding: 8px 10px; border-bottom: 1px solid var(--color-border-subtle); }
+  .pat-fx-sheetsec .pat-fx-bar { margin-bottom: 0; }
+  .pat-fx-confirm { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; background: var(--color-surface-subtle); }
+  .pat-fx-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid var(--color-border-default); background: var(--color-surface-default); }
+  .pat-fx-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-text-secondary); }
+  .pat-fx-pill.is-ok .pat-fx-dot { background: var(--color-text-success); }
+  .pat-fx-pill.is-wa .pat-fx-dot { background: var(--color-text-warning); }
+  .pat-fx-pill.is-err { border-color: var(--color-border-error); color: var(--color-text-error); }
+  .pat-fx-pill.is-err .pat-fx-dot { background: var(--color-text-error); }
+  .pat-fx-pill.is-busy .pat-fx-dot { background: var(--color-action-primary); animation: pat-fx-pulse 1s ease-in-out infinite; }
+  @keyframes pat-fx-pulse { 50% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) { .pat-fx-pill.is-busy .pat-fx-dot { animation: none; } }
+  @container (max-width: 460px) {
+    .pat-fx-builder, .pat-fx-choices { grid-template-columns: minmax(0, 1fr); }
+    .pat-fx-vrow { grid-template-columns: minmax(80px, 100px) minmax(0, 1fr); }
+    .pat-fx-vrow .pat-fx-vmsg { grid-column: 2; }
+  }
+  @container (max-width: 340px) {
+    .pat-fx-row, .pat-fx-vrow { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .pat-fx-vrow .pat-fx-vmsg { grid-column: 1; }
+  }
+  /* UXD-177 auth Full-Page / Workspace: form never narrower than 280px; stacks form-first below 620px canvas */
+  .pat-auth-ws { border: 1px solid var(--color-border-default); border-radius: 8px; background: var(--color-surface-page); overflow: hidden; min-width: 0; }
+  .pat-auth-ws-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; padding: 8px 14px; background: var(--color-surface-default); border-bottom: 1px solid var(--color-border-subtle); }
+  .pat-auth-ws-title { font-size: 11px; color: var(--color-text-secondary); min-width: 0; overflow-wrap: anywhere; }
+  .pat-auth-ws-body { display: grid; grid-template-columns: minmax(170px, 220px) minmax(300px, 420px); justify-content: center; align-items: start; gap: 16px; padding: 16px; }
+  .pat-auth-ws-body > * { min-width: 0; }
+  .pat-auth-ws-form { width: 100%; box-sizing: border-box; }
+  @container (max-width: 620px) {
+    .pat-auth-ws-body { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; }
+    .pat-auth-ws-form { order: -1; max-width: 420px; margin: 0 auto; }
+    .pat-auth-ws-aside { max-width: 420px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+  }
+  .pat-vp-mobile .pat-auth-ws-body { grid-template-columns: minmax(0, 1fr) !important; }
+  .pat-vp-mobile .pat-auth-ws-form { order: -1; }
   .pat-skel-clamp { height: 56px; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 `;
 document.head.append(ps4);
@@ -39413,18 +39484,18 @@ const PAT_AUTH = {
 
     if (isFull) {
       return `
-        <div style="border:1px solid var(--color-border-default);border-radius:8px;background:var(--color-surface-page);overflow:hidden">
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--color-surface-default);border-bottom:1px solid var(--color-border-subtle)">
-            <span style="font-size:11px;color:var(--color-text-secondary)">Meld Identity &middot; <b>${E(pat.n)}</b></span>
-            <span class="bdg bd-su" style="font-size:9px">Full Workspace (560px)</span>
+        <div class="pat-auth-ws">
+          <div class="pat-auth-ws-head">
+            <span class="pat-auth-ws-title">Meld Identity &middot; <b>${E(pat.n)}</b></span>
+            <span class="bdg bd-su" style="font-size:9px">Full Workspace</span>
           </div>
-          <div class="pat-split-2" style="padding:16px;gap:14px">
-            <div class="pat-subbox" style="padding:12px">
+          <div class="pat-auth-ws-body">
+            <div class="pat-subbox pat-auth-ws-aside" style="padding:12px">
               <div class="ey" style="font-size:10px;margin:0 0 4px">SECURITY POLICY</div>
               <p class="m" style="margin:0 0 8px;font-size:11px">TLS 1.3 &middot; SAML 2.0 &middot; WebAuthn L2 enforced for IDEO workspaces.</p>
               <span class="bdg bd-inf" style="font-size:9px">Zero-Trust Verified</span>
             </div>
-            <div class="pat-box" style="padding:18px;max-width:400px">${innerHtml}</div>
+            <div class="pat-box pat-auth-ws-form" style="padding:18px">${innerHtml}</div>
           </div>
         </div>
       `;
@@ -44234,6 +44305,7 @@ const PAT_FORMS = {
       else if (/Mixed/i.test(st)) { s.code = 'MELD-204'; s.budget = '250'; s.email = 'ana@'; s.submitted = true; }
       else if (/All Invalid/i.test(st)) { s.code = 'BAD'; s.budget = '0'; s.email = 'not-an-email'; s.submitted = true; }
       else if (/All Valid/i.test(st)) { s.code = 'MELD-204'; s.budget = '12500'; s.email = 'ana.kapoor@ideo.com'; s.submitted = true; }
+      else if (/Focused Invalid/i.test(st)) { s.code = 'MELD-2'; s.submitted = false; s.touched = { code: true, budget: false, email: false }; }
     } else if (id === 'form-realtimeval') {
       if (/Checking/i.test(st)) { s.slug = 'meld-enterprise-hub'; s.checking = true; }
       else if (/Available/i.test(st)) { s.slug = 'civic-innovation-lab'; s.bio = 'Clean, valid summary under 120 characters.'; }
@@ -44333,7 +44405,15 @@ const PAT_FORMS = {
     const focCls = isFocused ? 'is-focused' : '';
     const fn = this.renderers[id];
     if (!fn) return null;
-    return fn.call(this, pat, this.ensure(id), { variant, state, theme, isFocused, isDis, disAttr, focCls });
+    const html = fn.call(this, pat, this.ensure(id), { variant, state, theme, isFocused, isDis, disAttr, focCls });
+    const key = id + '|' + variant + '|' + state;
+    if (isFocused && this.lastFocusKey !== key && typeof PAT_M !== 'undefined' && PAT_M.activePatId === id) {
+      this.lastFocusKey = key;
+      setTimeout(() => { const f = document.querySelector('#p-pv .pat-canvas .is-focused'); if (f && typeof f.focus === 'function') f.focus({ preventScroll: true }); }, 0);
+    } else if (!isFocused) this.lastFocusKey = null;
+    if (!isDis || !html) return html;
+    const ro = /Read-only/i.test(state);
+    return `<div class="pat-da-lock" role="note"><span class="bdg bd-inf" style="font-size:10px">${ro ? 'Read-only' : 'Disabled'}</span><span>${ro ? 'Values are visible but locked for editing.' : 'This form is locked. Fields and actions are unavailable.'}</span></div>` + html;
   },
 
   renderers: {
@@ -44512,9 +44592,29 @@ const PAT_FORMS = {
 
       const isBuilder = /Builder/i.test(ctx.variant);
       const activeCount = 3 + s.customFields.length;
-      return `
+      const D = ctx.disAttr;
+      if (/Compact/i.test(ctx.variant)) {
+        const sf = s.schema === 'Engineering Build' ? [['Repository URL', 'repoUrl', s.repoUrl, 'url'], ['Runtime Stack', 'runtime', s.runtime, 'text']]
+          : s.schema === 'Research Study' ? [['Participants', 'participants', s.participants, 'number']]
+          : [['Figma File URL', 'figmaUrl', s.figmaUrl, 'url'], ['Prototype Fidelity', 'fidelity', s.fidelity, 'text']];
+        const row = (lbl, ctrl) => `<div class="pat-fx-row"><span class="pat-lbl" style="margin:0">${lbl}</span>${ctrl}</div>`;
+        return `
+          <div class="pat-fx-bar">
+            <div role="tablist" aria-label="Engagement schema" class="pat-fx-seg">${['Design Sprint', 'Engineering Build', 'Research Study'].map(o => `<button type="button" role="tab" aria-selected="${s.schema === o}" class="${s.schema === o ? 'is-on' : ''}" data-pat-act="form-dyn-schema" data-val="${o}" ${D}>${o}</button>`).join('')}</div>
+            <span class="m" style="font-size:11px">${activeCount} fields</span>
+          </div>
+          ${s.err ? `<div class="msg er" role="alert" style="margin-bottom:8px;padding:6px 10px;font-size:12px">${E(s.err)}</div>` : ''}
+          <div class="pat-fx-rows">
+            ${row('Initiative <span class="pat-req">*</span>', `<input type="text" aria-label="Project Initiative" class="pat-ctrl ${ctx.focCls} ${s.err && !s.projName.trim() ? 'is-error' : ''}" data-pat-field="projName" value="${E(s.projName)}" ${D}>`)}
+            ${sf.map(([l, k, v, t]) => row(l, `<input type="${t}" aria-label="${l}" class="pat-ctrl" data-pat-field="${k}" value="${E(v)}" ${D}>`)).join('')}
+            ${s.schema === 'Research Study' ? row('IRB review', `<label class="ck2" style="font-size:12px;margin:0"><input type="checkbox" data-pat-field="irbRequired" data-pat-change="1" ${s.irbRequired ? 'checked' : ''} ${D}> Required</label>`) : ''}
+            ${s.customFields.map((cf, i) => row(E(cf.label), `<span style="display:flex;gap:4px;min-width:0"><input type="text" aria-label="${E(cf.label)}" class="pat-ctrl" style="flex:1;min-width:0" data-pat-field="cfVal" data-pat-row-idx="${i}" value="${E(cf.val)}" ${D}><button type="button" class="mb v-ghost" style="--mb-h:30px;padding:0 8px" data-pat-act="form-dyn-del" data-idx="${i}" aria-label="Remove ${E(cf.label)}" ${D}>&#10005;</button></span>`)).join('')}
+          </div>
+          <button type="button" class="mb v-ghost" style="--mb-h:28px;font-size:11px;margin-top:6px" data-pat-act="form-dyn-add" ${D}>+ Add field</button>`;
+      }
+      const main = `
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px">
-          ${isBuilder ? `<span class="bdg bd-su" style="font-size:10px;margin-right:4px">Workbench Mode</span>` : ''}<span class="bdg bd-inf" style="font-size:10px">Active Schema: ${E(s.schema)} (${activeCount} Fields Mounted)</span>
+          ${isBuilder ? `<span class="bdg bd-su" style="font-size:10px;margin-right:4px">Workbench Mode</span>` : ''}<span class="bdg bd-inf" style="font-size:10px;max-width:100%;white-space:normal">Active Schema: ${E(s.schema)} (${activeCount} Fields Mounted)</span>
           <button class="mb v-secondary" style="--mb-h:28px;font-size:11px" data-pat-act="form-dyn-add" ${ctx.disAttr}>+ Add Custom Field</button>
         </div>
         ${s.err ? `<div class="msg er" role="alert" style="margin-bottom:10px">${E(s.err)}</div>` : ''}
@@ -44547,12 +44647,51 @@ const PAT_FORMS = {
           </div>
         ` : ''}
       `;
+      if (!isBuilder) return main;
+      const presets = [['Release Quarter', 'Q4 2026'], ['Accessibility Tier', 'WCAG 2.2 AA'], ['Data Residency', 'EU only']];
+      return `
+        <div class="pat-fx-builder">
+          <aside class="pat-box" aria-label="Field palette" style="padding:10px">
+            <b style="font-size:12px;display:block;margin-bottom:6px">Field palette</b>
+            <p class="pat-hint" style="margin:0 0 8px">Add attributes to this schema.</p>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              ${presets.map(([l, v]) => { const on = s.customFields.some(c => c.label === l); return `<button type="button" class="mb ${on ? 'v-ghost' : 'v-secondary'}" style="--mb-h:28px;font-size:11px;justify-content:flex-start" data-pat-act="form-dyn-preset" data-label="${l}" data-val="${v}" ${D || (on ? 'disabled' : '')}>${on ? '&#10003; ' : '+ '}${l}</button>`; }).join('')}
+            </div>
+          </aside>
+          <div style="min-width:0">${main}</div>
+        </div>`;
     },
 
     'form-conditional'(pat, s, ctx) {
       const isAcc = /Accordion/i.test(ctx.variant);
       const isRadio = /Radio-Branched/i.test(ctx.variant);
       const revealedCount = 1 + (s.travelRequired ? 2 : 0) + (s.vendorType === 'External Contractor' ? 1 : 0) + (s.altBilling ? 1 : 0);
+      if (isRadio || isAcc) {
+        const D = ctx.disAttr, ext = s.vendorType === 'External Contractor';
+        const travelF = `<div class="pat-cond-branch pat-grid-2"><div><label class="pat-lbl">Flight Class</label><input type="text" class="pat-ctrl" data-pat-field="flightClass" value="${E(s.flightClass)}" ${D}></div><div><label class="pat-lbl">Estimated Hotel Nights</label><input type="number" class="pat-ctrl" data-pat-field="hotelNights" value="${E(s.hotelNights)}" ${D}></div></div>`;
+        const ndaF = `<div class="pat-cond-branch"><label class="pat-lbl">Approved Vendor NDA ID <span class="pat-req">*</span></label><input type="text" class="pat-ctrl ${s.err && !s.ndaId.trim() ? 'is-error' : ''}" data-pat-field="ndaId" value="${E(s.ndaId)}" placeholder="e.g. NDA-88412" ${D}></div>`;
+        const billF = `<div class="pat-cond-branch"><label class="pat-lbl">Legal Billing Entity</label><input type="text" class="pat-ctrl" data-pat-field="billOrg" value="${E(s.billOrg)}" ${D}></div>`;
+        const head = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+            <h4 style="margin:0;font-size:15px">${isRadio ? 'Decision-Branched Logistics' : 'Accordion Conditional Disclosure'}</h4>
+            <span class="bdg bd-su" style="font-size:10px">Visible fields: ${revealedCount} of 5</span>
+          </div>
+          ${s.err ? `<div class="msg er" role="alert" style="margin-bottom:10px">${E(s.err)}</div>` : ''}
+          <div style="margin-bottom:12px"><label class="pat-lbl">Primary Project Lead</label><input type="text" class="pat-ctrl ${ctx.focCls}" data-pat-field="lead" value="${E(s.lead)}" ${D}></div>`;
+        if (isRadio) {
+          const choice = (lbl, opts) => `<div role="radiogroup" aria-label="${lbl}" class="pat-fx-choices">${opts.map(([t, d, on, v]) => `<button type="button" role="radio" aria-checked="${on}" class="pat-fx-choice ${on ? 'is-on' : ''}" data-pat-act="form-cond-set" data-val="${v}" ${D}><b>${t}</b><span class="m">${d}</span></button>`).join('')}</div>`;
+          const q = (n, t, c, body) => `<div class="pat-fx-q"><span class="pat-lbl">${n}. ${t}</span>${c}${body}</div>`;
+          return head
+            + q(1, 'Will the team travel on-site?', choice('Travel', [['Remote only', 'No travel fields', !s.travelRequired, 'travel:0'], ['On-site travel', 'Adds flight and hotel', s.travelRequired, 'travel:1']]), s.travelRequired ? travelF : '')
+            + q(2, 'Who staffs the work?', choice('Staffing', [['Internal Studio', 'No NDA needed', !ext, 'vendor:Internal Studio'], ['External Contractor', 'Requires an NDA ID', ext, 'vendor:External Contractor']]), ext ? ndaF : '')
+            + q(3, 'Which entity is invoiced?', choice('Billing', [['Same entity', 'Default billing', !s.altBilling, 'bill:0'], ['Separate entity', 'Adds a legal entity', s.altBilling, 'bill:1']]), s.altBilling ? billF : '');
+        }
+        const sec = (n, t, on, toggle, body) => `<details class="pat-fx-acc" ${on ? 'open' : ''}><summary><span>${n}. ${t}</span><span class="bdg ${on ? 'bd-su' : 'bd-inf'}" style="font-size:10px">${on ? 'Revealed' : 'Hidden'}</span></summary><div class="pat-fx-acc-body">${toggle}${on ? body : ''}</div></details>`;
+        return head
+          + sec(1, 'On-site field travel', s.travelRequired, `<label class="ck2" style="font-size:12px"><input type="checkbox" data-pat-field="travelRequired" data-pat-change="1" ${s.travelRequired ? 'checked' : ''} ${D} aria-expanded="${s.travelRequired}"> Requires on-site travel</label>`, travelF)
+          + sec(2, 'External staffing', ext, `<div style="display:flex;gap:14px;flex-wrap:wrap">${['Internal Studio', 'External Contractor'].map(v => `<label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;margin:0"><input type="radio" name="cond-vendor-acc-${ctx.theme}" value="${v}" data-pat-field="vendorType" data-pat-change="1" ${s.vendorType === v ? 'checked' : ''} ${D}> ${v}</label>`).join('')}</div>`, ndaF)
+          + sec(3, 'Separate billing entity', s.altBilling, `<label class="ck2" style="font-size:12px"><input type="checkbox" data-pat-field="altBilling" data-pat-change="1" ${s.altBilling ? 'checked' : ''} ${D} aria-expanded="${s.altBilling}"> Invoice a separate entity</label>`, billF);
+      }
       return `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
           <h4 style="margin:0;font-size:15px">${isRadio?'Decision-Branched Logistics':isAcc?'Accordion Conditional Disclosure':'Engagement Logistics'}</h4>
@@ -44623,6 +44762,22 @@ const PAT_FORMS = {
       if (showBudget && !budgetOk) fails.push('Minimum approved budget is $1,000 USD');
       if (showEmail && !emailOk) fails.push('Enter a complete billing email address containing @ and domain');
       const useBanner = /Banner/i.test(ctx.variant);
+      if (/Compact/i.test(ctx.variant)) {
+        const D = ctx.disAttr;
+        const okN = [showCode && codeOk, showBudget && budgetOk, showEmail && emailOk].filter(Boolean).length;
+        const row = (lbl, f, t, v, show, ok, mOk, mErr, foc) => `<div class="pat-fx-vrow ${show ? (ok ? 'is-ok' : 'is-err') : ''}"><label class="pat-lbl" style="margin:0">${lbl}</label><input type="${t}" aria-label="${lbl}" class="pat-ctrl ${foc} ${show ? (ok ? 'is-valid' : 'is-error') : ''}" data-pat-field="${f}" value="${E(v)}" aria-invalid="${show && !ok}" ${D}><span class="pat-fx-vmsg">${show ? (ok ? '&#10003; ' + mOk : '&#10005; ' + mErr) : '<span class="m">Not checked</span>'}</span></div>`;
+        return `
+          <div class="pat-fx-bar"><b style="font-size:13px">Billing setup</b><span class="bdg ${fails.length ? 'bd-er' : okN === 3 ? 'bd-su' : 'bd-inf'}" role="status" style="font-size:10px">${okN} of 3 valid${fails.length ? ' &middot; ' + fails.length + ' issue' + (fails.length > 1 ? 's' : '') : ''}</span></div>
+          <div class="pat-fx-rows">
+            ${row('Project code', 'code', 'text', s.code, showCode, codeOk, 'Valid', 'Use MELD-###', ctx.focCls)}
+            ${row('Budget', 'budget', 'number', s.budget, showBudget, budgetOk, 'OK', 'Min 1000', '')}
+            ${row('Billing email', 'email', 'email', s.email, showEmail, emailOk, 'Valid', 'Needs @ and domain', '')}
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:10px">
+            <button class="mb v-ghost" style="--mb-h:28px;font-size:11px" data-pat-act="form-iv-sample-err" ${D}>Bad values</button>
+            <button class="mb v-primary" style="--mb-h:28px;font-size:11px" data-pat-act="form-iv-validate" ${D}>Validate</button>
+          </div>`;
+      }
 
       return `
         ${useBanner && !fails.length ? `<div class="pat-subbox" style="margin-bottom:10px;font-size:11px"><b>Summary Watchdog Ready:</b> Validation errors aggregate here on submit.</div>` : ''}${useBanner && fails.length ? `
@@ -44670,6 +44825,24 @@ const PAT_FORMS = {
       const bioPct = Math.min(100, Math.round((bioLen / 120) * 100));
       const overLim = bioLen > 120;
       const isSplit = /Split/i.test(ctx.variant);
+      if (/Compact/i.test(ctx.variant)) {
+        const D = ctx.disAttr;
+        const rules = [['4+ chars', lenOk], ['a-z, 0-9, -', charOk], ['No spaces', noSpace], ['Unique', isUnique]];
+        const passN = rules.filter(r => r[1]).length;
+        const st = s.checking ? ['bd-inf', 'Checking...'] : !raw ? ['bd-wa', 'Enter slug'] : takenList.includes(raw.toLowerCase()) ? ['bd-er', 'Taken'] : (lenOk && charOk) ? ['bd-su', 'Available'] : ['bd-er', 'Invalid'];
+        return `
+          <div class="pat-fx-slug">
+            <span class="m" style="font-size:12px;white-space:nowrap">meld.ideo.com/</span>
+            <input type="text" aria-label="Workspace URL slug" class="pat-ctrl ${ctx.focCls} ${isUnique && charOk ? 'is-valid' : raw ? 'is-error' : ''}" data-pat-field="slug" value="${E(s.slug)}" placeholder="team-slug" ${D}>
+            <span class="bdg ${st[0]}" role="status" style="font-size:10px;white-space:nowrap">${st[1]}</span>
+          </div>
+          <div class="pat-fx-feedbar ${passN === 4 ? 'is-ok' : ''}" aria-live="polite"><b>${passN}/4 rules</b>${rules.map(([t, ok]) => `<span class="${ok ? 'is-ok' : ''}">${ok ? '&#10003;' : '&#9675;'} ${t}</span>`).join('')}</div>
+          <div style="display:flex;gap:6px;align-items:center;margin-top:10px">
+            <input type="text" aria-label="Executive summary" class="pat-ctrl ${overLim ? 'is-error' : bioLen ? 'is-valid' : ''}" style="flex:1;min-width:0" data-pat-field="bio" value="${E(s.bio)}" placeholder="One-line summary" ${D}>
+            <span style="font-size:11px;font-weight:700;white-space:nowrap;color:${overLim ? 'var(--color-text-error)' : bioLen > 100 ? 'var(--color-text-warning)' : 'var(--color-text-secondary)'}">${bioLen}/120</span>
+          </div>
+          ${overLim ? `<p class="pat-err-txt">&#9888; ${bioLen - 120} characters over the limit.</p>` : ''}`;
+      }
 
       const slugPanel = `
         <div class="${isSplit?'pat-box':''}" style="margin-bottom:${isSplit?0:14}px">
@@ -44722,6 +44895,22 @@ const PAT_FORMS = {
       const countryObj = (s.region && s.country && PAT_FORMS.CASCADE_DATA[s.region][s.country]) ? PAT_FORMS.CASCADE_DATA[s.region][s.country] : null;
       const studios = countryObj ? countryObj.studios : [];
       const stacked = /Stacked/i.test(ctx.variant);
+      if (/Compact/i.test(ctx.variant)) {
+        const D = ctx.disAttr;
+        return `
+          ${s.err ? `<div class="msg er" role="alert" style="margin-bottom:8px;padding:6px 10px;font-size:12px">${E(s.err)}</div>` : ''}
+          <div class="pat-fx-toolbar" role="group" aria-label="Studio location">
+            <select class="pat-ctrl ${ctx.focCls}" aria-label="Region" data-pat-field="depRegion" data-pat-change="1" ${D}>${regions.map(r => `<option value="${E(r)}" ${s.region === r ? 'selected' : ''}>${E(r)}</option>`).join('')}</select>
+            <span aria-hidden="true">&rsaquo;</span>
+            <select class="pat-ctrl ${!s.country ? 'is-error' : ''}" aria-label="Country" data-pat-field="depCountry" data-pat-change="1" ${D}><option value="">Country</option>${countries.map(c => `<option value="${E(c)}" ${s.country === c ? 'selected' : ''}>${E(c)}</option>`).join('')}</select>
+            <span aria-hidden="true">&rsaquo;</span>
+            <select class="pat-ctrl ${s.country && !s.studio ? 'is-error' : ''}" aria-label="Studio office" data-pat-field="depStudio" data-pat-change="1" ${!s.country || s.loadingChild || D ? 'disabled' : ''}><option value="">${s.loadingChild ? 'Loading...' : s.country ? 'Office' : 'Office'}</option>${studios.map(x => `<option value="${E(x)}" ${s.studio === x ? 'selected' : ''}>${E(x)}</option>`).join('')}</select>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+            <span class="bdg ${countryObj && s.studio ? 'bd-su' : 'bd-wa'}" style="font-size:10px">TZ: ${countryObj && s.studio ? E(countryObj.tz) : 'pending'}</span>
+            <span class="bdg ${countryObj && s.studio ? 'bd-su' : 'bd-wa'}" style="font-size:10px">Currency: ${countryObj && s.studio ? E(countryObj.cur) : 'pending'}</span>
+          </div>`;
+      }
 
       return `
         <div class="pat-subbox" style="margin-bottom:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px">
@@ -44777,13 +44966,15 @@ const PAT_FORMS = {
         return E(txt.slice(0, idx)) + `<mark class="pat-mark">${E(txt.slice(idx, idx + q.length))}</mark>` + E(txt.slice(idx + q.length));
       };
 
+      const lastSel = s.selected[s.selected.length - 1];
+      const singleSel = lastSel ? `<div class="pat-fx-single"><span class="m" style="font-size:11px">Selected</span><b style="flex:1;min-width:0">${E(lastSel)}</b><button type="button" class="mb v-ghost" style="--mb-h:24px;font-size:11px;padding:0 6px" data-pat-act="form-ss-remove" data-val="${E(lastSel)}" aria-label="Clear selection" ${ctx.disAttr}>Clear</button></div>${s.selected.length > 1 ? `<p class="pat-hint" style="margin:0 0 8px">Single-select keeps one value. Switch to Multi-Tag to assign all ${s.selected.length}.</p>` : ''}` : '';
       return `
         <div style="margin-bottom:8px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
             <label class="pat-lbl" style="margin:0">${isPanel?'Filter Reviewers (Inline Panel)':isMulti?'Assigned Studio Reviewers (Multi-Tag)':'Primary Project Lead (Combobox)'}</label>
             <span class="m" style="font-size:11px">${s.selected.length} selected</span>
           </div>
-          ${s.selected.length ? `
+          ${!isMulti ? singleSel : s.selected.length ? `
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
               ${s.selected.map(sel => `
                 <span class="bdg bd-inf" style="font-size:11px">
@@ -44864,6 +45055,29 @@ const PAT_FORMS = {
     'form-fileupload'(pat, s, ctx) {
       const f = s.file;
       const isSide = /Side-by-Side/i.test(ctx.variant);
+      if (/Compact/i.test(ctx.variant)) {
+        const D = ctx.disAttr;
+        const row = (lbl, ctrl) => `<div class="pat-fx-row"><span class="pat-lbl" style="margin:0">${lbl}</span>${ctrl}</div>`;
+        const busyUp = f && f.status !== 'Error' && f.prog < 100;
+        return `
+          ${s.err ? `<div class="msg er" role="alert" style="margin-bottom:8px;padding:6px 10px;font-size:12px">${E(s.err)}</div>` : ''}
+          ${s.ok && f ? `<div class="msg su" role="status" style="margin-bottom:8px;padding:6px 10px;font-size:12px">&#10003; Submitted with "${E(f.name)}".</div>` : ''}
+          <div class="pat-fx-rows">
+            ${row('Vendor <span class="pat-req">*</span>', `<input type="text" aria-label="Vendor legal name" class="pat-ctrl ${ctx.focCls}" data-pat-field="fuVendor" value="${E(s.vendor)}" ${D}>`)}
+            ${row('Contract ID <span class="pat-req">*</span>', `<input type="text" aria-label="Contract reference ID" class="pat-ctrl" data-pat-field="fuContract" value="${E(s.contractId)}" ${D}>`)}
+            ${row('Signed doc <span class="pat-req">*</span>', `
+              <div style="min-width:0">
+                <div class="pat-fx-attach ${s.err ? 'is-err' : ''}">
+                  <span class="bdg ${f && f.status === 'Error' ? 'bd-er' : 'bd-inf'}" style="font-size:9px">${f ? (f.status === 'Error' ? 'ERR' : 'PDF') : 'NONE'}</span>
+                  <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px">${f ? `<b>${E(f.name)}</b> <span class="m">${E(f.size)}${busyUp ? ' &middot; ' + f.prog + '%' : ''}</span>` : '<span class="m">No file attached (&le; 10 MB)</span>'}</span>
+                  <input type="file" id="pat-fu-input-${ctx.theme}" data-pat-file="form-upload" style="display:none" accept=".pdf,.doc,.docx" ${D}>
+                  ${f ? `<button type="button" class="mb v-ghost" style="--mb-h:26px;font-size:11px;padding:0 6px" data-pat-act="form-fu-remove" ${D}>Remove</button>` : `<label for="pat-fu-input-${ctx.theme}" class="mb v-secondary" style="--mb-h:26px;font-size:11px;padding:0 8px;display:inline-flex;align-items:center;cursor:pointer;margin:0">Browse</label><button type="button" class="mb v-ghost" style="--mb-h:26px;font-size:11px;padding:0 6px" data-pat-act="form-fu-sim" ${D}>Sample</button>`}
+                </div>
+                ${busyUp ? `<div class="pat-prog-track" style="height:3px;margin-top:4px"><div class="pat-prog-fill" style="width:${f.prog}%"></div></div>` : ''}
+              </div>`)}
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" class="mb v-primary" style="--mb-h:30px;font-size:12px" data-pat-act="form-fu-submit" ${D}>Submit</button></div>`;
+      }
       const fieldsPart = `
         <div class="${isSide?'':'pat-grid-2'}" style="${isSide?'display:flex;flex-direction:column;gap:10px':''};margin-bottom:12px">
           <div><label class="pat-lbl">Vendor Legal Name <span class="pat-req">*</span></label><input type="text" class="pat-ctrl ${ctx.focCls}" data-pat-field="fuVendor" value="${E(s.vendor)}" ${ctx.disAttr}></div>
@@ -44909,6 +45123,25 @@ const PAT_FORMS = {
 
     'form-review'(pat, s, ctx) {
       const isTbl = /Definition Table/i.test(ctx.variant);
+      if (/Compact/i.test(ctx.variant)) {
+        const D = ctx.disAttr, ed = s.editingSection;
+        const sec = (key, title, pairs, inputs) => `
+          <div class="pat-fx-sheetsec">
+            <div class="pat-fx-bar"><b style="font-size:12px">${title}</b><button type="button" class="mb v-ghost" style="--mb-h:22px;font-size:11px;padding:0 6px" data-pat-act="form-rev-edit" data-sec="${key}" ${D}>${ed === key ? 'Save' : 'Edit'}</button></div>
+            ${ed === key ? `<div class="pat-grid-2">${inputs}</div>` : `<dl class="pat-da-dl" style="margin:4px 0 0">${pairs.map(([k, v]) => `<dt>${k}</dt><dd>${E(v)}</dd>`).join('')}</dl>`}
+          </div>`;
+        return `
+          ${s.err ? `<div class="msg er" role="alert" style="margin-bottom:8px;padding:6px 10px;font-size:12px">${E(s.err)}</div>` : ''}
+          ${s.ok ? `<div class="msg su" role="status" style="margin-bottom:8px;padding:6px 10px;font-size:12px">&#10003; Confirmed. Receipt <code>#MELD-REV-902</code>.</div>` : ''}
+          <div class="pat-fx-sheet">
+            ${sec('overview', 'Overview', [['Name', s.overview.name], ['Tier', s.overview.tier]], `<input type="text" aria-label="Engagement name" class="pat-ctrl" data-pat-field="revName" value="${E(s.overview.name)}"><input type="text" aria-label="Tier" class="pat-ctrl" data-pat-field="revTier" value="${E(s.overview.tier)}">`)}
+            ${sec('financial', 'Financial &amp; PO', [['Budget', s.financial.budget], ['PO', s.financial.po]], `<input type="text" aria-label="Budget" class="pat-ctrl" data-pat-field="revBudget" value="${E(s.financial.budget)}"><input type="text" aria-label="PO number" class="pat-ctrl" data-pat-field="revPo" value="${E(s.financial.po)}">`)}
+            <div class="pat-fx-confirm">
+              <label class="ck2" style="font-size:12px;margin:0"><input type="checkbox" data-pat-field="revAttest" data-pat-change="1" ${s.attested ? 'checked' : ''} ${D}> Details are accurate</label>
+              <button type="button" class="mb v-primary" style="--mb-h:30px;font-size:12px" data-pat-act="form-rev-confirm" ${D || s.loading || s.ok ? 'disabled' : ''}>${s.loading ? 'Committing...' : s.ok ? 'Submitted' : 'Confirm'}</button>
+            </div>
+          </div>`;
+      }
       return `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <h4 style="margin:0;font-size:16px">Review Before Final Submission</h4>
@@ -44964,6 +45197,21 @@ const PAT_FORMS = {
           <div><label class="pat-lbl">Executive Abstract</label><textarea class="pat-ctrl" data-pat-field="draftAbstract" ${ctx.disAttr}>${E(s.abstract)}</textarea></div>
         </div>
       `;
+      if (/Compact/i.test(ctx.variant)) {
+        const D = ctx.disAttr;
+        const pill = s.err ? ['is-err', 'Saved locally only'] : /Saving/i.test(s.statusText) ? ['is-busy', 'Saving...'] : s.dirty ? ['is-wa', 'Unsaved changes'] : /Restored/i.test(s.statusText) ? ['is-ok', 'Snapshot restored'] : ['is-ok', 'All changes saved'];
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <b style="font-size:13px">Proposal draft</b>
+            <span class="pat-fx-pill ${pill[0]}" role="status" aria-live="polite"><span class="pat-fx-dot" aria-hidden="true"></span>${pill[1]}</span>
+          </div>
+          ${editorBlock}
+          ${s.err ? `<p class="pat-err-txt" style="margin:-4px 0 8px">&#9888; ${E(s.err)}</p>` : ''}
+          <div style="display:flex;justify-content:flex-end;gap:6px">
+            <button type="button" class="mb v-ghost" style="--mb-h:28px;font-size:11px" data-pat-act="form-draft-restore" ${D}>Restore</button>
+            <button type="button" class="mb v-secondary" style="--mb-h:28px;font-size:11px" data-pat-act="form-draft-save" ${D}>Save now</button>
+          </div>`;
+      }
       return `
         <div class="pat-subbox" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -45420,6 +45668,45 @@ const PAT_FORMS = {
       else if (s.file && s.file.status === 'Error') next = pick(/Oversized/i);
       else if (s.file && s.file.prog < 100) next = pick(/Uploading/i);
       else if (s.file) { next = pick(/File Attached/i); isBase = true; }
+    } else if (id === 'form-dynamic') {
+      if (s.err) next = pick(/Validation Error/i);
+      else if (s.customFields.length > 1 || s.addedFlag) next = pick(/Custom Fields/i);
+      else { next = pick(new RegExp('Schema: ' + s.schema)); isBase = s.schema === 'Design Sprint'; }
+    } else if (id === 'form-conditional') {
+      const n = (s.travelRequired ? 1 : 0) + (s.vendorType === 'External Contractor' ? 1 : 0) + (s.altBilling ? 1 : 0);
+      if (s.err) next = pick(/Validation Error/i);
+      else if (n >= 2) next = pick(/Multi-Branch/i);
+      else if (n === 1) next = pick(/Single Branch/i);
+      else { next = pick(/Collapsed/i); isBase = true; }
+    } else if (id === 'form-inlineval') {
+      const sh = [s.submitted || s.touched.code, s.submitted || s.touched.budget, s.submitted || s.touched.email];
+      const okv = [/^MELD-\d{3}$/.test(s.code.trim()), +s.budget >= 1000, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim())];
+      const shown = sh.filter(Boolean).length, bad = sh.filter((x, i) => x && !okv[i]).length;
+      if (!shown) { next = pick(/Default/i); isBase = true; }
+      else if (shown === 3 && !bad) next = pick(/All Valid/i);
+      else if (shown === 3 && bad === 3) next = pick(/All Invalid/i);
+      else if (bad && bad < shown) next = pick(/Mixed/i);
+      else if (bad) next = pick(/Focused Invalid/i);
+      else return null;
+    } else if (id === 'form-realtimeval') {
+      const raw = s.slug.trim();
+      if (s.checking) next = pick(/Checking/i);
+      else if (s.bio.length > 120) next = pick(/Limit Exceeded/i);
+      else if (['meld', 'ideo', 'core', 'admin'].includes(raw.toLowerCase())) next = pick(/Conflict/i);
+      else if (raw.length >= 4 && /^[a-z0-9-]+$/.test(raw) && s.bio.length) next = pick(/Available/i);
+      else { next = pick(/Typing Ready/i); isBase = true; }
+    } else if (id === 'form-dependent') {
+      if (s.err) next = pick(/Incomplete/i);
+      else if (s.loadingChild) next = pick(/Loading/i);
+      else if (!s.country || !s.studio) next = pick(/Parent Changed/i);
+      else { next = pick(/Default/i); isBase = true; }
+    } else if (id === 'form-searchselect') {
+      const q = s.query.trim().toLowerCase();
+      const m = PAT_FORMS.SEARCH_POOL.concat(s.customItems).filter(i => !q || i.toLowerCase().includes(q)).length;
+      if (s.open && q && !m) next = pick(/No Matches/i);
+      else if (s.open) next = pick(/Dropdown Open/i);
+      else if (s.selected.length > 1) next = pick(/Multiple/i);
+      else { next = pick(/Dropdown Closed/i); isBase = true; }
     } else return null;
     if (hold && isBase) return null;
     return next;
@@ -45477,6 +45764,15 @@ const PAT_FORMS = {
       s.loading = true; patDraw();
       this.later(id, s, 600, () => { s.loading = false; s.ok = true; toast('Multi-step wizard completed'); });
       return true;
+    }
+    if (act === 'form-dyn-schema') { s.schema = btn.dataset.val; s.err = ''; patDraw(); return true; }
+    if (act === 'form-dyn-preset') { if (!s.customFields.some(c => c.label === btn.dataset.label)) s.customFields.push({ label: btn.dataset.label, val: btn.dataset.val || '' }); patDraw(); return true; }
+    if (act === 'form-cond-set') {
+      const [k, v] = String(btn.dataset.val).split(':');
+      if (k === 'travel') s.travelRequired = v === '1';
+      else if (k === 'bill') s.altBilling = v === '1';
+      else if (k === 'vendor') { s.vendorType = v; s.err = ''; }
+      patDraw(); return true;
     }
     if (act === 'form-dyn-add') { s.customFields.push({ label: 'Custom Field ' + (s.customFields.length + 1), val: '' }); patDraw(); return true; }
     if (act === 'form-dyn-del') { s.customFields.splice(+btn.dataset.idx, 1); patDraw(); return true; }
@@ -58069,6 +58365,38 @@ cdInit();
   const CHANGELOG_FALLBACK = {
     "entries":  [
                     {
+                        "id":  "forms-auth-behavior-fixes-v11211",
+                        "version":  "1.12.11",
+                        "date":  "2026-12-10",
+                        "timestamp":  "18:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Forms variant/state behavior (UXD-189) and Auth Full-Page layout (UXD-177)",
+                        "summary":  "Compact and sibling Forms variants now have their own structures and keep the State dropdown in sync, and the Sign In / Sign Up Full-Page / Workspace preview no longer crushes or clips the form.",
+                        "description":  "Several Forms variants (mostly the Compact ones) were the default layout with denser padding, some variants ignored the selected state, and in-preview interactions on six patterns did not update the State dropdown. Separately, the Auth Full-Page / Workspace variant used a fixed 210px policy column next to the form, so at common laptop widths the form shrank to around 190px and its content clipped; its badge also claimed a fixed 560px width.",
+                        "changes":  [
+                            "Dynamic Fields: Compact Dynamic Panel uses schema tabs and label-left rows; Custom Attribute Builder adds a field palette; long Active Schema badge no longer overflows.",
+                            "Conditional Fields: Radio-Branched variant uses radio-card questions; Compact Accordion uses real disclosure sections; State follows branch count.",
+                            "Inline Validation: compact row validation with inline status and an n of 3 valid badge; Focused Invalid state focuses the failing field.",
+                            "Real-time Validation: compact slug row, rules bar and one-line bio counter; State follows checking, conflict, available and limit results.",
+                            "Dependent Fields: compact cascade toolbar with Region, Country and Studio selects; State follows parent changes and loading.",
+                            "Searchable Select: Single-Select shows one selected value instead of tags.",
+                            "File Upload, Review and Draft: compact attachment field, confirmation sheet with Edit/Save, and auto-save status pill.",
+                            "Disabled and Read-only Forms states show a visible lock note.",
+                            "Auth Full-Page / Workspace: form column is at least 300px wide, the layout stacks form-first when the canvas is under 620px, header wraps, and the badge reads Full Workspace.",
+                            "Bumped platform version to v1.12.11."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Forms (PAT_FORMS)",
+                            "Patterns > Authentication (PAT_AUTH Full-Page / Workspace wrapper)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.11)"
+                        ],
+                        "commitMessage":  "fix(patterns): Forms variant/state behavior (UXD-189) and Auth Full-Page layout (UXD-177)",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "data-interaction-behavior-fixes-v11210",
                         "version":  "1.12.10",
                         "date":  "2026-12-10",
@@ -59586,10 +59914,10 @@ cdInit();
       <!-- Floating Footer: Full Metadata in Expanded | Compact GitHub Icon in Collapsed -->
       <div class="side-footer fluent-sidebar-footer">
         <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-footer-gh-link f2-footer-expanded-only">
-          <span>Meld by IDEO &middot; v1.12.10</span>
+          <span>Meld by IDEO &middot; v1.12.11</span>
           <span class="f2-footer-ext">GitHub &#8599;</span>
         </a>
-        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.10)" aria-label="GitHub Repository">
+        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.11)" aria-label="GitHub Repository">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
       </div>
@@ -62204,7 +62532,7 @@ const html = window.MeldLogo({
           <div class="card" style="margin-top:16px;background:var(--surface-subtle);border:1px solid var(--border-default);border-radius:12px;padding:20px">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
               <div>
-                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.10</span>
+                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.11</span>
                 <h3 style="margin:6px 0 2px 0;font-size:18px">Claude &amp; Figma MCP Source of Truth</h3>
                 <p class="m" style="margin:0">Deterministic design system knowledge base for LLMs, Claude Projects, and Figma Model Context Protocol (MCP) tooling.</p>
               </div>

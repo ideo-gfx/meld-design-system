@@ -1,6 +1,38 @@
 ﻿{
     "entries":  [
                     {
+                        "id":  "forms-auth-behavior-fixes-v11211",
+                        "version":  "1.12.11",
+                        "date":  "2026-12-10",
+                        "timestamp":  "18:00:00 IST",
+                        "category":  "fix",
+                        "title":  "Forms variant/state behavior (UXD-189) and Auth Full-Page layout (UXD-177)",
+                        "summary":  "Compact and sibling Forms variants now have their own structures and keep the State dropdown in sync, and the Sign In / Sign Up Full-Page / Workspace preview no longer crushes or clips the form.",
+                        "description":  "Several Forms variants (mostly the Compact ones) were the default layout with denser padding, some variants ignored the selected state, and in-preview interactions on six patterns did not update the State dropdown. Separately, the Auth Full-Page / Workspace variant used a fixed 210px policy column next to the form, so at common laptop widths the form shrank to around 190px and its content clipped; its badge also claimed a fixed 560px width.",
+                        "changes":  [
+                            "Dynamic Fields: Compact Dynamic Panel uses schema tabs and label-left rows; Custom Attribute Builder adds a field palette; long Active Schema badge no longer overflows.",
+                            "Conditional Fields: Radio-Branched variant uses radio-card questions; Compact Accordion uses real disclosure sections; State follows branch count.",
+                            "Inline Validation: compact row validation with inline status and an n of 3 valid badge; Focused Invalid state focuses the failing field.",
+                            "Real-time Validation: compact slug row, rules bar and one-line bio counter; State follows checking, conflict, available and limit results.",
+                            "Dependent Fields: compact cascade toolbar with Region, Country and Studio selects; State follows parent changes and loading.",
+                            "Searchable Select: Single-Select shows one selected value instead of tags.",
+                            "File Upload, Review and Draft: compact attachment field, confirmation sheet with Edit/Save, and auto-save status pill.",
+                            "Disabled and Read-only Forms states show a visible lock note.",
+                            "Auth Full-Page / Workspace: form column is at least 300px wide, the layout stacks form-first when the canvas is under 620px, header wraps, and the badge reads Full Workspace.",
+                            "Bumped platform version to v1.12.11."
+                        ],
+                        "affectedAreas":  [
+                            "Patterns > Forms (PAT_FORMS)",
+                            "Patterns > Authentication (PAT_AUTH Full-Page / Workspace wrapper)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.12.11)"
+                        ],
+                        "commitMessage":  "fix(patterns): Forms variant/state behavior (UXD-189) and Auth Full-Page layout (UXD-177)",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "data-interaction-behavior-fixes-v11210",
                         "version":  "1.12.10",
                         "date":  "2026-12-10",
