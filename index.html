@@ -1265,6 +1265,26 @@ main#main {
   --status-danger: #DC2626;
   --status-info: #2563EB;
 
+  /* Icon tokens (Figma: Semantic Color Tokens / Icon/*) */
+  --icon-primary: #171717;
+  --icon-secondary: #5C5C5C;
+  --icon-muted: #767676;
+  --icon-disabled: #A3A39F;
+  --icon-inverse: #FFFFFF;
+  --icon-brand: #D15C9C;
+  --icon-success: #2E8B57;
+  --icon-warning: #B87800;
+  --icon-error: #D93025;
+  --icon-size-xs: 12px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-size-xl: 32px;
+  --icon-size-2xl: 48px;
+  --icon-stroke-thin: 1.25;
+  --icon-stroke-default: 1.5;
+  --icon-stroke-compact: 1.75;
+
   /* Control Tokens */
   --control-background: #FFFFFF;
   --control-text: #171717;
@@ -1374,6 +1394,17 @@ html[data-theme="dark"] {
   --status-warning: #FCD34D;
   --status-danger: #FCA5A5;
   --status-info: #93C5FD;
+
+  /* Icon tokens (Figma: Semantic Color Tokens / Icon/*, Dark mode) */
+  --icon-primary: #F7F7F5;
+  --icon-secondary: #CFCFCB;
+  --icon-muted: #A3A39F;
+  --icon-disabled: #5C5C5C;
+  --icon-inverse: #171717;
+  --icon-brand: #E37EB2;
+  --icon-success: #3FA874;
+  --icon-warning: #D19A1E;
+  --icon-error: #E5534B;
 
   /* Control Tokens */
   --control-background: #1C1C1F;
@@ -17722,6 +17753,14 @@ html[data-theme="dark"] .fluent-brand-sub {
 .mx-code-out { margin: 0; font-size: 12.5px; }
 
 /* Icon Library */
+.meld-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; width: var(--icon-size, var(--icon-size-lg)); height: var(--icon-size, var(--icon-size-lg)); color: var(--icon-color, var(--icon-primary)); }
+.meld-icon[stroke] { stroke-width: var(--icon-stroke, var(--icon-stroke-default)); }
+.meld-icon--xs { --icon-size: var(--icon-size-xs); --icon-stroke: var(--icon-stroke-compact); }
+.meld-icon--sm { --icon-size: var(--icon-size-sm); --icon-stroke: var(--icon-stroke-compact); }
+.meld-icon--md { --icon-size: var(--icon-size-md); }
+.meld-icon--lg { --icon-size: var(--icon-size-lg); }
+.meld-icon--xl { --icon-size: var(--icon-size-xl); --icon-stroke: var(--icon-stroke-thin); }
+.meld-icon--2xl { --icon-size: var(--icon-size-2xl); --icon-stroke: var(--icon-stroke-thin); }
 .mx-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
 .mx-ico-tile {
   display: flex;
@@ -17729,6 +17768,7 @@ html[data-theme="dark"] .fluent-brand-sub {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 96px;
   padding: 14px 8px;
   border-radius: 10px;
   border: 1px solid var(--bd);
@@ -17736,10 +17776,34 @@ html[data-theme="dark"] .fluent-brand-sub {
   color: var(--tx);
   font: inherit;
   font-size: 11px;
+  line-height: 1.3;
   cursor: pointer;
-  transition: border-color 0.14s ease, color 0.14s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
-.mx-ico-tile:hover { border-color: #BC4989; color: #BC4989; }
+.mx-ico-tile span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--t2); }
+.mx-ico-tile:hover { border-color: var(--bd-strong); background: var(--surface-hover); }
+.mx-ico-tile:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.mx-ico-tile[aria-pressed="true"] { border-color: var(--interactive-primary); box-shadow: inset 0 0 0 1px var(--interactive-primary); }
+.mx-ico-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 10px; font-size: 12.5px; color: var(--mu); }
+.mx-ico-seg { display: inline-flex; border: 1px solid var(--bd); border-radius: 8px; overflow: hidden; }
+.mx-ico-seg button { font: inherit; font-size: 13px; padding: 7px 14px; border: 0; background: var(--bg); color: var(--t2); cursor: pointer; }
+.mx-ico-seg button + button { border-left: 1px solid var(--bd); }
+.mx-ico-seg button[aria-pressed="true"] { background: var(--tx); color: var(--bg); }
+.mx-ico-detail { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; margin-top: 14px; padding: 18px; border-radius: 12px; border: 1px solid var(--bd); background: var(--sf); }
+.mx-ico-detail[hidden] { display: none; }
+.mx-ico-detail-art { display: flex; gap: 12px; }
+.mx-ico-detail-art > div { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-width: 88px; min-height: 96px; padding: 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--bd); font-size: 11px; color: var(--mu); }
+.mx-ico-ramp { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--bd); }
+.mx-ico-ramp figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 10.5px; color: var(--mu); }
+.mx-ico-ramp figure.on { color: var(--tx); font-weight: 600; }
+.mx-ico-tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mx-ico-tokens code { padding: 2px 6px; border-radius: 6px; border: 1px solid var(--bd); background: var(--bg); }
+.mx-ico-detail h4 { margin: 0 0 4px; font-size: 16px; }
+.mx-ico-detail code { font-size: 12px; }
+.mx-ico-detail .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mx-ico-more { display: flex; justify-content: center; margin-top: 14px; }
+.mx-ico-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid var(--bd); }
+@media (max-width: 640px) { .mx-ico-detail { grid-template-columns: 1fr; } }
 .mx-size-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px; padding: 20px; border-radius: 12px; border: 1px solid var(--bd); background: var(--sf); }
 .mx-size-item { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--tx); }
 .mx-size-item span { font-size: 11.5px; color: var(--mu); }
@@ -19070,7 +19134,7 @@ body.is-landing .wrap,
 
     <a href="#changelog" class="fluent-util-btn fluent-version-badge" title="View changelog history">
       <span class="v-dot"></span>
-      <span>v1.12.12</span>
+      <span>v1.13.0</span>
     </a>
 
     <!-- Legacy compatibility handles -->
@@ -19800,7 +19864,7 @@ body.is-landing .wrap,
     <div class="f2-footer-inner">
       <div class="f2-footer-brand">
         <span class="f2-footer-mark meld-logo-mark" data-logo-variant="symbol"><svg class="meld-symbol-svg" width="22" height="23.2" viewBox="0 0 180 190" aria-hidden="true"><use href="#meld-mark-light" class="meld-mark-for-light"/><use href="#meld-mark-dark" class="meld-mark-for-dark"/></svg></span>
-        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.12.12</span>
+        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.13.0</span>
       </div>
       <div class="f2-footer-links" aria-label="Meld 11-Module Platform Index">
         <a href="#foundations">01. Foundations</a>
@@ -58367,6 +58431,40 @@ cdInit();
   const CHANGELOG_FALLBACK = {
     "entries":  [
                     {
+                        "id":  "meld-icons-v1-library-v1130",
+                        "version":  "1.13.0",
+                        "date":  "2026-12-16",
+                        "timestamp":  "15:30:00 IST",
+                        "category":  "feature",
+                        "title":  "Meld Icons v1.0: 2,197 icons in Outline and Filled, with icon tokens",
+                        "summary":  "Module 08 Icon Library now shows the final Meld icon set from the Figma icons section (Ready for dev): 2,197 icons in Outline (1.5px stroke) and Filled, coloured and sized with new icon tokens.",
+                        "description":  "The 32-icon placeholder library is replaced by the finalized Meld icon set exported from the Figma icons section. Each icon ships as a clean 24px SVG in both styles under assets/icons/meld/, with a manifest of names, categories, tags and aliases. The Icon Library loads its glyph data on demand from assets/js/meld-icons-data.js, so the page does not load it until the section is near. New --icon-* colour tokens match the Figma Icon/* variables in Light and Dark, and size and stroke tokens drive the .meld-icon utility classes.",
+                        "changes":  [
+                            "Added 2,197 Outline SVGs (assets/icons/meld/outline/) and 2,197 Filled SVGs (assets/icons/meld/filled/), exported from Figma Icons/* and Icons Filled/* components.",
+                            "Added assets/icons/meld/meld-icons.json manifest (name, category, file paths, tags, aliases) and the Lucide ISC license notice.",
+                            "Added assets/js/meld-icons-data.js, loaded on demand by the Icon Library.",
+                            "Icon Library: Outline/Filled switch, 45 categories, search by name, tag and former Lucide alias, size, colour and stroke token pickers, detail panel with copy SVG, copy name and download.",
+                            "Icon Library preview panel and size ramp follow the selected size, colour and stroke tokens, and show the recommended stroke when it is overridden.",
+                            "Added icon colour tokens --icon-primary, secondary, muted, disabled, inverse, brand, success, warning, error for Light and Dark, matching Figma Icon/*.",
+                            "Added size tokens --icon-size-xs..2xl (12-48px), stroke tokens --icon-stroke-thin/default/compact (1.25/1.5/1.75) and .meld-icon utility classes.",
+                            "Added the icon group and color.semantic.light/dark.icon to tokens/meld-tokens.json (tokens v1.13.0).",
+                            "Module 08: new Icon Tokens section; updated overview, sizing, Stroke & Fill and usage guidance for the 1.5px Outline + Filled system.",
+                            "Bumped platform version to v1.13.0."
+                        ],
+                        "affectedAreas":  [
+                            "08. Iconography & Assets (Overview, Icon Library, Icon Sizing, Stroke & Fill, Icon Tokens, Usage)",
+                            "Design Tokens (tokens/meld-tokens.json, :root and dark theme CSS variables)",
+                            "Assets (assets/icons/meld/, assets/js/meld-icons-data.js)",
+                            "Sidebar navigation and site search (Module 08 entries)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.13.0)"
+                        ],
+                        "commitMessage":  "feat(icons): Meld Icons v1.0 library with outline and filled styles and icon tokens",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "auth-fullpage-flex-layout-v11212",
                         "version":  "1.12.12",
                         "date":  "2026-12-10",
@@ -59727,9 +59825,10 @@ cdInit();
       links: [
         { id: 'ico-overview', label: 'Iconography Overview' },
         { id: 'ico-principles', label: 'Icon Design Principles' },
-        { id: 'ico-library', label: 'Icon Library (32 Icons)' },
+        { id: 'ico-library', label: 'Icon Library (2,197 Icons)' },
         { id: 'ico-sizing', label: 'Icon Sizing' },
         { id: 'ico-stroke', label: 'Stroke & Fill' },
+        { id: 'ico-tokens', label: 'Icon Tokens' },
         { id: 'ico-alignment', label: 'Alignment & Optical Balance' },
         { id: 'ico-usage', label: 'Icon Usage Guidelines' },
         { id: 'ico-illustrations', label: 'Illustrations' },
@@ -59941,10 +60040,10 @@ cdInit();
       <!-- Floating Footer: Full Metadata in Expanded | Compact GitHub Icon in Collapsed -->
       <div class="side-footer fluent-sidebar-footer">
         <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-footer-gh-link f2-footer-expanded-only">
-          <span>Meld by IDEO &middot; v1.12.12</span>
+          <span>Meld by IDEO &middot; v1.13.0</span>
           <span class="f2-footer-ext">GitHub &#8599;</span>
         </a>
-        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.12.12)" aria-label="GitHub Repository">
+        <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.13.0)" aria-label="GitHub Repository">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
       </div>
@@ -60376,8 +60475,9 @@ cdInit();
     { title: 'Motion Tokens & Easing Curves', category: '07. Motion & Interaction [Beta]', desc: 'Duration standards (100ms-360ms) and cubic-bezier easing specifications', href: '#mot-tokens' },
     { title: 'Interactive Motion Playground', category: '07. Motion & Interaction [Beta]', desc: 'Live sandbox to preview duration, easing curves, movement patterns and reduced motion', href: '#mot-playground' },
     // 08. Iconography & Assets [Beta]
-    { title: '08. Iconography & Assets Overview [Beta]', category: '08. Iconography & Assets [Beta]', desc: '24x24 icon system, optical keylines, brand lockups and SVG export standards', href: '#ico-overview' },
-    { title: 'Searchable Meld Icon Library (32 Icons)', category: '08. Iconography & Assets [Beta]', desc: 'Filterable UI icon gallery with live size, stroke weight and one-click SVG copy', href: '#ico-library' },
+    { title: '08. Iconography & Assets Overview [Beta]', category: '08. Iconography & Assets [Beta]', desc: '24x24 Meld icon system (Outline 1.5px + Filled), optical keylines, brand lockups and SVG export standards', href: '#ico-overview' },
+    { title: 'Searchable Meld Icon Library (2,197 Icons, Outline + Filled)', category: '08. Iconography & Assets [Beta]', desc: 'Meld Icons v1.0: search 2,197 icons in Outline and Filled, preview with icon tokens and copy SVG', href: '#ico-library' },
+    { title: 'Icon Tokens', category: '08. Iconography & Assets [Beta]', desc: 'Icon colour, size and stroke tokens (--icon-primary, --icon-size-lg, --icon-stroke-default) matching Figma Icon/* variables', href: '#ico-tokens' },
     { title: 'Meld by IDEO Brand Assets & Favicons', category: '08. Iconography & Assets [Beta]', desc: 'Primary, compact, symbol and monochrome SVG lockups plus favicon suite', href: '#ico-brand' },
     // 09. Data Visualization [Beta]
     { title: '09. Data Visualization Overview [Beta]', category: '09. Data Visualization [Beta]', desc: 'Chart principles, 6-series colour palette, Bar, Line, Area, Donut and accessible data', href: '#dv-overview' },
@@ -61798,42 +61898,60 @@ button:focus { outline: none; }</code></pre></div>
   }
 
   /* ========================================================================
-     MODULE 08 — ICONOGRAPHY & ASSETS [Beta] (11 Sections + 32-Icon Library)
+     MODULE 08 — ICONOGRAPHY & ASSETS [Beta] (12 Sections + 2,197-Icon Meld Library, Outline + Filled)
      ======================================================================== */
-  const MELD_ICONS = [
-    { name: 'home', cat: 'Navigation', svg: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>' },
-    { name: 'menu', cat: 'Navigation', svg: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>' },
-    { name: 'chevron-right', cat: 'Navigation', svg: '<polyline points="9 6 15 12 9 18"/>' },
-    { name: 'chevron-down', cat: 'Navigation', svg: '<polyline points="6 9 12 15 18 9"/>' },
-    { name: 'arrow-right', cat: 'Navigation', svg: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>' },
-    { name: 'external-link', cat: 'Navigation', svg: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>' },
-    { name: 'search', cat: 'Actions', svg: '<circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"/>' },
-    { name: 'plus', cat: 'Actions', svg: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>' },
-    { name: 'close', cat: 'Actions', svg: '<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>' },
-    { name: 'copy', cat: 'Actions', svg: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>' },
-    { name: 'download', cat: 'Actions', svg: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>' },
-    { name: 'edit', cat: 'Actions', svg: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>' },
-    { name: 'trash', cat: 'Actions', svg: '<polyline points="3 6 5 6 21 6"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>' },
-    { name: 'filter', cat: 'Actions', svg: '<polygon points="22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3"/>' },
-    { name: 'check', cat: 'Status', svg: '<polyline points="20 6 9 17 4 12"/>' },
-    { name: 'check-circle', cat: 'Status', svg: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 15.5 9.5"/>' },
-    { name: 'alert-triangle', cat: 'Status', svg: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.8"/>' },
-    { name: 'info', cat: 'Status', svg: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8.5" r="0.7"/>' },
-    { name: 'lock', cat: 'Status', svg: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>' },
-    { name: 'bell', cat: 'Status', svg: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' },
-    { name: 'sun', cat: 'Interface', svg: '<circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/>' },
-    { name: 'moon', cat: 'Interface', svg: '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>' },
-    { name: 'layers', cat: 'Interface', svg: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/>' },
-    { name: 'layout', cat: 'Interface', svg: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>' },
-    { name: 'grid', cat: 'Interface', svg: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' },
-    { name: 'eye', cat: 'Interface', svg: '<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>' },
-    { name: 'bar-chart', cat: 'Data', svg: '<line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="9"/>' },
-    { name: 'trending-up', cat: 'Data', svg: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>' },
-    { name: 'pie-chart', cat: 'Data', svg: '<path d="M21 12A9 9 0 1 1 12 3v9Z"/><path d="M12 3a9 9 0 0 1 9 9h-9Z"/>' },
-    { name: 'code', cat: 'System', svg: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
-    { name: 'settings', cat: 'System', svg: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>' },
-    { name: 'user', cat: 'System', svg: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/>' }
+  /* Meld Icons v1.0.0: 2,197 icons x Outline + Filled, from the Figma "icons" section (Ready for dev).
+     Glyph data lives in assets/js/meld-icons-data.js (loaded on demand), single files in assets/icons/meld/. */
+  const MELD_ICON_CATS = [["Arrows", 167], ["Text", 162], ["Development", 154], ["Design", 105], ["Letters & Digits", 102], ["Layout", 98], ["Devices", 95], ["Account", 94], ["Files", 87], ["Food & Beverage", 79], ["Multimedia", 73], ["Time", 61], ["Social", 56], ["Transportation", 49], ["Finance", 47], ["Connectivity", 44], ["Home", 42], ["Shapes", 39], ["Communication", 39], ["Charts", 39], ["Gaming", 38], ["Navigation", 38], ["Medical", 35], ["Weather", 35], ["Math", 30], ["Security", 29], ["Buildings", 28], ["Notifications", 28], ["Photography", 27], ["Accessibility", 27], ["Science", 26], ["Sports", 26], ["Shopping", 25], ["Tools", 24], ["Animals", 24], ["Nature", 21], ["Mail", 19], ["Emoji", 18], ["Cursors", 18], ["Travel", 14], ["People", 14], ["AI", 10], ["Logistics", 4], ["Sustainability", 4], ["Education", 3]];
+  const MELD_ICON_TOTAL = 2197;
+  const MELD_ICON_DATA_SRC = 'assets/js/meld-icons-data.js';
+  const MELD_ICON_COLORS = [
+    ['primary', 'Icon/primary', 'Default icon colour on page and card surfaces'],
+    ['secondary', 'Icon/secondary', 'Supporting icons beside secondary text'],
+    ['muted', 'Icon/muted', 'Decorative or low-emphasis icons, placeholders'],
+    ['disabled', 'Icon/disabled', 'Icons inside disabled controls'],
+    ['inverse', 'Icon/inverse', 'Icons on inverse or filled brand surfaces'],
+    ['brand', 'Icon/brand', 'Brand accents, selected navigation'],
+    ['success', 'Icon/success', 'Success status'],
+    ['warning', 'Icon/warning', 'Warning status'],
+    ['error', 'Icon/error', 'Error and destructive status']
   ];
+  const MELD_ICON_COLOR_HEX = {
+    primary: ['#171717', '#F7F7F5'], secondary: ['#5C5C5C', '#CFCFCB'], muted: ['#767676', '#A3A39F'],
+    disabled: ['#A3A39F', '#5C5C5C'], inverse: ['#FFFFFF', '#171717'], brand: ['#D15C9C', '#E37EB2'],
+    success: ['#2E8B57', '#3FA874'], warning: ['#B87800', '#D19A1E'], error: ['#D93025', '#E5534B']
+  };
+  const MELD_ICON_SIZES = [
+    ['xs', 12, 'Dense metadata, inline badges', 'compact'],
+    ['sm', 16, 'Inline text, compact buttons, table rows', 'compact'],
+    ['md', 20, 'Buttons, inputs, menus', 'default'],
+    ['lg', 24, 'Navigation, toolbars (default)', 'default'],
+    ['xl', 32, 'Empty states, feature cards', 'thin'],
+    ['2xl', 48, 'Hero and onboarding moments', 'thin']
+  ];
+  const MELD_ICON_STROKES = { thin: 1.25, default: 1.5, compact: 1.75 };
+  const MELD_ICON_LAYERS = '<path d="M12.83 2.18c-0.26-0.12-0.54-0.18-0.83-0.18-0.29 0-0.57 0.06-0.83 0.18l-8.57 3.9c-0.18 0.08-0.33 0.21-0.43 0.37-0.11 0.16-0.17 0.35-0.17 0.54 0 0.2 0.06 0.39 0.17 0.55 0.1 0.16 0.25 0.29 0.43 0.37l8.58 3.91c0.26 0.12 0.54 0.18 0.83 0.18 0.29 0 0.57-0.06 0.83-0.18l8.58-3.9c0.18-0.08 0.33-0.21 0.43-0.37 0.11-0.16 0.17-0.35 0.17-0.55 0-0.19-0.06-0.38-0.17-0.54-0.1-0.16-0.25-0.29-0.43-0.37l-8.59-3.91z"/><path d="M2 12c0 0.19 0.05 0.38 0.16 0.54 0.1 0.16 0.25 0.29 0.42 0.37l8.6 3.91c0.26 0.12 0.54 0.18 0.83 0.18 0.28 0 0.56-0.06 0.82-0.18l8.58-3.9c0.18-0.08 0.33-0.21 0.43-0.37 0.11-0.17 0.16-0.36 0.16-0.55"/><path d="M2 17c0 0.19 0.05 0.38 0.16 0.54 0.1 0.16 0.25 0.29 0.42 0.37l8.6 3.91c0.26 0.12 0.54 0.18 0.83 0.18 0.28 0 0.56-0.06 0.82-0.18l8.58-3.9c0.18-0.08 0.33-0.21 0.43-0.37 0.11-0.17 0.16-0.36 0.16-0.55"/>';
+  const MELD_ICON_LAYERS_FILLED = '<path d="M21.99 16.25c0.42 0 0.76 0.33 0.76 0.74 0 0.34-0.09 0.68-0.28 0.96-0.18 0.29-0.44 0.51-0.75 0.65l0 0-8.58 3.9h0c-0.36 0.16-0.74 0.25-1.14 0.25-0.39 0-0.77-0.09-1.13-0.25h0l-8.6-3.91-0.01 0c-0.3-0.14-0.56-0.36-0.74-0.65-0.18-0.28-0.27-0.61-0.27-0.94 0-0.42 0.34-0.75 0.75-0.75 0.42 0 0.75 0.34 0.75 0.75 0 0.05 0.01 0.1 0.04 0.14 0.02 0.04 0.06 0.07 0.1 0.09l8.6 3.91h0c0.16 0.07 0.34 0.11 0.51 0.11 0.18 0 0.36-0.04 0.52-0.11l8.58-3.9 0 0c0.05-0.02 0.08-0.06 0.11-0.1 0.03-0.04 0.04-0.09 0.04-0.13 0-0.42 0.33-0.76 0.74-0.76z m0-5c0.42 0 0.76 0.33 0.76 0.74 0 0.34-0.09 0.68-0.28 0.96-0.18 0.29-0.44 0.52-0.75 0.65l0 0-8.58 3.9h0c-0.36 0.17-0.74 0.25-1.14 0.25-0.39 0-0.77-0.09-1.13-0.25h0l-8.6-3.91-0.01 0c-0.3-0.14-0.56-0.36-0.74-0.65-0.18-0.28-0.27-0.61-0.27-0.94 0-0.42 0.34-0.75 0.75-0.75 0.42 0 0.75 0.34 0.75 0.75 0 0.05 0.01 0.1 0.04 0.14 0.02 0.04 0.06 0.07 0.1 0.09l8.6 3.91h0c0.16 0.07 0.34 0.11 0.51 0.11 0.18 0 0.36-0.04 0.52-0.11l8.58-3.9 0 0c0.05-0.02 0.08-0.06 0.11-0.1 0.03-0.04 0.04-0.09 0.04-0.13 0-0.42 0.33-0.76 0.74-0.76z m-9.99-10c0.39 0 0.78 0.09 1.14 0.25l8.59 3.91h0c0.31 0.13 0.57 0.36 0.75 0.64 0.19 0.28 0.29 0.62 0.29 0.95 0 0.34-0.1 0.68-0.29 0.96-0.18 0.28-0.44 0.51-0.75 0.64l0 0-8.58 3.9 0 0c-0.36 0.17-0.75 0.25-1.14 0.25-0.39 0-0.78-0.08-1.14-0.25l-8.58-3.91v0c-0.31-0.14-0.57-0.36-0.75-0.64-0.19-0.28-0.29-0.62-0.29-0.96 0-0.33 0.1-0.67 0.29-0.95 0.18-0.28 0.44-0.51 0.75-0.64l8.57-3.9 0.14-0.06c0.31-0.13 0.66-0.19 1-0.19z"/>';
+  let meldIconDataState = window.MELD_ICON_DATA ? 'ready' : 'idle';
+  const meldIconDataWaiters = [];
+  function loadMeldIconData(cb) {
+    if (window.MELD_ICON_DATA) { meldIconDataState = 'ready'; cb(); return; }
+    meldIconDataWaiters.push(cb);
+    if (meldIconDataState === 'loading') return;
+    meldIconDataState = 'loading';
+    const sc = document.createElement('script');
+    sc.src = MELD_ICON_DATA_SRC;
+    sc.async = true;
+    sc.onload = () => { meldIconDataState = window.MELD_ICON_DATA ? 'ready' : 'error'; meldIconDataWaiters.splice(0).forEach(fn => fn()); };
+    sc.onerror = () => { meldIconDataState = 'error'; meldIconDataWaiters.splice(0).forEach(fn => fn()); };
+    document.head.appendChild(sc);
+  }
+  function meldIconSvg(inner, style, attrs) {
+    const base = style === 'filled'
+      ? 'viewBox="0 0 24 24" fill="currentColor"'
+      : 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+    return `<svg ${attrs || ''} ${base}>${inner}</svg>`;
+  }
 
   function buildModule08() {
     const sections = [
@@ -61842,6 +61960,7 @@ button:focus { outline: none; }</code></pre></div>
       { id: 'ico-library', title: 'Icon Library' },
       { id: 'ico-sizing', title: 'Icon Sizing' },
       { id: 'ico-stroke', title: 'Stroke & Fill' },
+      { id: 'ico-tokens', title: 'Icon Tokens' },
       { id: 'ico-alignment', title: 'Alignment & Optical Balance' },
       { id: 'ico-usage', title: 'Icon Usage Guidelines' },
       { id: 'ico-illustrations', title: 'Illustrations' },
@@ -61856,13 +61975,18 @@ button:focus { outline: none; }</code></pre></div>
         <div class="mx-hero-band">
           <div class="mx-mod-kicker">MODULE 08 &middot; ICONOGRAPHY &amp; ASSETS ${statusTag('Beta')}</div>
           <h1 class="mx-mod-title">Iconography &amp; Assets <span class="mx-title-status">[Beta]</span></h1>
-          <p class="mx-mod-lead">Unified UI icon library, optical alignment grids, stroke &amp; sizing scales, brand assets, and SVG export standards for Meld by IDEO.</p>
+          <p class="mx-mod-lead">The Meld icon library (2,197 icons in Outline and Filled), icon tokens, optical alignment grids, stroke &amp; sizing scales, brand assets, and SVG export standards for Meld by IDEO.</p>
         </div>
         ${renderToc(sections)}
 
         <article class="mx-sec">
-          ${secHead('ico-overview', 1, 'Iconography Overview', 'Crisp geometric stroke icons engineered to harmonize with Space Grotesk typography.')}
-          <p class="lead">Meld icons use a uniform <code>24&times;24</code> pixel viewBox, <code>2px</code> default stroke, rounded joins/caps, and <code>currentColor</code> inheritance so every icon automatically adapts to Light and Dark themes.</p>
+          ${secHead('ico-overview', 1, 'Iconography Overview', 'Soft geometric icons engineered to harmonize with Space Grotesk typography.')}
+          <p class="lead">Meld Icons v1.0 has <strong>2,197 icons in two styles</strong>: <strong>Outline</strong> (<code>1.5px</code> round stroke) and <strong>Filled</strong> (solid shapes with cut-out details). Every icon sits on a <code>24&times;24</code> grid, uses <code>currentColor</code>, and takes its colour from the <code>--icon-*</code> tokens, so it adapts to Light and Dark themes automatically.</p>
+          <div class="mx-grid-3" style="margin-top:14px">
+            <div class="mx-box"><h4>Source of truth</h4><p>Figma file <em>Meld by IDEO</em>, page <em>Icons</em>, section <code>icons</code> (Ready for dev). Components: <code>Icons/&lt;Category&gt;/&lt;name&gt;</code> and <code>Icons Filled/&lt;Category&gt;/&lt;name&gt;</code>.</p></div>
+            <div class="mx-box"><h4>Files</h4><p><code>assets/icons/meld/outline/*.svg</code>, <code>assets/icons/meld/filled/*.svg</code> and the manifest <code>assets/icons/meld/meld-icons.json</code> (names, categories, tags, aliases).</p></div>
+            <div class="mx-box"><h4>Naming</h4><p>Kebab-case names shared by both styles, e.g. <code>house</code>, <code>calendar</code>, <code>trash</code>. Names and categories follow Lucide 1.92.0 (ISC), so former Lucide names still match through aliases.</p></div>
+          </div>
         </article>
 
         <article class="mx-sec">
@@ -61870,59 +61994,103 @@ button:focus { outline: none; }</code></pre></div>
           <div class="mx-grid-4">
             <div class="mx-box"><h3>Geometric</h3><p>Constructed from simple circles, lines, and 45&deg;/90&deg; angles aligned to integer pixel boundaries.</p></div>
             <div class="mx-box"><h3>Legible at 16px</h3><p>Avoid micro-details or dense hatching that collapses at compact button or tab scale.</p></div>
-            <div class="mx-box"><h3>Theme-Native</h3><p>UI icons always use <code>stroke="currentColor"</code> instead of hardcoded hex fills.</p></div>
+            <div class="mx-box"><h3>Theme-Native</h3><p>Icons use <code>currentColor</code> (stroke for Outline, fill for Filled) and get colour from <code>--icon-*</code> tokens, never hardcoded hex.</p></div>
             <div class="mx-box"><h3>Semantically Clear</h3><p>Pair non-universal metaphors with visible text labels; reserve icon-only buttons for ubiquitous actions.</p></div>
           </div>
         </article>
 
         <article class="mx-sec">
-          ${secHead('ico-library', 3, 'Icon Library', 'Searchable gallery of 32 canonical Meld UI icons with live size, stroke, and one-click SVG copy.')}
+          ${secHead('ico-library', 3, 'Icon Library', 'All 2,197 Meld icons in Outline and Filled. Search, preview with icon tokens, and copy production-ready SVG.')}
           <div class="mx-playground" id="ico-gallery-tool">
             <div class="mx-pg-controls">
-              <div class="mx-ctrl-row">
+              <div class="mx-ctrl-row" style="align-items:flex-end">
+                <div class="mx-ctrl"><span>Style</span>
+                  <div class="mx-ico-seg" role="group" aria-label="Icon style"><button type="button" data-ico-style="outline" aria-pressed="true">Outline</button><button type="button" data-ico-style="filled" aria-pressed="false">Filled</button></div>
+                </div>
                 <label class="mx-ctrl" style="flex:1;min-width:200px"><span>Search icons</span>
-                  <input type="search" id="ico-search" placeholder="Search by name or category (e.g. search, chart, alert, layers)...">
+                  <input type="search" id="ico-search" placeholder="Search by name, tag or category (e.g. calendar, delete, chart, user)..." autocomplete="off">
                 </label>
                 <label class="mx-ctrl"><span>Category</span>
-                  <select id="ico-cat"><option value="all">All (32)</option><option>Navigation</option><option>Actions</option><option>Status</option><option>Interface</option><option>Data</option><option>System</option></select>
+                  <select id="ico-cat"><option value="all">All (2,197)</option><option value="Arrows">Arrows (167)</option><option value="Text">Text (162)</option><option value="Development">Development (154)</option><option value="Design">Design (105)</option><option value="Letters & Digits">Letters & Digits (102)</option><option value="Layout">Layout (98)</option><option value="Devices">Devices (95)</option><option value="Account">Account (94)</option><option value="Files">Files (87)</option><option value="Food & Beverage">Food & Beverage (79)</option><option value="Multimedia">Multimedia (73)</option><option value="Time">Time (61)</option><option value="Social">Social (56)</option><option value="Transportation">Transportation (49)</option><option value="Finance">Finance (47)</option><option value="Connectivity">Connectivity (44)</option><option value="Home">Home (42)</option><option value="Shapes">Shapes (39)</option><option value="Communication">Communication (39)</option><option value="Charts">Charts (39)</option><option value="Gaming">Gaming (38)</option><option value="Navigation">Navigation (38)</option><option value="Medical">Medical (35)</option><option value="Weather">Weather (35)</option><option value="Math">Math (30)</option><option value="Security">Security (29)</option><option value="Buildings">Buildings (28)</option><option value="Notifications">Notifications (28)</option><option value="Photography">Photography (27)</option><option value="Accessibility">Accessibility (27)</option><option value="Science">Science (26)</option><option value="Sports">Sports (26)</option><option value="Shopping">Shopping (25)</option><option value="Tools">Tools (24)</option><option value="Animals">Animals (24)</option><option value="Nature">Nature (21)</option><option value="Mail">Mail (19)</option><option value="Emoji">Emoji (18)</option><option value="Cursors">Cursors (18)</option><option value="Travel">Travel (14)</option><option value="People">People (14)</option><option value="AI">AI (10)</option><option value="Logistics">Logistics (4)</option><option value="Sustainability">Sustainability (4)</option><option value="Education">Education (3)</option></select>
                 </label>
-                <label class="mx-ctrl"><span>Size</span>
-                  <select id="ico-size"><option value="16">16px</option><option value="20">20px</option><option value="24" selected>24px</option><option value="32">32px</option><option value="40">40px</option></select>
+              </div>
+              <div class="mx-ctrl-row" style="margin-top:10px">
+                <label class="mx-ctrl"><span>Size token</span>
+                  <select id="ico-size">${MELD_ICON_SIZES.map(([k, px]) => `<option value="${k}"${k === 'lg' ? ' selected' : ''}>--icon-size-${k} (${px}px)</option>`).join('')}</select>
                 </label>
-                <label class="mx-ctrl"><span>Stroke</span>
-                  <select id="ico-stroke-sel"><option value="1.5">1.5px</option><option value="2" selected>2.0px</option><option value="2.5">2.5px</option></select>
+                <label class="mx-ctrl"><span>Colour token</span>
+                  <select id="ico-color">${MELD_ICON_COLORS.filter(c => c[0] !== 'inverse').map(([k]) => `<option value="${k}">--icon-${k}</option>`).join('')}</select>
+                </label>
+                <label class="mx-ctrl"><span>Stroke token (Outline)</span>
+                  <select id="ico-stroke-sel"><option value="auto" selected>Auto by size</option><option value="thin">--icon-stroke-thin (1.25)</option><option value="default">--icon-stroke-default (1.5)</option><option value="compact">--icon-stroke-compact (1.75)</option></select>
                 </label>
               </div>
             </div>
-            <div class="mx-icon-grid" id="ico-grid"></div>
-            <div class="m" id="ico-copy-msg" aria-live="polite" style="margin-top:10px;font-size:12.5px">Click any icon to copy clean SVG markup.</div>
+            <div class="mx-ico-detail" id="ico-detail" hidden></div>
+            <div class="mx-ico-meta"><span id="ico-count" aria-live="polite">Loading the Meld icon library...</span><span>The preview and every tile follow the size, colour and stroke tokens. Click a tile to select it and copy its SVG.</span></div>
+            <div class="mx-icon-grid" id="ico-grid" role="list"></div>
+            <div class="mx-ico-more"><button type="button" class="b" id="ico-more" hidden>Show more</button></div>
+            <div class="m" id="ico-copy-msg" aria-live="polite" style="margin-top:10px;font-size:12.5px"></div>
           </div>
         </article>
 
         <article class="mx-sec">
-          ${secHead('ico-sizing', 4, 'Icon Sizing', 'Standard icon dimensions paired with Meld typography and control heights.')}
+          ${secHead('ico-sizing', 4, 'Icon Sizing', 'Six size tokens paired with Meld typography and control heights.')}
           <div class="mx-size-row">
-            ${[16, 20, 24, 32, 48].map(sz => `
+            ${MELD_ICON_SIZES.map(([k, sz, use, st]) => `
               <div class="mx-size-item">
-                <svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sz <= 16 ? 2.2 : 2}" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+                ${meldIconSvg(MELD_ICON_LAYERS, 'outline', `class="meld-icon meld-icon--${k}" aria-hidden="true"`)}
                 <strong>${sz}px</strong>
-                <span>${sz === 16 ? 'Inline / Compact' : sz === 20 ? 'Buttons / Inputs' : sz === 24 ? 'Navigation Default' : sz === 32 ? 'Empty States' : 'Hero Cards'}</span>
+                <code style="font-size:11px">--icon-size-${k}</code>
+                <span>${use}</span>
               </div>
             `).join('')}
           </div>
+          <p class="m" style="margin-top:10px;font-size:13px">Icons scale as vectors, so the stroke scales with them. The <code>.meld-icon--{size}</code> classes pick the matching stroke token: compact (<code>1.75</code>) at 12 and 16px so lines stay crisp, default (<code>1.5</code>) at 20 and 24px, and thin (<code>1.25</code>) at 32 and 48px so large icons don't look heavy.</p>
         </article>
 
         <article class="mx-sec">
-          ${secHead('ico-stroke', 5, 'Stroke & Fill', 'Stroke weight consistency vs. solid filled active indicators.')}
+          ${secHead('ico-stroke', 5, 'Stroke & Fill', 'When to use the Outline style and when to use the Filled style.')}
           <div class="mx-grid-3">
-            <div class="mx-box"><h4>1.5px Thin Stroke</h4><p>Reserved for large 32–48px decorative icons so lines don't appear overly heavy.</p></div>
-            <div class="mx-box"><h4>2.0px Default Stroke</h4><p>Canonical weight for 20px and 24px UI controls, navigation, and toolbars.</p></div>
-            <div class="mx-box"><h4>Solid Fill Variant</h4><p>Used selectively for active navigation badges, status dots, and brand marks.</p></div>
+            <div class="mx-box"><div style="display:flex;gap:10px;margin-bottom:8px">${meldIconSvg(MELD_ICON_LAYERS, 'outline', 'class="meld-icon" aria-hidden="true"')}</div><h4>Outline (default)</h4><p>The default for all UI: navigation, toolbars, buttons, inputs and menus. <code>1.5px</code> round stroke on the 24px grid.</p></div>
+            <div class="mx-box"><div style="display:flex;gap:10px;margin-bottom:8px">${meldIconSvg(MELD_ICON_LAYERS_FILLED, 'filled', 'class="meld-icon" aria-hidden="true"')}</div><h4>Filled</h4><p>Selected and active states (the active nav item, a toggled favourite), status badges, and small sizes on busy surfaces where a stroke would get lost.</p></div>
+            <div class="mx-box"><h4>Mixing rule</h4><p>Use one style per group. The only mix allowed is the selected item switching from Outline to Filled. Same name in both styles, so the swap is a path change only.</p></div>
+          </div>
+          <p class="m" style="margin-top:10px;font-size:13px">Some open-line icons (arrows, chevrons, plain lines) have no closed shape to fill, so their Filled version keeps the line geometry.</p>
+        </article>
+
+        <article class="mx-sec">
+          ${secHead('ico-tokens', 6, 'Icon Tokens', 'Colour, size and stroke tokens for icons, matching the Figma Icon/* variables.')}
+          <div class="tb">
+            <table>
+              <thead><tr><th>Colour token</th><th>Figma variable</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead>
+              <tbody>
+                ${MELD_ICON_COLORS.map(([k, fig, use]) => `<tr><td><span style="display:inline-flex;align-items:center;gap:8px">${meldIconSvg(MELD_ICON_LAYERS_FILLED, 'filled', `class="meld-icon meld-icon--sm" style="--icon-color:var(--icon-${k})" aria-hidden="true"`)}<code>--icon-${k}</code></span></td><td><code>${fig}</code></td><td><span class="mx-ico-swatch" style="background:${MELD_ICON_COLOR_HEX[k][0]}"></span><code>${MELD_ICON_COLOR_HEX[k][0]}</code></td><td><span class="mx-ico-swatch" style="background:${MELD_ICON_COLOR_HEX[k][1]}"></span><code>${MELD_ICON_COLOR_HEX[k][1]}</code></td><td>${use}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="mx-grid-2" style="margin-top:16px">
+            <div class="tb">
+              <table>
+                <thead><tr><th>Size token</th><th>Value</th><th>Stroke</th></tr></thead>
+                <tbody>${MELD_ICON_SIZES.map(([k, px, , st]) => `<tr><td><code>--icon-size-${k}</code></td><td>${px}px</td><td><code>--icon-stroke-${st}</code> (${MELD_ICON_STROKES[st]})</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+            <div class="mx-box">
+              <h4>Usage</h4>
+              <p class="m" style="font-size:12.5px;margin:0 0 8px">Inline the SVG, add the <code>meld-icon</code> class and a size modifier, and set colour with <code>--icon-color</code>.</p>
+              <pre style="margin:0;font-size:11.5px;white-space:pre-wrap"><code>&lt;svg class="meld-icon meld-icon--md"
+  style="--icon-color: var(--icon-brand)"
+  aria-hidden="true" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor" ...&gt;
+  &lt;!-- paths from outline/calendar.svg --&gt;
+&lt;/svg&gt;</code></pre>
+            </div>
           </div>
         </article>
 
         <article class="mx-sec">
-          ${secHead('ico-alignment', 6, 'Alignment & Optical Balance', 'Keyline shapes keep squares, circles, and tall/wide icons optically equal in weight.')}
+          ${secHead('ico-alignment', 7, 'Alignment & Optical Balance', 'Keyline shapes keep squares, circles, and tall/wide icons optically equal in weight.')}
           <div class="mx-grid-2">
             <div class="mx-box" style="display:flex;align-items:center;gap:20px">
               <svg viewBox="0 0 64 64" width="96" height="96" style="flex-shrink:0">
@@ -61939,20 +62107,20 @@ button:focus { outline: none; }</code></pre></div>
         </article>
 
         <article class="mx-sec">
-          ${secHead('ico-usage', 7, 'Icon Usage Guidelines', 'Correct vs. incorrect icon application in product interfaces.')}
+          ${secHead('ico-usage', 8, 'Icon Usage Guidelines', 'Correct vs. incorrect icon application in product interfaces.')}
           <div class="mx-dodont">
-            <div class="mx-do"><h4>Do</h4><ul><li>Use consistent stroke weights across all actions inside a toolbar.</li><li>Set <code>aria-hidden="true"</code> when an icon accompanies a visible text label.</li><li>Use <code>aria-label</code> on icon-only buttons.</li></ul></div>
-            <div class="mx-dont"><h4>Don't</h4><ul><li>Mix 1px hairline icons with 3px bold filled icons in the same row.</li><li>Stretch icons non-uniformly or break the 1:1 aspect ratio.</li><li>Use icons alone for destructive or infrequent domain actions.</li></ul></div>
+            <div class="mx-do"><h4>Do</h4><ul><li>Use one style (Outline or Filled) and one size token across a toolbar or menu.</li><li>Colour icons with <code>--icon-*</code> tokens, never hex values.</li><li>Set <code>aria-hidden="true"</code> when an icon accompanies a visible text label.</li><li>Use <code>aria-label</code> on icon-only buttons.</li></ul></div>
+            <div class="mx-dont"><h4>Don't</h4><ul><li>Mix Outline and Filled icons in one group, except for the selected item.</li><li>Mix Meld icons with Lucide or other sets in the same UI.</li><li>Stretch icons non-uniformly or break the 1:1 aspect ratio.</li><li>Use icons alone for destructive or infrequent domain actions.</li></ul></div>
           </div>
         </article>
 
         <article class="mx-sec">
-          ${secHead('ico-illustrations', 8, 'Illustrations', 'Dimensional 3D glassmorphic hero art paired with restrained spot illustrations.')}
+          ${secHead('ico-illustrations', 9, 'Illustrations', 'Dimensional 3D glassmorphic hero art paired with restrained spot illustrations.')}
           <p class="m">Hero surfaces use architectural isometric compositions in Meld's Berry Magenta (<code>#BC4989</code>) and Deep Indigo (<code>#39409A</code>) refraction palette (<code>assets/hero-3d-light.jpg</code> and <code>assets/hero-3d-dark.jpg</code>), while empty states use restrained geometric spot graphics.</p>
         </article>
 
         <article class="mx-sec">
-          ${secHead('ico-images', 9, 'Image Guidelines', 'Responsive framing, compression, and contrast overlay standards.')}
+          ${secHead('ico-images', 10, 'Image Guidelines', 'Responsive framing, compression, and contrast overlay standards.')}
           <div class="tb">
             <table>
               <thead><tr><th>Surface</th><th>Ratio</th><th>Format &amp; Budget</th><th>Accessibility</th></tr></thead>
@@ -61966,7 +62134,7 @@ button:focus { outline: none; }</code></pre></div>
         </article>
 
         <article class="mx-sec">
-          ${secHead('ico-brand', 10, 'Brand Assets', 'Official Meld by IDEO vector lockups and favicon identity stored in assets/brand/ and assets/icons/.')}
+          ${secHead('ico-brand', 11, 'Brand Assets', 'Official Meld by IDEO vector lockups and favicon identity stored in assets/brand/ and assets/icons/.')}
           <div class="mx-grid-4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
             <div class="mx-box" style="text-align:center">
               <div style="padding:16px 0;display:flex;justify-content:center">${window.MeldLogo ? window.MeldLogo({ variant: 'horizontal', size: 38 }) : ''}</div>
@@ -61992,7 +62160,7 @@ button:focus { outline: none; }</code></pre></div>
         </article>
 
         <article class="mx-sec">
-          ${secHead('ico-export', 11, 'Asset Export Standards', 'Checklist for exporting clean, editable SVG & PNG assets.')}
+          ${secHead('ico-export', 12, 'Asset Export Standards', 'Checklist for exporting clean, editable SVG & PNG assets.')}
           <div class="mx-grid-2">
             <div class="mx-box"><h3>SVG Hygiene</h3><ul><li>Always include an explicit integer <code>viewBox</code> (e.g. <code>0 0 24 24</code>).</li><li>Strip Figma/Illustrator comments, unused clipPaths, and inline styles.</li><li>Round path coordinates to 1–2 decimal places.</li></ul></div>
             <div class="mx-box"><h3>Favicon &amp; App Icons</h3><ul><li>Provide adaptive <code>favicon.svg</code> + multi-frame <code>favicon.ico</code> (16/32/48).</li><li>Provide <code>180&times;180</code> Apple touch icon and <code>192/512</code> manifest PNGs.</li></ul></div>
@@ -62559,7 +62727,7 @@ const html = window.MeldLogo({
           <div class="card" style="margin-top:16px;background:var(--surface-subtle);border:1px solid var(--border-default);border-radius:12px;padding:20px">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px">
               <div>
-                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.12.12</span>
+                <span class="tag" style="background:var(--interactive-primary);color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">NEW in v1.13.0</span>
                 <h3 style="margin:6px 0 2px 0;font-size:18px">Claude &amp; Figma MCP Source of Truth</h3>
                 <p class="m" style="margin:0">Deterministic design system knowledge base for LLMs, Claude Projects, and Figma Model Context Protocol (MCP) tooling.</p>
               </div>
@@ -62760,48 +62928,162 @@ const html = window.MeldLogo({
       setTimeout(() => { motCopy.textContent = 'Copy CSS Transition'; }, 1200);
     };
 
-    // 4. Searchable Icon Library (Module 08)
+    // 4. Searchable Icon Library (Module 08) - Meld Icons v1.0 (Outline + Filled)
     const icoGrid = document.getElementById('ico-grid');
     const icoSearch = document.getElementById('ico-search');
     const icoCat = document.getElementById('ico-cat');
     const icoSize = document.getElementById('ico-size');
+    const icoColor = document.getElementById('ico-color');
     const icoStroke = document.getElementById('ico-stroke-sel');
     const icoMsg = document.getElementById('ico-copy-msg');
+    const icoCount = document.getElementById('ico-count');
+    const icoMore = document.getElementById('ico-more');
+    const icoDetail = document.getElementById('ico-detail');
+    const icoStyleBtns = Array.from(document.querySelectorAll('[data-ico-style]'));
+    const ICO_PAGE = 240;
+    let icoStyle = 'outline', icoShown = ICO_PAGE, icoSel = null, icoRows = null, icoIndex = null;
 
-    function renderIcons() {
-      if (!icoGrid) return;
+    function icoOpts() {
+      const sizeKey = icoSize ? icoSize.value : 'lg';
+      const sz = (MELD_ICON_SIZES.find(x => x[0] === sizeKey) || MELD_ICON_SIZES[3]);
+      const strokeKey = !icoStroke || icoStroke.value === 'auto' ? sz[3] : icoStroke.value;
+      return { sizeKey, px: sz[1], strokeKey, sw: MELD_ICON_STROKES[strokeKey], color: icoColor ? icoColor.value : 'primary' };
+    }
+    function icoMarkup(row, style, o, forCopy) {
+      const inner = style === 'filled' ? row[3] : row[2];
+      if (forCopy) {
+        const base = style === 'filled'
+          ? `fill="currentColor"`
+          : `fill="none" stroke="currentColor" stroke-width="${o.sw}" stroke-linecap="round" stroke-linejoin="round"`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${o.px}" height="${o.px}" viewBox="0 0 24 24" ${base} class="meld-icon meld-icon--${o.sizeKey}" aria-hidden="true">${inner}</svg>`;
+      }
+      return meldIconSvg(inner, style, `class="meld-icon" style="--icon-size:${o.px}px;--icon-stroke:${o.sw};--icon-color:var(--icon-${o.color})" aria-hidden="true"`);
+    }
+    function icoFilter() {
       const q = (icoSearch ? icoSearch.value : '').trim().toLowerCase();
       const cat = icoCat ? icoCat.value : 'all';
-      const sz = icoSize ? icoSize.value : '24';
-      const sw = icoStroke ? icoStroke.value : '2';
-      const list = MELD_ICONS.filter(ic =>
-        (cat === 'all' || ic.cat === cat) &&
-        (!q || ic.name.includes(q) || ic.cat.toLowerCase().includes(q))
-      );
-      if (!list.length) {
-        icoGrid.innerHTML = `<div class="m" style="grid-column:1/-1;padding:24px;text-align:center">No icons matched "${esc(q)}".</div>`;
-        return;
+      const ci = cat === 'all' ? -1 : MELD_ICON_CATS.findIndex(c => c[0] === cat);
+      const terms = q.split(/\s+/).filter(Boolean);
+      const list = icoRows.filter((r, i) => (ci < 0 || r[1] === ci) && terms.every(t => icoIndex[i].includes(t)));
+      if (terms.length) {
+        const n = q.replace(/\s+/g, '-');
+        list.sort((x, y) => (y[0] === n) - (x[0] === n) || (y[0].startsWith(n)) - (x[0].startsWith(n)) || (y[0].includes(n)) - (x[0].includes(n)));
       }
-      icoGrid.innerHTML = list.map(ic => `
-        <button type="button" class="mx-ico-tile" data-ico-name="${ic.name}" title="Copy ${ic.name} SVG">
-          <svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ic.svg}</svg>
-          <span>${ic.name}</span>
-        </button>
-      `).join('');
-      icoGrid.querySelectorAll('.mx-ico-tile').forEach(btn => {
+      return { q, list };
+    }
+    function renderIconDetail(row) {
+      if (!icoDetail) return;
+      if (!row) { icoDetail.hidden = true; return; }
+      const o = icoOpts();
+      const autoStroke = (MELD_ICON_SIZES.find(x => x[0] === o.sizeKey) || MELD_ICON_SIZES[3])[3];
+      const strokeAuto = !icoStroke || icoStroke.value === 'auto';
+      const aliases = row[5] ? row[5].split(' ') : [];
+      const ramp = MELD_ICON_SIZES.map(([k, px, , st]) => {
+        const ro = { ...o, sizeKey: k, px, strokeKey: strokeAuto ? st : o.strokeKey, sw: strokeAuto ? MELD_ICON_STROKES[st] : o.sw };
+        return `<figure class="${k === o.sizeKey ? 'on' : ''}">${icoMarkup(row, icoStyle, ro)}<figcaption>${k} &middot; ${px}px${icoStyle === 'outline' ? ` &middot; ${ro.sw}` : ''}</figcaption></figure>`;
+      }).join('');
+      icoDetail.hidden = false;
+      icoDetail.innerHTML = `
+        <div class="mx-ico-detail-art">
+          <div>${icoMarkup(row, 'outline', o)}<span>Outline</span></div>
+          <div>${icoMarkup(row, 'filled', o)}<span>Filled</span></div>
+        </div>
+        <div>
+          <h4>${esc(row[0])}</h4>
+          <p class="m" style="margin:0;font-size:12.5px">${esc(MELD_ICON_CATS[row[1]][0])} &middot; <code>Icons/${esc(MELD_ICON_CATS[row[1]][0])}/${esc(row[0])}</code>${aliases.length ? ` &middot; also found as ${aliases.map(a => `<code>${esc(a)}</code>`).join(', ')}` : ''}</p>
+          <div class="mx-ico-tokens">
+            <code>--icon-size-${o.sizeKey}: ${o.px}px</code>
+            ${icoStyle === 'outline' ? `<code>--icon-stroke-${o.strokeKey}: ${o.sw}</code>` : '<code>Filled: no stroke</code>'}
+            <code>--icon-color: var(--icon-${o.color})</code>
+          </div>
+          ${icoStyle === 'outline' && !strokeAuto && o.strokeKey !== autoStroke ? `<p class="m" style="margin:6px 0 0;font-size:12px">Recommended stroke at ${o.px}px: <code>--icon-stroke-${autoStroke}</code> (${MELD_ICON_STROKES[autoStroke]}).</p>` : ''}
+          <p class="m" style="margin:6px 0 0;font-size:12.5px"><code>assets/icons/meld/${icoStyle}/${esc(row[0])}.svg</code></p>
+          <div class="acts">
+            <button type="button" class="b" data-ico-act="copy">Copy ${icoStyle === 'filled' ? 'Filled' : 'Outline'} SVG</button>
+            <button type="button" class="b" data-ico-act="name">Copy name</button>
+            <a class="b" href="assets/icons/meld/${icoStyle}/${encodeURIComponent(row[0])}.svg" download="${esc(row[0])}${icoStyle === 'filled' ? '-filled' : ''}.svg">Download SVG</a>
+          </div>
+        </div>
+        <div class="mx-ico-ramp" style="grid-column:1/-1" aria-label="Size ramp">${ramp}</div>`;
+      icoDetail.querySelectorAll('[data-ico-act]').forEach(btn => {
         btn.onclick = () => {
-          const item = MELD_ICONS.find(x => x.name === btn.dataset.icoName);
-          if (!item) return;
-          const svgCode = `<svg xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${item.svg}</svg>`;
-          if (navigator.clipboard) navigator.clipboard.writeText(svgCode).catch(() => {});
-          if (icoMsg) icoMsg.textContent = `Copied <svg> for "${item.name}" (${sz}px, ${sw}px stroke).`;
+          const txt = btn.dataset.icoAct === 'name' ? row[0] : icoMarkup(row, icoStyle, icoOpts(), true);
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+          if (icoMsg) icoMsg.textContent = btn.dataset.icoAct === 'name' ? `Copied name "${row[0]}".` : `Copied ${icoStyle} <svg> for "${row[0]}" (--icon-size-${o.sizeKey}).`;
         };
       });
     }
-    [icoSearch, icoCat, icoSize, icoStroke].forEach(el => {
-      if (el) el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', renderIcons);
+    function renderIcons(resetPage) {
+      if (!icoGrid) return;
+      if (!icoRows) {
+        if (meldIconDataState === 'error') { if (icoCount) icoCount.textContent = `Could not load ${MELD_ICON_DATA_SRC}.`; return; }
+        if (icoCount) icoCount.textContent = 'Loading the Meld icon library...';
+        loadMeldIconData(() => {
+          if (!window.MELD_ICON_DATA) { if (icoCount) icoCount.textContent = `Could not load ${MELD_ICON_DATA_SRC}.`; return; }
+          icoRows = window.MELD_ICON_DATA.icons;
+          icoIndex = icoRows.map(r => `${r[0]} ${r[0].replace(/-/g, ' ')} ${r[4]} ${r[5]} ${MELD_ICON_CATS[r[1]][0]}`.toLowerCase());
+          renderIcons(true);
+        });
+        return;
+      }
+      if (resetPage) icoShown = ICO_PAGE;
+      const { q, list } = icoFilter();
+      const o = icoOpts();
+      if (icoCount) icoCount.textContent = `Showing ${Math.min(icoShown, list.length).toLocaleString()} of ${list.length.toLocaleString()} icons (${icoStyle === 'filled' ? 'Filled' : 'Outline'}, ${MELD_ICON_TOTAL.toLocaleString()} in the library)`;
+      if (!list.length) {
+        icoGrid.innerHTML = `<div class="m" style="grid-column:1/-1;padding:24px;text-align:center">No icons matched "${esc(q)}". Try a broader word, such as "arrow" or "file".</div>`;
+        if (icoMore) icoMore.hidden = true;
+        renderIconDetail(null);
+        return;
+      }
+      icoGrid.innerHTML = list.slice(0, icoShown).map(r => `
+        <button type="button" class="mx-ico-tile" role="listitem" data-ico-name="${r[0]}" aria-pressed="${!!(icoSel && icoSel[0] === r[0])}" title="${r[0]}">
+          ${icoMarkup(r, icoStyle, o)}
+          <span>${r[0]}</span>
+        </button>`).join('');
+      if (icoMore) {
+        const left = list.length - icoShown;
+        icoMore.hidden = left <= 0;
+        icoMore.textContent = `Show ${Math.min(left, ICO_PAGE)} more (${left.toLocaleString()} left)`;
+      }
+      icoGrid.querySelectorAll('.mx-ico-tile').forEach(btn => {
+        btn.onclick = () => {
+          icoSel = icoRows.find(x => x[0] === btn.dataset.icoName) || null;
+          icoGrid.querySelectorAll('.mx-ico-tile').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          renderIconDetail(icoSel);
+          if (icoSel && navigator.clipboard) navigator.clipboard.writeText(icoMarkup(icoSel, icoStyle, o, true)).catch(() => {});
+          if (icoMsg && icoSel) icoMsg.textContent = `Copied ${icoStyle} <svg> for "${icoSel[0]}" (--icon-size-${o.sizeKey}, --icon-${o.color}).`;
+        };
+      });
+      if (!icoSel || !list.includes(icoSel)) {
+        icoSel = list[0];
+        const first = icoGrid.querySelector('.mx-ico-tile');
+        if (first) first.setAttribute('aria-pressed', 'true');
+      }
+      renderIconDetail(icoSel);
+    }
+    if (icoMore) icoMore.onclick = () => { icoShown += ICO_PAGE; renderIcons(false); };
+    icoStyleBtns.forEach(btn => {
+      btn.onclick = () => {
+        icoStyle = btn.dataset.icoStyle;
+        icoStyleBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        if (icoStroke) icoStroke.disabled = icoStyle === 'filled';
+        renderIcons(false);
+      };
     });
-    renderIcons();
+    if (icoSearch) icoSearch.addEventListener('input', () => renderIcons(true));
+    [icoCat].forEach(el => { if (el) el.addEventListener('change', () => renderIcons(true)); });
+    [icoSize, icoColor, icoStroke].forEach(el => { if (el) el.addEventListener('change', () => renderIcons(false)); });
+    if (icoGrid) {
+      if ('IntersectionObserver' in window) {
+        const icoIo = new IntersectionObserver(entries => {
+          if (entries.some(e => e.isIntersecting)) { icoIo.disconnect(); renderIcons(true); }
+        }, { rootMargin: '1200px 0px' });
+        icoIo.observe(icoGrid);
+      } else {
+        renderIcons(true);
+      }
+    }
 
     // 5. Interactive SVG Chart Visualization Playground (Module 09)
     const dvStage = document.getElementById('dv-pg-stage');

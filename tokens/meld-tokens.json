@@ -1,7 +1,7 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/v1.0.0/schema.json",
   "name": "Meld by IDEO Design Tokens",
-  "version": "1.12.6",
+  "version": "1.13.0",
   "description": "Single source of truth token definitions for Meld by IDEO Design System. Compatible with W3C DTCG specification, Figma Tokens / Tokens Studio, Style Dictionary, and Figma MCP.",
   "color": {
     "brand": {
@@ -148,6 +148,17 @@
           "border": { "$type": "color", "$value": "#D4D4D0" },
           "placeholder": { "$type": "color", "$value": "#8C8C88" },
           "disabledBackground": { "$type": "color", "$value": "#F4F4F2" }
+        },
+        "icon": {
+          "primary": { "$type": "color", "$value": "#171717", "$description": "Figma Icon/primary. CSS var(--icon-primary)." },
+          "secondary": { "$type": "color", "$value": "#5C5C5C", "$description": "Figma Icon/secondary. CSS var(--icon-secondary)." },
+          "muted": { "$type": "color", "$value": "#767676", "$description": "Figma Icon/muted. CSS var(--icon-muted)." },
+          "disabled": { "$type": "color", "$value": "#A3A39F", "$description": "Figma Icon/disabled. CSS var(--icon-disabled)." },
+          "inverse": { "$type": "color", "$value": "#FFFFFF", "$description": "Figma Icon/inverse. CSS var(--icon-inverse)." },
+          "brand": { "$type": "color", "$value": "#D15C9C", "$description": "Figma Icon/brand. CSS var(--icon-brand)." },
+          "success": { "$type": "color", "$value": "#2E8B57", "$description": "Figma Icon/success. CSS var(--icon-success)." },
+          "warning": { "$type": "color", "$value": "#B87800", "$description": "Figma Icon/warning. CSS var(--icon-warning)." },
+          "error": { "$type": "color", "$value": "#D93025", "$description": "Figma Icon/error. CSS var(--icon-error)." }
         }
       },
       "dark": {
@@ -201,8 +212,40 @@
           "border": { "$type": "color", "$value": "#3E3E44" },
           "placeholder": { "$type": "color", "$value": "#76767A" },
           "disabledBackground": { "$type": "color", "$value": "#161618" }
+        },
+        "icon": {
+          "primary": { "$type": "color", "$value": "#F7F7F5", "$description": "Figma Icon/primary. CSS var(--icon-primary)." },
+          "secondary": { "$type": "color", "$value": "#CFCFCB", "$description": "Figma Icon/secondary. CSS var(--icon-secondary)." },
+          "muted": { "$type": "color", "$value": "#A3A39F", "$description": "Figma Icon/muted. CSS var(--icon-muted)." },
+          "disabled": { "$type": "color", "$value": "#5C5C5C", "$description": "Figma Icon/disabled. CSS var(--icon-disabled)." },
+          "inverse": { "$type": "color", "$value": "#171717", "$description": "Figma Icon/inverse. CSS var(--icon-inverse)." },
+          "brand": { "$type": "color", "$value": "#E37EB2", "$description": "Figma Icon/brand. CSS var(--icon-brand)." },
+          "success": { "$type": "color", "$value": "#3FA874", "$description": "Figma Icon/success. CSS var(--icon-success)." },
+          "warning": { "$type": "color", "$value": "#D19A1E", "$description": "Figma Icon/warning. CSS var(--icon-warning)." },
+          "error": { "$type": "color", "$value": "#E5534B", "$description": "Figma Icon/error. CSS var(--icon-error)." }
         }
       }
+    }
+  },
+  "icon": {
+    "$description": "Meld Icons v1.0: 2,197 icons in Outline and Filled on a 24px grid. Files: assets/icons/meld/{outline,filled}/<name>.svg; manifest: assets/icons/meld/meld-icons.json. Colour comes from color.semantic.<mode>.icon through currentColor.",
+    "grid": { "$type": "dimension", "$value": "24px", "$description": "Icon canvas and viewBox (0 0 24 24)." },
+    "size": {
+      "xs": { "$type": "dimension", "$value": "12px", "pixel": 12, "$description": "Dense metadata, inline badges. CSS var(--icon-size-xs)." },
+      "sm": { "$type": "dimension", "$value": "16px", "pixel": 16, "$description": "Inline text, compact buttons, table rows. CSS var(--icon-size-sm)." },
+      "md": { "$type": "dimension", "$value": "20px", "pixel": 20, "$description": "Buttons, inputs, menus. CSS var(--icon-size-md)." },
+      "lg": { "$type": "dimension", "$value": "24px", "pixel": 24, "$description": "Navigation and toolbars. Default. CSS var(--icon-size-lg)." },
+      "xl": { "$type": "dimension", "$value": "32px", "pixel": 32, "$description": "Empty states, feature cards. CSS var(--icon-size-xl)." },
+      "2xl": { "$type": "dimension", "$value": "48px", "pixel": 48, "$description": "Hero and onboarding moments. CSS var(--icon-size-2xl)." }
+    },
+    "stroke": {
+      "thin": { "$type": "number", "$value": 1.25, "$description": "Outline stroke at 32px and 48px. CSS var(--icon-stroke-thin)." },
+      "default": { "$type": "number", "$value": 1.5, "$description": "Outline stroke at 20px and 24px; the design weight of the set. CSS var(--icon-stroke-default)." },
+      "compact": { "$type": "number", "$value": 1.75, "$description": "Outline stroke at 12px and 16px so lines stay crisp. CSS var(--icon-stroke-compact)." }
+    },
+    "style": {
+      "outline": { "$type": "string", "$value": "stroke", "$description": "fill=none, stroke=currentColor, round caps and joins. Default style." },
+      "filled": { "$type": "string", "$value": "fill", "$description": "fill=currentColor. Selected/active states and status badges." }
     }
   },
   "typography": {
