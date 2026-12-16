@@ -1,6 +1,39 @@
 ﻿{
     "entries":  [
                     {
+                        "id":  "meld-icons-v1-library-v1130",
+                        "version":  "1.13.0",
+                        "date":  "2026-12-16",
+                        "timestamp":  "15:30:00 IST",
+                        "category":  "feature",
+                        "title":  "Meld Icons v1.0: 2,197 icons in Outline and Filled, with icon tokens",
+                        "summary":  "Module 08 Icon Library now shows the final Meld icon set from the Figma icons section (Ready for dev): 2,197 icons in Outline (1.5px stroke) and Filled, coloured and sized with new icon tokens.",
+                        "description":  "The 32-icon placeholder library is replaced by the finalized Meld icon set exported from the Figma icons section. Each icon ships as a clean 24px SVG in both styles under assets/icons/meld/, with a manifest of names, categories, tags and aliases. The Icon Library loads its glyph data on demand from assets/js/meld-icons-data.js, so the page does not load it until the section is near. New --icon-* colour tokens match the Figma Icon/* variables in Light and Dark, and size and stroke tokens drive the .meld-icon utility classes.",
+                        "changes":  [
+                            "Added 2,197 Outline SVGs (assets/icons/meld/outline/) and 2,197 Filled SVGs (assets/icons/meld/filled/), exported from Figma Icons/* and Icons Filled/* components.",
+                            "Added assets/icons/meld/meld-icons.json manifest (name, category, file paths, tags, aliases) and the Lucide ISC license notice.",
+                            "Added assets/js/meld-icons-data.js, loaded on demand by the Icon Library.",
+                            "Icon Library: Outline/Filled switch, 45 categories, search by name, tag and former Lucide alias, size, colour and stroke token pickers, detail panel with copy SVG, copy name and download.",
+                            "Added icon colour tokens --icon-primary, secondary, muted, disabled, inverse, brand, success, warning, error for Light and Dark, matching Figma Icon/*.",
+                            "Added size tokens --icon-size-xs..2xl (12-48px), stroke tokens --icon-stroke-thin/default/compact (1.25/1.5/1.75) and .meld-icon utility classes.",
+                            "Added the icon group and color.semantic.light/dark.icon to tokens/meld-tokens.json (tokens v1.13.0).",
+                            "Module 08: new Icon Tokens section; updated overview, sizing, Stroke & Fill and usage guidance for the 1.5px Outline + Filled system.",
+                            "Bumped platform version to v1.13.0."
+                        ],
+                        "affectedAreas":  [
+                            "08. Iconography & Assets (Overview, Icon Library, Icon Sizing, Stroke & Fill, Icon Tokens, Usage)",
+                            "Design Tokens (tokens/meld-tokens.json, :root and dark theme CSS variables)",
+                            "Assets (assets/icons/meld/, assets/js/meld-icons-data.js)",
+                            "Sidebar navigation and site search (Module 08 entries)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.13.0)"
+                        ],
+                        "commitMessage":  "feat(icons): Meld Icons v1.0 library with outline and filled styles and icon tokens",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "auth-fullpage-flex-layout-v11212",
                         "version":  "1.12.12",
                         "date":  "2026-12-10",
