@@ -1,6 +1,31 @@
 ﻿{
     "entries":  [
                     {
+                        "id":  "meld-icons-aliases-fix-v1131",
+                        "version":  "1.13.1",
+                        "date":  "2026-12-16",
+                        "timestamp":  "15:45:00 IST",
+                        "category":  "fix",
+                        "title":  "Icon Library finds icons by their former Lucide names again",
+                        "summary":  "Only 1 of 325 former Lucide names was attached to the icon data, so searches like home, edit or filter missed house, square-pen and funnel. All 325 aliases are now included.",
+                        "description":  "The alias list was read with Windows line endings, so every alias except the last was keyed to a name that did not exist. The data file and manifest are regenerated with all 325 aliases. Icon geometry and SVG files are unchanged.",
+                        "changes":  [
+                            "assets/js/meld-icons-data.js and assets/icons/meld/meld-icons.json now carry all 325 former Lucide names as aliases (was 1).",
+                            "Searching home, edit, filter, alert-triangle, bar-chart and similar old names finds the current icon.",
+                            "Bumped platform version to v1.13.1."
+                        ],
+                        "affectedAreas":  [
+                            "08. Iconography & Assets (Icon Library search)",
+                            "Assets (assets/js/meld-icons-data.js, assets/icons/meld/meld-icons.json)",
+                            "Changelog (changelog.json)",
+                            "Platform Version Badges (v1.13.1)"
+                        ],
+                        "commitMessage":  "fix(icons): restore former Lucide name aliases in icon search",
+                        "commitRef":  null,
+                        "breaking":  false,
+                        "author":  "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "meld-icons-v1-library-v1130",
                         "version":  "1.13.0",
                         "date":  "2026-12-16",
