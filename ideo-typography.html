@@ -17790,8 +17790,14 @@ html[data-theme="dark"] .fluent-brand-sub {
 .mx-ico-seg button + button { border-left: 1px solid var(--bd); }
 .mx-ico-seg button[aria-pressed="true"] { background: var(--tx); color: var(--bg); }
 .mx-ico-detail { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; margin-top: 14px; padding: 18px; border-radius: 12px; border: 1px solid var(--bd); background: var(--sf); }
+.mx-ico-detail[hidden] { display: none; }
 .mx-ico-detail-art { display: flex; gap: 12px; }
-.mx-ico-detail-art div { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--bd); font-size: 11px; color: var(--mu); }
+.mx-ico-detail-art > div { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-width: 88px; min-height: 96px; padding: 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--bd); font-size: 11px; color: var(--mu); }
+.mx-ico-ramp { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--bd); }
+.mx-ico-ramp figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 10.5px; color: var(--mu); }
+.mx-ico-ramp figure.on { color: var(--tx); font-weight: 600; }
+.mx-ico-tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mx-ico-tokens code { padding: 2px 6px; border-radius: 6px; border: 1px solid var(--bd); background: var(--bg); }
 .mx-ico-detail h4 { margin: 0 0 4px; font-size: 16px; }
 .mx-ico-detail code { font-size: 12px; }
 .mx-ico-detail .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -58438,6 +58444,7 @@ cdInit();
                             "Added assets/icons/meld/meld-icons.json manifest (name, category, file paths, tags, aliases) and the Lucide ISC license notice.",
                             "Added assets/js/meld-icons-data.js, loaded on demand by the Icon Library.",
                             "Icon Library: Outline/Filled switch, 45 categories, search by name, tag and former Lucide alias, size, colour and stroke token pickers, detail panel with copy SVG, copy name and download.",
+                            "Icon Library preview panel and size ramp follow the selected size, colour and stroke tokens, and show the recommended stroke when it is overridden.",
                             "Added icon colour tokens --icon-primary, secondary, muted, disabled, inverse, brand, success, warning, error for Light and Dark, matching Figma Icon/*.",
                             "Added size tokens --icon-size-xs..2xl (12-48px), stroke tokens --icon-stroke-thin/default/compact (1.25/1.5/1.75) and .meld-icon utility classes.",
                             "Added the icon group and color.semantic.light/dark.icon to tokens/meld-tokens.json (tokens v1.13.0).",
@@ -62020,7 +62027,7 @@ button:focus { outline: none; }</code></pre></div>
               </div>
             </div>
             <div class="mx-ico-detail" id="ico-detail" hidden></div>
-            <div class="mx-ico-meta"><span id="ico-count" aria-live="polite">Loading the Meld icon library...</span><span>Select an icon for details. Copy gives clean SVG with <code>currentColor</code>.</span></div>
+            <div class="mx-ico-meta"><span id="ico-count" aria-live="polite">Loading the Meld icon library...</span><span>The preview and every tile follow the size, colour and stroke tokens. Click a tile to select it and copy its SVG.</span></div>
             <div class="mx-icon-grid" id="ico-grid" role="list"></div>
             <div class="mx-ico-more"><button type="button" class="b" id="ico-more" hidden>Show more</button></div>
             <div class="m" id="ico-copy-msg" aria-live="polite" style="margin-top:10px;font-size:12.5px"></div>
@@ -62968,24 +62975,36 @@ const html = window.MeldLogo({
       if (!icoDetail) return;
       if (!row) { icoDetail.hidden = true; return; }
       const o = icoOpts();
-      const big = { ...o, px: 48, sw: MELD_ICON_STROKES.thin };
+      const autoStroke = (MELD_ICON_SIZES.find(x => x[0] === o.sizeKey) || MELD_ICON_SIZES[3])[3];
+      const strokeAuto = !icoStroke || icoStroke.value === 'auto';
       const aliases = row[5] ? row[5].split(' ') : [];
+      const ramp = MELD_ICON_SIZES.map(([k, px, , st]) => {
+        const ro = { ...o, sizeKey: k, px, strokeKey: strokeAuto ? st : o.strokeKey, sw: strokeAuto ? MELD_ICON_STROKES[st] : o.sw };
+        return `<figure class="${k === o.sizeKey ? 'on' : ''}">${icoMarkup(row, icoStyle, ro)}<figcaption>${k} &middot; ${px}px${icoStyle === 'outline' ? ` &middot; ${ro.sw}` : ''}</figcaption></figure>`;
+      }).join('');
       icoDetail.hidden = false;
       icoDetail.innerHTML = `
         <div class="mx-ico-detail-art">
-          <div>${icoMarkup(row, 'outline', big)}<span>Outline</span></div>
-          <div>${icoMarkup(row, 'filled', big)}<span>Filled</span></div>
+          <div>${icoMarkup(row, 'outline', o)}<span>Outline</span></div>
+          <div>${icoMarkup(row, 'filled', o)}<span>Filled</span></div>
         </div>
         <div>
           <h4>${esc(row[0])}</h4>
           <p class="m" style="margin:0;font-size:12.5px">${esc(MELD_ICON_CATS[row[1]][0])} &middot; <code>Icons/${esc(MELD_ICON_CATS[row[1]][0])}/${esc(row[0])}</code>${aliases.length ? ` &middot; also found as ${aliases.map(a => `<code>${esc(a)}</code>`).join(', ')}` : ''}</p>
+          <div class="mx-ico-tokens">
+            <code>--icon-size-${o.sizeKey}: ${o.px}px</code>
+            ${icoStyle === 'outline' ? `<code>--icon-stroke-${o.strokeKey}: ${o.sw}</code>` : '<code>Filled: no stroke</code>'}
+            <code>--icon-color: var(--icon-${o.color})</code>
+          </div>
+          ${icoStyle === 'outline' && !strokeAuto && o.strokeKey !== autoStroke ? `<p class="m" style="margin:6px 0 0;font-size:12px">Recommended stroke at ${o.px}px: <code>--icon-stroke-${autoStroke}</code> (${MELD_ICON_STROKES[autoStroke]}).</p>` : ''}
           <p class="m" style="margin:6px 0 0;font-size:12.5px"><code>assets/icons/meld/${icoStyle}/${esc(row[0])}.svg</code></p>
           <div class="acts">
             <button type="button" class="b" data-ico-act="copy">Copy ${icoStyle === 'filled' ? 'Filled' : 'Outline'} SVG</button>
             <button type="button" class="b" data-ico-act="name">Copy name</button>
             <a class="b" href="assets/icons/meld/${icoStyle}/${encodeURIComponent(row[0])}.svg" download="${esc(row[0])}${icoStyle === 'filled' ? '-filled' : ''}.svg">Download SVG</a>
           </div>
-        </div>`;
+        </div>
+        <div class="mx-ico-ramp" style="grid-column:1/-1" aria-label="Size ramp">${ramp}</div>`;
       icoDetail.querySelectorAll('[data-ico-act]').forEach(btn => {
         btn.onclick = () => {
           const txt = btn.dataset.icoAct === 'name' ? row[0] : icoMarkup(row, icoStyle, icoOpts(), true);
@@ -63014,10 +63033,11 @@ const html = window.MeldLogo({
       if (!list.length) {
         icoGrid.innerHTML = `<div class="m" style="grid-column:1/-1;padding:24px;text-align:center">No icons matched "${esc(q)}". Try a broader word, such as "arrow" or "file".</div>`;
         if (icoMore) icoMore.hidden = true;
+        renderIconDetail(null);
         return;
       }
       icoGrid.innerHTML = list.slice(0, icoShown).map(r => `
-        <button type="button" class="mx-ico-tile" role="listitem" data-ico-name="${r[0]}" aria-pressed="${icoSel && icoSel[0] === r[0]}" title="${r[0]}">
+        <button type="button" class="mx-ico-tile" role="listitem" data-ico-name="${r[0]}" aria-pressed="${!!(icoSel && icoSel[0] === r[0])}" title="${r[0]}">
           ${icoMarkup(r, icoStyle, o)}
           <span>${r[0]}</span>
         </button>`).join('');
@@ -63035,7 +63055,12 @@ const html = window.MeldLogo({
           if (icoMsg && icoSel) icoMsg.textContent = `Copied ${icoStyle} <svg> for "${icoSel[0]}" (--icon-size-${o.sizeKey}, --icon-${o.color}).`;
         };
       });
-      if (icoSel) renderIconDetail(icoSel);
+      if (!icoSel || !list.includes(icoSel)) {
+        icoSel = list[0];
+        const first = icoGrid.querySelector('.mx-ico-tile');
+        if (first) first.setAttribute('aria-pressed', 'true');
+      }
+      renderIconDetail(icoSel);
     }
     if (icoMore) icoMore.onclick = () => { icoShown += ICO_PAGE; renderIcons(false); };
     icoStyleBtns.forEach(btn => {

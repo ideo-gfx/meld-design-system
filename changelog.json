@@ -14,6 +14,7 @@
                             "Added assets/icons/meld/meld-icons.json manifest (name, category, file paths, tags, aliases) and the Lucide ISC license notice.",
                             "Added assets/js/meld-icons-data.js, loaded on demand by the Icon Library.",
                             "Icon Library: Outline/Filled switch, 45 categories, search by name, tag and former Lucide alias, size, colour and stroke token pickers, detail panel with copy SVG, copy name and download.",
+                            "Icon Library preview panel and size ramp follow the selected size, colour and stroke tokens, and show the recommended stroke when it is overridden.",
                             "Added icon colour tokens --icon-primary, secondary, muted, disabled, inverse, brand, success, warning, error for Light and Dark, matching Figma Icon/*.",
                             "Added size tokens --icon-size-xs..2xl (12-48px), stroke tokens --icon-stroke-thin/default/compact (1.25/1.5/1.75) and .meld-icon utility classes.",
                             "Added the icon group and color.semantic.light/dark.icon to tokens/meld-tokens.json (tokens v1.13.0).",
