@@ -505,7 +505,9 @@
    "outline": "assets/icons/meld/outline/arrows-from-axis-dashed-horizontal.svg",
    "filled": "assets/icons/meld/filled/arrows-from-axis-dashed-horizontal.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "unfold-vertical"
+   ]
   },
   {
    "name": "arrows-from-axis-dashed-vertical",
@@ -513,7 +515,9 @@
    "outline": "assets/icons/meld/outline/arrows-from-axis-dashed-vertical.svg",
    "filled": "assets/icons/meld/filled/arrows-from-axis-dashed-vertical.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "unfold-horizontal"
+   ]
   },
   {
    "name": "arrows-from-axis-horizontal",
@@ -537,7 +541,9 @@
    "outline": "assets/icons/meld/outline/arrows-to-axis-dashed-horizontal.svg",
    "filled": "assets/icons/meld/filled/arrows-to-axis-dashed-horizontal.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "fold-vertical"
+   ]
   },
   {
    "name": "arrows-to-axis-dashed-vertical",
@@ -545,7 +551,9 @@
    "outline": "assets/icons/meld/outline/arrows-to-axis-dashed-vertical.svg",
    "filled": "assets/icons/meld/filled/arrows-to-axis-dashed-vertical.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "fold-horizontal"
+   ]
   },
   {
    "name": "arrows-to-axis-horizontal",
@@ -963,7 +971,9 @@
     "sign",
     "button"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-down-circle"
+   ]
   },
   {
    "name": "circle-arrow-down-left-exit",
@@ -971,7 +981,10 @@
    "outline": "assets/icons/meld/outline/circle-arrow-down-left-exit.svg",
    "filled": "assets/icons/meld/filled/circle-arrow-down-left-exit.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-down-left-from-circle",
+    "circle-arrow-out-down-left"
+   ]
   },
   {
    "name": "circle-arrow-down-right-exit",
@@ -979,7 +992,10 @@
    "outline": "assets/icons/meld/outline/circle-arrow-down-right-exit.svg",
    "filled": "assets/icons/meld/filled/circle-arrow-down-right-exit.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-down-right-from-circle",
+    "circle-arrow-out-down-right"
+   ]
   },
   {
    "name": "circle-arrow-left",
@@ -993,7 +1009,9 @@
     "button",
     "<-"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-left-circle"
+   ]
   },
   {
    "name": "circle-arrow-right",
@@ -1007,7 +1025,9 @@
     "button",
     "->"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-right-circle"
+   ]
   },
   {
    "name": "circle-arrow-up",
@@ -1019,7 +1039,9 @@
     "sign",
     "button"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-up-circle"
+   ]
   },
   {
    "name": "circle-arrow-up-left-exit",
@@ -1031,7 +1053,10 @@
     "button",
     "escape"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-up-left-from-circle",
+    "circle-arrow-out-up-left"
+   ]
   },
   {
    "name": "circle-arrow-up-right-exit",
@@ -1039,7 +1064,10 @@
    "outline": "assets/icons/meld/outline/circle-arrow-up-right-exit.svg",
    "filled": "assets/icons/meld/filled/circle-arrow-up-right-exit.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-up-right-from-circle",
+    "circle-arrow-out-up-right"
+   ]
   },
   {
    "name": "circle-chevron-down",
@@ -1050,7 +1078,9 @@
     "back",
     "menu"
    ],
-   "aliases": []
+   "aliases": [
+    "chevron-down-circle"
+   ]
   },
   {
    "name": "circle-chevron-left",
@@ -1065,7 +1095,9 @@
     "menu",
     "<"
    ],
-   "aliases": []
+   "aliases": [
+    "chevron-left-circle"
+   ]
   },
   {
    "name": "circle-chevron-right",
@@ -1080,7 +1112,9 @@
     "menu",
     ">"
    ],
-   "aliases": []
+   "aliases": [
+    "chevron-right-circle"
+   ]
   },
   {
    "name": "circle-chevron-up",
@@ -1093,7 +1127,9 @@
     "menu",
     "^"
    ],
-   "aliases": []
+   "aliases": [
+    "chevron-up-circle"
+   ]
   },
   {
    "name": "circle-chevrons-down",
@@ -1257,7 +1293,9 @@
     "install",
     "installation"
    ],
-   "aliases": []
+   "aliases": [
+    "download-cloud"
+   ]
   },
   {
    "name": "cloud-sync",
@@ -1286,7 +1324,9 @@
     "deploy",
     "deployment"
    ],
-   "aliases": []
+   "aliases": [
+    "upload-cloud"
+   ]
   },
   {
    "name": "corner-down-left",
@@ -1642,7 +1682,9 @@
     "start",
     "movie"
    ],
-   "aliases": []
+   "aliases": [
+    "rectangle-landscape-play"
+   ]
   },
   {
    "name": "redo-2",
@@ -1773,7 +1815,9 @@
     "release",
     "notes"
    ],
-   "aliases": []
+   "aliases": [
+    "history"
+   ]
   },
   {
    "name": "rotate-ccw-square",
@@ -1904,7 +1948,9 @@
     "keyboard",
     "button"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-down-square"
+   ]
   },
   {
    "name": "square-arrow-down-exit",
@@ -1929,7 +1975,9 @@
     "button",
     "turn"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-down-left-square"
+   ]
   },
   {
    "name": "square-arrow-down-left-enter",
@@ -1950,7 +1998,10 @@
    "outline": "assets/icons/meld/outline/square-arrow-down-left-exit.svg",
    "filled": "assets/icons/meld/filled/square-arrow-down-left-exit.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-down-left-from-square",
+    "square-arrow-out-down-left"
+   ]
   },
   {
    "name": "square-arrow-down-right",
@@ -1963,7 +2014,9 @@
     "button",
     "turn"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-down-right-square"
+   ]
   },
   {
    "name": "square-arrow-down-right-enter",
@@ -1979,7 +2032,10 @@
    "outline": "assets/icons/meld/outline/square-arrow-down-right-exit.svg",
    "filled": "assets/icons/meld/filled/square-arrow-down-right-exit.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-down-right-from-square",
+    "square-arrow-out-down-right"
+   ]
   },
   {
    "name": "square-arrow-left",
@@ -1993,7 +2049,9 @@
     "button",
     "<-"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-left-square"
+   ]
   },
   {
    "name": "square-arrow-left-enter",
@@ -2034,7 +2092,9 @@
     "button",
     "->"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-right-square"
+   ]
   },
   {
    "name": "square-arrow-up",
@@ -2047,7 +2107,9 @@
     "keyboard",
     "button"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-up-square"
+   ]
   },
   {
    "name": "square-arrow-up-enter",
@@ -2074,7 +2136,9 @@
     "keyboard",
     "button"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-up-left-square"
+   ]
   },
   {
    "name": "square-arrow-up-left-enter",
@@ -2092,7 +2156,10 @@
    "outline": "assets/icons/meld/outline/square-arrow-up-left-exit.svg",
    "filled": "assets/icons/meld/filled/square-arrow-up-left-exit.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-up-left-from-square",
+    "square-arrow-out-up-left"
+   ]
   },
   {
    "name": "square-arrow-up-right",
@@ -2105,7 +2172,9 @@
     "button",
     "share"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-up-right-square"
+   ]
   },
   {
    "name": "square-arrow-up-right-enter",
@@ -2129,7 +2198,10 @@
     "link",
     "redirect"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-up-right-from-square",
+    "square-arrow-out-up-right"
+   ]
   },
   {
    "name": "square-chevron-down",
@@ -2141,7 +2213,9 @@
     "menu",
     "panel"
    ],
-   "aliases": []
+   "aliases": [
+    "chevron-down-square"
+   ]
   },
   {
    "name": "square-chevron-left",
@@ -2159,7 +2233,9 @@
     "keyboard",
     "<"
    ],
-   "aliases": []
+   "aliases": [
+    "chevron-left-square"
+   ]
   },
   {
    "name": "square-chevron-right",
@@ -2183,7 +2259,9 @@
     "console",
     ">"
    ],
-   "aliases": []
+   "aliases": [
+    "chevron-right-square"
+   ]
   },
   {
    "name": "square-chevron-up",
@@ -2205,7 +2283,9 @@
     "panel",
     "^"
    ],
-   "aliases": []
+   "aliases": [
+    "chevron-up-square"
+   ]
   },
   {
    "name": "square-chevrons-down",
@@ -2514,7 +2594,9 @@
    "outline": "assets/icons/meld/outline/arrow-down-0-1.svg",
    "filled": "assets/icons/meld/filled/arrow-down-0-1.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-down-01"
+   ]
   },
   {
    "name": "arrow-down-1-0",
@@ -2522,7 +2604,9 @@
    "outline": "assets/icons/meld/outline/arrow-down-1-0.svg",
    "filled": "assets/icons/meld/filled/arrow-down-1-0.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-down-10"
+   ]
   },
   {
    "name": "arrow-down-a-z",
@@ -2532,7 +2616,9 @@
    "tags": [
     "alphabetical"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-down-az"
+   ]
   },
   {
    "name": "arrow-down-narrow-wide",
@@ -2548,7 +2634,9 @@
    "outline": "assets/icons/meld/outline/arrow-down-wide-narrow.svg",
    "filled": "assets/icons/meld/filled/arrow-down-wide-narrow.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "sort-desc"
+   ]
   },
   {
    "name": "arrow-down-z-a",
@@ -2559,7 +2647,9 @@
     "alphabetical",
     "reverse"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-down-za"
+   ]
   },
   {
    "name": "arrow-up-0-1",
@@ -2567,7 +2657,9 @@
    "outline": "assets/icons/meld/outline/arrow-up-0-1.svg",
    "filled": "assets/icons/meld/filled/arrow-up-0-1.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-up-01"
+   ]
   },
   {
    "name": "arrow-up-1-0",
@@ -2575,7 +2667,9 @@
    "outline": "assets/icons/meld/outline/arrow-up-1-0.svg",
    "filled": "assets/icons/meld/filled/arrow-up-1-0.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "arrow-up-10"
+   ]
   },
   {
    "name": "arrow-up-a-z",
@@ -2585,7 +2679,9 @@
    "tags": [
     "alphabetical"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-up-az"
+   ]
   },
   {
    "name": "arrow-up-narrow-wide",
@@ -2593,7 +2689,9 @@
    "outline": "assets/icons/meld/outline/arrow-up-narrow-wide.svg",
    "filled": "assets/icons/meld/filled/arrow-up-narrow-wide.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "sort-asc"
+   ]
   },
   {
    "name": "arrow-up-wide-narrow",
@@ -2612,7 +2710,9 @@
     "alphabetical",
     "reverse"
    ],
-   "aliases": []
+   "aliases": [
+    "arrow-up-za"
+   ]
   },
   {
    "name": "asterisk",
@@ -2959,7 +3059,9 @@
    "tags": [
     "signature"
    ],
-   "aliases": []
+   "aliases": [
+    "clipboard-edit"
+   ]
   },
   {
    "name": "clipboard-pen-line",
@@ -2967,7 +3069,9 @@
    "outline": "assets/icons/meld/outline/clipboard-pen-line.svg",
    "filled": "assets/icons/meld/filled/clipboard-pen-line.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "clipboard-signature"
+   ]
   },
   {
    "name": "clipboard-type",
@@ -3124,7 +3228,9 @@
    "outline": "assets/icons/meld/outline/file-type-corner.svg",
    "filled": "assets/icons/meld/filled/file-type-corner.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-type-2"
+   ]
   },
   {
    "name": "grid-2x2",
@@ -3152,7 +3258,9 @@
     "window",
     "skylight"
    ],
-   "aliases": []
+   "aliases": [
+    "grid-2-x-2"
+   ]
   },
   {
    "name": "grid-2x2-check",
@@ -3162,7 +3270,9 @@
    "tags": [
     "data"
    ],
-   "aliases": []
+   "aliases": [
+    "grid-2-x-2-check"
+   ]
   },
   {
    "name": "grid-2x2-plus",
@@ -3172,7 +3282,9 @@
    "tags": [
     "data"
    ],
-   "aliases": []
+   "aliases": [
+    "grid-2-x-2-plus"
+   ]
   },
   {
    "name": "grid-2x2-x",
@@ -3182,7 +3294,9 @@
    "tags": [
     "data"
    ],
-   "aliases": []
+   "aliases": [
+    "grid-2-x-2-x"
+   ]
   },
   {
    "name": "grid-3x2",
@@ -3209,7 +3323,9 @@
     "acre",
     "window"
    ],
-   "aliases": []
+   "aliases": [
+    "grid-3-x-2"
+   ]
   },
   {
    "name": "grid-3x3",
@@ -3221,7 +3337,10 @@
     "rows",
     "columns"
    ],
-   "aliases": []
+   "aliases": [
+    "grid",
+    "grid-3-x-3"
+   ]
   },
   {
    "name": "hash",
@@ -3377,7 +3496,9 @@
     "unlink",
     "unchain"
    ],
-   "aliases": []
+   "aliases": [
+    "unlink"
+   ]
   },
   {
    "name": "link-horizontal",
@@ -3385,7 +3506,9 @@
    "outline": "assets/icons/meld/outline/link-horizontal.svg",
    "filled": "assets/icons/meld/filled/link-horizontal.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "link-2"
+   ]
   },
   {
    "name": "link-horizontal-broken",
@@ -3393,7 +3516,9 @@
    "outline": "assets/icons/meld/outline/link-horizontal-broken.svg",
    "filled": "assets/icons/meld/filled/link-horizontal-broken.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "unlink-2"
+   ]
   },
   {
    "name": "link-horizontal-off",
@@ -3401,7 +3526,9 @@
    "outline": "assets/icons/meld/outline/link-horizontal-off.svg",
    "filled": "assets/icons/meld/filled/link-horizontal-off.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "link-2-off"
+   ]
   },
   {
    "name": "link-interlocked",
@@ -3733,7 +3860,9 @@
     "stationery",
     "artist"
    ],
-   "aliases": []
+   "aliases": [
+    "edit-2"
+   ]
   },
   {
    "name": "pencil-line",
@@ -3836,7 +3965,9 @@
     "…",
     "..."
    ],
-   "aliases": []
+   "aliases": [
+    "form-input"
+   ]
   },
   {
    "name": "redo",
@@ -3951,7 +4082,9 @@
     "stop",
     "anomaly"
    ],
-   "aliases": []
+   "aliases": [
+    "search-alert"
+   ]
   },
   {
    "name": "search-slash",
@@ -4118,7 +4251,9 @@
     "required",
     "mandatory"
    ],
-   "aliases": []
+   "aliases": [
+    "asterisk-square"
+   ]
   },
   {
    "name": "square-bottom-dashed-scissors",
@@ -4132,7 +4267,9 @@
     "stationery",
     "crafts"
    ],
-   "aliases": []
+   "aliases": [
+    "scissors-square-dashed-bottom"
+   ]
   },
   {
    "name": "square-code",
@@ -4145,7 +4282,9 @@
     "html",
     "xml"
    ],
-   "aliases": []
+   "aliases": [
+    "code-square"
+   ]
   },
   {
    "name": "square-dashed-text",
@@ -4157,7 +4296,10 @@
     "search",
     "selection"
    ],
-   "aliases": []
+   "aliases": [
+    "text-select",
+    "text-selection"
+   ]
   },
   {
    "name": "square-pen",
@@ -4173,7 +4315,11 @@
     "stationery",
     "artist"
    ],
-   "aliases": []
+   "aliases": [
+    "edit",
+    "pen-box",
+    "pen-square"
+   ]
   },
   {
    "name": "square-pilcrow",
@@ -4191,7 +4337,9 @@
     "prose",
     "symbol"
    ],
-   "aliases": []
+   "aliases": [
+    "pilcrow-square"
+   ]
   },
   {
    "name": "square-scissors",
@@ -4207,7 +4355,9 @@
     "toolbar",
     "button"
    ],
-   "aliases": []
+   "aliases": [
+    "scissors-square"
+   ]
   },
   {
    "name": "square-stack",
@@ -4530,7 +4680,9 @@
    "tags": [
     "alignment"
    ],
-   "aliases": []
+   "aliases": [
+    "align-center"
+   ]
   },
   {
    "name": "text-align-end",
@@ -4540,7 +4692,9 @@
    "tags": [
     "alignment"
    ],
-   "aliases": []
+   "aliases": [
+    "align-right"
+   ]
   },
   {
    "name": "text-align-justify",
@@ -4553,7 +4707,9 @@
     "menu",
     "list"
    ],
-   "aliases": []
+   "aliases": [
+    "align-justify"
+   ]
   },
   {
    "name": "text-align-justify-center",
@@ -4605,7 +4761,10 @@
     "alignment",
     "list"
    ],
-   "aliases": []
+   "aliases": [
+    "align-left",
+    "text"
+   ]
   },
   {
    "name": "text-cursor",
@@ -4649,7 +4808,9 @@
     "font",
     "size"
    ],
-   "aliases": []
+   "aliases": [
+    "letter-text"
+   ]
   },
   {
    "name": "text-pen",
@@ -4702,7 +4863,9 @@
     "words",
     "break"
    ],
-   "aliases": []
+   "aliases": [
+    "wrap-text"
+   ]
   },
   {
    "name": "underline",
@@ -4853,7 +5016,9 @@
     "git",
     "repository"
    ],
-   "aliases": []
+   "aliases": [
+    "book-marked"
+   ]
   },
   {
    "name": "book-check",
@@ -4937,7 +5102,9 @@
     "unpublished",
     "untold"
    ],
-   "aliases": []
+   "aliases": [
+    "book-template"
+   ]
   },
   {
    "name": "book-down",
@@ -4961,7 +5128,9 @@
    "outline": "assets/icons/meld/outline/book-exclamation-point.svg",
    "filled": "assets/icons/meld/filled/book-exclamation-point.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "book-alert"
+   ]
   },
   {
    "name": "book-key",
@@ -5191,7 +5360,9 @@
     "{",
     "}"
    ],
-   "aliases": []
+   "aliases": [
+    "curly-braces"
+   ]
   },
   {
    "name": "brackets",
@@ -5247,7 +5418,9 @@
     "code",
     "coding"
    ],
-   "aliases": []
+   "aliases": [
+    "gantt-chart"
+   ]
   },
   {
    "name": "circle-dashed",
@@ -5382,7 +5555,9 @@
     "sync",
     "network"
    ],
-   "aliases": []
+   "aliases": [
+    "cloud-alert"
+   ]
   },
   {
    "name": "code-xml",
@@ -5390,7 +5565,9 @@
    "outline": "assets/icons/meld/outline/code-xml.svg",
    "filled": "assets/icons/meld/filled/code-xml.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "code-2"
+   ]
   },
   {
    "name": "combine",
@@ -5662,7 +5839,9 @@
    "outline": "assets/icons/meld/outline/file-braces.svg",
    "filled": "assets/icons/meld/filled/file-braces.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-json"
+   ]
   },
   {
    "name": "file-braces-corner",
@@ -5670,7 +5849,9 @@
    "outline": "assets/icons/meld/outline/file-braces-corner.svg",
    "filled": "assets/icons/meld/filled/file-braces-corner.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-json-2"
+   ]
   },
   {
    "name": "file-code",
@@ -5694,7 +5875,9 @@
    "outline": "assets/icons/meld/outline/file-code-corner.svg",
    "filled": "assets/icons/meld/filled/file-code-corner.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-code-2"
+   ]
   },
   {
    "name": "file-database",
@@ -5939,7 +6122,9 @@
     "stop",
     "station"
    ],
-   "aliases": []
+   "aliases": [
+    "git-commit"
+   ]
   },
   {
    "name": "git-commit-vertical",
@@ -6259,7 +6444,10 @@
    "tags": [
     "tab"
    ],
-   "aliases": []
+   "aliases": [
+    "indent-decrease",
+    "outdent"
+   ]
   },
   {
    "name": "list-indent-increase",
@@ -6269,7 +6457,10 @@
    "tags": [
     "tab"
    ],
-   "aliases": []
+   "aliases": [
+    "indent",
+    "indent-increase"
+   ]
   },
   {
    "name": "merge",
@@ -6773,7 +6964,10 @@
     "toolbar",
     "button"
    ],
-   "aliases": []
+   "aliases": [
+    "gantt-chart-square",
+    "square-gantt-chart"
+   ]
   },
   {
    "name": "square-dashed-bottom",
@@ -6811,7 +7005,9 @@
     "modified",
     "."
    ],
-   "aliases": []
+   "aliases": [
+    "dot-square"
+   ]
   },
   {
    "name": "square-plus-corner",
@@ -6852,7 +7048,9 @@
     "or",
     "/"
    ],
-   "aliases": []
+   "aliases": [
+    "slash-square"
+   ]
   },
   {
    "name": "square-terminal",
@@ -6866,7 +7064,9 @@
     "prompt",
     "shell"
    ],
-   "aliases": []
+   "aliases": [
+    "terminal-square"
+   ]
   },
   {
    "name": "squircle-dashed",
@@ -7027,7 +7227,9 @@
     "coordinates",
     "model"
    ],
-   "aliases": []
+   "aliases": [
+    "axis-3-d"
+   ]
   },
   {
    "name": "blend",
@@ -7122,7 +7324,10 @@
    "tags": [
     "alignment"
    ],
-   "aliases": []
+   "aliases": [
+    "flip-horizontal-2",
+    "triangles-centerline-dashed-horizontal"
+   ]
   },
   {
    "name": "carets-to-axis-dashed-vertical",
@@ -7132,7 +7337,10 @@
    "tags": [
     "alignment"
    ],
-   "aliases": []
+   "aliases": [
+    "flip-vertical-2",
+    "triangles-centerline-dashed-vertical"
+   ]
   },
   {
    "name": "circle-speed-lines",
@@ -7296,7 +7504,9 @@
     "3d",
     "axis"
    ],
-   "aliases": []
+   "aliases": [
+    "file-axis-3-d"
+   ]
   },
   {
    "name": "file-box",
@@ -7417,7 +7627,9 @@
     "diagram",
     "overlay"
    ],
-   "aliases": []
+   "aliases": [
+    "grid-3-x-3-off"
+   ]
   },
   {
    "name": "handle-bottom-right",
@@ -7513,7 +7725,9 @@
     "copies",
     "copy"
    ],
-   "aliases": []
+   "aliases": [
+    "layers-3"
+   ]
   },
   {
    "name": "layers-2",
@@ -7850,7 +8064,9 @@
     "transform",
     "translate"
    ],
-   "aliases": []
+   "aliases": [
+    "move-3-d"
+   ]
   },
   {
    "name": "opacity",
@@ -7908,7 +8124,9 @@
    "outline": "assets/icons/meld/outline/paintbrush-vertical.svg",
    "filled": "assets/icons/meld/filled/paintbrush-vertical.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "paintbrush-2"
+   ]
   },
   {
    "name": "palette",
@@ -7933,7 +8151,9 @@
    "outline": "assets/icons/meld/outline/pen-line.svg",
    "filled": "assets/icons/meld/filled/pen-line.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "edit-3"
+   ]
   },
   {
    "name": "pen-off",
@@ -8000,7 +8220,9 @@
     "orbit",
     "axis"
    ],
-   "aliases": []
+   "aliases": [
+    "rotate-3-d"
+   ]
   },
   {
    "name": "rows-2-plus-bottom",
@@ -8037,7 +8259,9 @@
     "size",
     "axis"
    ],
-   "aliases": []
+   "aliases": [
+    "scale-3-d"
+   ]
   },
   {
    "name": "scaling",
@@ -8162,7 +8386,10 @@
     "alignment",
     "centerline"
    ],
-   "aliases": []
+   "aliases": [
+    "flip-vertical",
+    "square-centerline-dashed-vertical"
+   ]
   },
   {
    "name": "square-axis-dashed-vertical",
@@ -8173,7 +8400,10 @@
     "alignment",
     "centerline"
    ],
-   "aliases": []
+   "aliases": [
+    "flip-horizontal",
+    "square-centerline-dashed-horizontal"
+   ]
   },
   {
    "name": "square-axis-horizontal",
@@ -8186,7 +8416,10 @@
     "split",
     "divide"
    ],
-   "aliases": []
+   "aliases": [
+    "split-square-vertical",
+    "square-split-vertical"
+   ]
   },
   {
    "name": "square-axis-vertical",
@@ -8199,7 +8432,10 @@
     "split",
     "divide"
    ],
-   "aliases": []
+   "aliases": [
+    "split-square-horizontal",
+    "square-split-horizontal"
+   ]
   },
   {
    "name": "square-dashed",
@@ -8219,7 +8455,9 @@
     "of",
     "interest"
    ],
-   "aliases": []
+   "aliases": [
+    "box-select"
+   ]
   },
   {
    "name": "square-dashed-plus",
@@ -8708,7 +8946,9 @@
     "grade",
     "rating"
    ],
-   "aliases": []
+   "aliases": [
+    "copyright"
+   ]
   },
   {
    "name": "circle-letter-d",
@@ -8937,7 +9177,10 @@
     "probability",
     "math"
    ],
-   "aliases": []
+   "aliases": [
+    "circle-parking",
+    "parking-circle"
+   ]
   },
   {
    "name": "circle-letter-p-off",
@@ -8948,7 +9191,10 @@
     "no",
     "parking"
    ],
-   "aliases": []
+   "aliases": [
+    "circle-parking-off",
+    "parking-circle-off"
+   ]
   },
   {
    "name": "circle-letter-q",
@@ -9281,7 +9527,9 @@
     "bus",
     "transit"
    ],
-   "aliases": []
+   "aliases": [
+    "bold"
+   ]
   },
   {
    "name": "letter-c",
@@ -9387,7 +9635,9 @@
     "height",
     "measurement"
    ],
-   "aliases": []
+   "aliases": [
+    "heading"
+   ]
   },
   {
    "name": "letter-i",
@@ -9828,7 +10078,9 @@
     "automation",
     "math"
    ],
-   "aliases": []
+   "aliases": [
+    "function-square"
+   ]
   },
   {
    "name": "square-letter-a",
@@ -10059,7 +10311,10 @@
     "medium",
     "size"
    ],
-   "aliases": []
+   "aliases": [
+    "m-square",
+    "square-m"
+   ]
   },
   {
    "name": "square-letter-n",
@@ -10122,7 +10377,10 @@
     "probability",
     "math"
    ],
-   "aliases": []
+   "aliases": [
+    "parking-square",
+    "square-parking"
+   ]
   },
   {
    "name": "square-letter-p-off",
@@ -10133,7 +10391,10 @@
     "no",
     "parking"
    ],
-   "aliases": []
+   "aliases": [
+    "parking-square-off",
+    "square-parking-off"
+   ]
   },
   {
    "name": "square-letter-q",
@@ -10335,7 +10596,9 @@
     "geometry",
     "formula"
    ],
-   "aliases": []
+   "aliases": [
+    "pi-square"
+   ]
   },
   {
    "name": "square-sigma",
@@ -10350,7 +10613,9 @@
     "enumeration",
     "enumerate"
    ],
-   "aliases": []
+   "aliases": [
+    "sigma-square"
+   ]
   },
   {
    "name": "type",
@@ -10771,7 +11036,9 @@
     "rectangles",
     "chevron"
    ],
-   "aliases": []
+   "aliases": [
+    "between-horizonal-end"
+   ]
   },
   {
    "name": "between-horizontal-start",
@@ -10801,7 +11068,9 @@
     "rectangles",
     "chevron"
    ],
-   "aliases": []
+   "aliases": [
+    "between-horizonal-start"
+   ]
   },
   {
    "name": "between-vertical-end",
@@ -10931,7 +11200,9 @@
     "pagination",
     "pages"
    ],
-   "aliases": []
+   "aliases": [
+    "columns"
+   ]
   },
   {
    "name": "columns-3",
@@ -10963,7 +11234,9 @@
     "pagination",
     "pages"
    ],
-   "aliases": []
+   "aliases": [
+    "panels-left-right"
+   ]
   },
   {
    "name": "columns-3-cog",
@@ -10979,7 +11252,10 @@
     "panel",
     "layout"
    ],
-   "aliases": []
+   "aliases": [
+    "columns-settings",
+    "table-config"
+   ]
   },
   {
    "name": "columns-4",
@@ -11079,7 +11355,9 @@
     "3",
     "dots"
    ],
-   "aliases": []
+   "aliases": [
+    "more-horizontal"
+   ]
   },
   {
    "name": "ellipsis-vertical",
@@ -11105,7 +11383,9 @@
     "3",
     "dots"
    ],
-   "aliases": []
+   "aliases": [
+    "more-vertical"
+   ]
   },
   {
    "name": "fullscreen",
@@ -11131,7 +11411,9 @@
     "filter",
     "hopper"
    ],
-   "aliases": []
+   "aliases": [
+    "filter"
+   ]
   },
   {
    "name": "funnel-plus",
@@ -11147,7 +11429,9 @@
    "outline": "assets/icons/meld/outline/funnel-x.svg",
    "filled": "assets/icons/meld/filled/funnel-x.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "filter-x"
+   ]
   },
   {
    "name": "gallery-horizontal",
@@ -11471,7 +11755,9 @@
     "layout",
     "bleed"
    ],
-   "aliases": []
+   "aliases": [
+    "panel-bottom-inactive"
+   ]
   },
   {
    "name": "panel-bottom-open",
@@ -11495,7 +11781,9 @@
     "primary",
     "drawer"
    ],
-   "aliases": []
+   "aliases": [
+    "sidebar"
+   ]
   },
   {
    "name": "panel-left-close",
@@ -11507,7 +11795,9 @@
     "chevron",
     "<"
    ],
-   "aliases": []
+   "aliases": [
+    "sidebar-close"
+   ]
   },
   {
    "name": "panel-left-dashed",
@@ -11524,7 +11814,9 @@
     "layout",
     "bleed"
    ],
-   "aliases": []
+   "aliases": [
+    "panel-left-inactive"
+   ]
   },
   {
    "name": "panel-left-open",
@@ -11538,7 +11830,9 @@
     "right",
     ">"
    ],
-   "aliases": []
+   "aliases": [
+    "sidebar-open"
+   ]
   },
   {
    "name": "panel-left-right-dashed",
@@ -11596,7 +11890,9 @@
     "layout",
     "bleed"
    ],
-   "aliases": []
+   "aliases": [
+    "panel-right-inactive"
+   ]
   },
   {
    "name": "panel-right-open",
@@ -11673,7 +11969,9 @@
     "layout",
     "bleed"
    ],
-   "aliases": []
+   "aliases": [
+    "panel-top-inactive"
+   ]
   },
   {
    "name": "panel-top-open",
@@ -11730,7 +12028,9 @@
     "projects",
     "overview"
    ],
-   "aliases": []
+   "aliases": [
+    "layout"
+   ]
   },
   {
    "name": "proportions",
@@ -11812,7 +12112,9 @@
     "even",
     "drawer"
    ],
-   "aliases": []
+   "aliases": [
+    "rows"
+   ]
   },
   {
    "name": "rows-3",
@@ -11836,7 +12138,9 @@
     "even",
     "drawers"
    ],
-   "aliases": []
+   "aliases": [
+    "panels-top-bottom"
+   ]
   },
   {
    "name": "rows-4",
@@ -11905,7 +12209,9 @@
     "bar",
     "panel"
    ],
-   "aliases": []
+   "aliases": [
+    "menu-square"
+   ]
   },
   {
    "name": "square-padding",
@@ -12016,7 +12322,9 @@
     "reminder",
     "wake-up"
    ],
-   "aliases": []
+   "aliases": [
+    "alarm-check"
+   ]
   },
   {
    "name": "alarm-clock-minus",
@@ -12027,7 +12335,9 @@
     "reminder",
     "unschedule"
    ],
-   "aliases": []
+   "aliases": [
+    "alarm-minus"
+   ]
   },
   {
    "name": "alarm-clock-off",
@@ -12048,7 +12358,9 @@
    "outline": "assets/icons/meld/outline/alarm-clock-plus.svg",
    "filled": "assets/icons/meld/filled/alarm-clock-plus.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "alarm-plus"
+   ]
   },
   {
    "name": "antenna",
@@ -12105,7 +12417,9 @@
    "outline": "assets/icons/meld/outline/battery-exclamation-point.svg",
    "filled": "assets/icons/meld/filled/battery-exclamation-point.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "battery-warning"
+   ]
   },
   {
    "name": "battery-full",
@@ -12320,7 +12634,9 @@
     "keyboard",
     "troubleshoot"
    ],
-   "aliases": []
+   "aliases": [
+    "power-circle"
+   ]
   },
   {
    "name": "computer",
@@ -12710,7 +13026,9 @@
    "outline": "assets/icons/meld/outline/laptop-minimal.svg",
    "filled": "assets/icons/meld/filled/laptop-minimal.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "laptop-2"
+   ]
   },
   {
    "name": "memory-stick",
@@ -12785,7 +13103,9 @@
     "karaoke",
     "singing"
    ],
-   "aliases": []
+   "aliases": [
+    "mic-2"
+   ]
   },
   {
    "name": "microchip",
@@ -13017,7 +13337,9 @@
     "battery",
     "connect"
    ],
-   "aliases": []
+   "aliases": [
+    "plug-zap-2"
+   ]
   },
   {
    "name": "power",
@@ -13284,7 +13606,9 @@
     "keyboard",
     "troubleshoot"
    ],
-   "aliases": []
+   "aliases": [
+    "power-square"
+   ]
   },
   {
    "name": "tablet",
@@ -13371,7 +13695,9 @@
     "cinema",
     "catchup"
    ],
-   "aliases": []
+   "aliases": [
+    "tv-2"
+   ]
   },
   {
    "name": "tv-minimal-play",
@@ -13572,7 +13898,9 @@
     "safety",
     "issue"
    ],
-   "aliases": []
+   "aliases": [
+    "badge-alert"
+   ]
   },
   {
    "name": "ban",
@@ -13740,7 +14068,9 @@
     "skyscraper",
     "city"
    ],
-   "aliases": []
+   "aliases": [
+    "building-2"
+   ]
   },
   {
    "name": "building-complex-plus",
@@ -13765,7 +14095,9 @@
    "outline": "assets/icons/meld/outline/circle-user.svg",
    "filled": "assets/icons/meld/filled/circle-user.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "user-circle"
+   ]
   },
   {
    "name": "circle-user-round",
@@ -13773,7 +14105,9 @@
    "outline": "assets/icons/meld/outline/circle-user-round.svg",
    "filled": "assets/icons/meld/filled/circle-user-round.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "user-circle-2"
+   ]
   },
   {
    "name": "cog",
@@ -13811,7 +14145,9 @@
    "outline": "assets/icons/meld/outline/contact-round.svg",
    "filled": "assets/icons/meld/filled/contact-round.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "contact-2"
+   ]
   },
   {
    "name": "cookie",
@@ -13912,7 +14248,9 @@
     "identity",
     "security"
    ],
-   "aliases": []
+   "aliases": [
+    "fingerprint"
+   ]
   },
   {
    "name": "flag",
@@ -14310,7 +14648,9 @@
     "disabled",
     "inactive"
    ],
-   "aliases": []
+   "aliases": [
+    "shield-alert"
+   ]
   },
   {
    "name": "shield-half",
@@ -14459,7 +14799,9 @@
     "uncertified",
     "inactive"
    ],
-   "aliases": []
+   "aliases": [
+    "shield-question"
+   ]
   },
   {
    "name": "shield-user",
@@ -14520,7 +14862,9 @@
     "eliminated",
     "exterminated"
    ],
-   "aliases": []
+   "aliases": [
+    "shield-close"
+   ]
   },
   {
    "name": "sliders-horizontal",
@@ -14543,7 +14887,9 @@
     "settings",
     "controls"
    ],
-   "aliases": []
+   "aliases": [
+    "sliders"
+   ]
   },
   {
    "name": "smartphone-user-round",
@@ -14611,7 +14957,9 @@
    "outline": "assets/icons/meld/outline/square-user.svg",
    "filled": "assets/icons/meld/filled/square-user.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "user-square"
+   ]
   },
   {
    "name": "square-user-round",
@@ -14619,7 +14967,9 @@
    "outline": "assets/icons/meld/outline/square-user-round.svg",
    "filled": "assets/icons/meld/filled/square-user-round.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "user-square-2"
+   ]
   },
   {
    "name": "tag",
@@ -14782,7 +15132,9 @@
    "outline": "assets/icons/meld/outline/user-round.svg",
    "filled": "assets/icons/meld/filled/user-round.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "user-2"
+   ]
   },
   {
    "name": "user-round-check",
@@ -14793,7 +15145,9 @@
     "followed",
     "subscribed"
    ],
-   "aliases": []
+   "aliases": [
+    "user-check-2"
+   ]
   },
   {
    "name": "user-round-cog",
@@ -14801,7 +15155,9 @@
    "outline": "assets/icons/meld/outline/user-round-cog.svg",
    "filled": "assets/icons/meld/filled/user-round-cog.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "user-cog-2"
+   ]
   },
   {
    "name": "user-round-exclamation-point",
@@ -14820,7 +15176,9 @@
     "unfollow",
     "unsubscribe"
    ],
-   "aliases": []
+   "aliases": [
+    "user-minus-2"
+   ]
   },
   {
    "name": "user-round-pen",
@@ -14841,7 +15199,9 @@
     "invite",
     "invitation"
    ],
-   "aliases": []
+   "aliases": [
+    "user-plus-2"
+   ]
   },
   {
    "name": "user-round-question-mark",
@@ -14895,7 +15255,9 @@
     "unfollow",
     "unsubscribe"
    ],
-   "aliases": []
+   "aliases": [
+    "user-x-2"
+   ]
   },
   {
    "name": "user-star",
@@ -14934,7 +15296,9 @@
    "outline": "assets/icons/meld/outline/users-round.svg",
    "filled": "assets/icons/meld/filled/users-round.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "users-2"
+   ]
   },
   {
    "name": "venetian-mask",
@@ -14991,7 +15355,9 @@
    "outline": "assets/icons/meld/outline/wallet-minimal.svg",
    "filled": "assets/icons/meld/filled/wallet-minimal.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "wallet-2"
+   ]
   },
   {
    "name": "wrench",
@@ -15055,7 +15421,9 @@
    "tags": [
     "unarchive"
    ],
-   "aliases": []
+   "aliases": [
+    "archive-restore"
+   ]
   },
   {
    "name": "archive-x",
@@ -15184,7 +15552,9 @@
     "prize",
     "winner"
    ],
-   "aliases": []
+   "aliases": [
+    "file-badge-2"
+   ]
   },
   {
    "name": "file-check",
@@ -15200,7 +15570,9 @@
    "outline": "assets/icons/meld/outline/file-check-corner.svg",
    "filled": "assets/icons/meld/filled/file-check-corner.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-check-2"
+   ]
   },
   {
    "name": "file-cog",
@@ -15210,7 +15582,9 @@
    "tags": [
     "executable"
    ],
-   "aliases": []
+   "aliases": [
+    "file-cog-2"
+   ]
   },
   {
    "name": "file-down",
@@ -15258,7 +15632,9 @@
    "outline": "assets/icons/meld/outline/file-minus-corner.svg",
    "filled": "assets/icons/meld/filled/file-minus-corner.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-minus-2"
+   ]
   },
   {
    "name": "file-output",
@@ -15276,7 +15652,9 @@
    "tags": [
     "signature"
    ],
-   "aliases": []
+   "aliases": [
+    "file-edit"
+   ]
   },
   {
    "name": "file-pen-line",
@@ -15284,7 +15662,9 @@
    "outline": "assets/icons/meld/outline/file-pen-line.svg",
    "filled": "assets/icons/meld/filled/file-pen-line.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-signature"
+   ]
   },
   {
    "name": "file-play",
@@ -15296,7 +15676,9 @@
     "video",
     "film"
    ],
-   "aliases": []
+   "aliases": [
+    "file-video"
+   ]
   },
   {
    "name": "file-plus",
@@ -15312,7 +15694,9 @@
    "outline": "assets/icons/meld/outline/file-plus-corner.svg",
    "filled": "assets/icons/meld/filled/file-plus-corner.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-plus-2"
+   ]
   },
   {
    "name": "file-question-mark",
@@ -15328,7 +15712,9 @@
     "not",
     "found"
    ],
-   "aliases": []
+   "aliases": [
+    "file-question"
+   ]
   },
   {
    "name": "file-scan",
@@ -15358,7 +15744,9 @@
    "outline": "assets/icons/meld/outline/file-search-corner.svg",
    "filled": "assets/icons/meld/filled/file-search-corner.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-search-2"
+   ]
   },
   {
    "name": "file-spreadsheet",
@@ -15422,7 +15810,9 @@
    "outline": "assets/icons/meld/outline/file-x-corner.svg",
    "filled": "assets/icons/meld/filled/file-x-corner.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-x-2"
+   ]
   },
   {
    "name": "files",
@@ -15505,7 +15895,9 @@
    "tags": [
     "control"
    ],
-   "aliases": []
+   "aliases": [
+    "folder-cog-2"
+   ]
   },
   {
    "name": "folder-down",
@@ -15575,7 +15967,9 @@
    "outline": "assets/icons/meld/outline/folder-pen.svg",
    "filled": "assets/icons/meld/filled/folder-pen.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "folder-edit"
+   ]
   },
   {
    "name": "folder-plus",
@@ -16005,7 +16399,9 @@
     "discard",
     "rubbish"
    ],
-   "aliases": []
+   "aliases": [
+    "trash-2"
+   ]
   },
   {
    "name": "trash-off",
@@ -17108,7 +17504,9 @@
     "course",
     "meal"
    ],
-   "aliases": []
+   "aliases": [
+    "ice-cream-2"
+   ]
   },
   {
    "name": "ice-cream-cone",
@@ -17119,7 +17517,9 @@
     "gelato",
     "food"
    ],
-   "aliases": []
+   "aliases": [
+    "ice-cream"
+   ]
   },
   {
    "name": "leafy-green",
@@ -17405,7 +17805,9 @@
     "dinner",
     "supper"
    ],
-   "aliases": []
+   "aliases": [
+    "fork-knife"
+   ]
   },
   {
    "name": "utensils-crossed",
@@ -17413,7 +17815,9 @@
    "outline": "assets/icons/meld/outline/utensils-crossed.svg",
    "filled": "assets/icons/meld/filled/utensils-crossed.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "fork-knife-crossed"
+   ]
   },
   {
    "name": "vegan",
@@ -17635,7 +18039,9 @@
     "dialogue",
     "accessibility"
    ],
-   "aliases": []
+   "aliases": [
+    "subtitles"
+   ]
   },
   {
    "name": "cinema",
@@ -17695,7 +18101,9 @@
     "music",
     "audio"
    ],
-   "aliases": []
+   "aliases": [
+    "pause-circle"
+   ]
   },
   {
    "name": "circle-play",
@@ -17705,7 +18113,9 @@
    "tags": [
     "music"
    ],
-   "aliases": []
+   "aliases": [
+    "play-circle"
+   ]
   },
   {
    "name": "circle-stop",
@@ -17716,7 +18126,9 @@
     "media",
     "music"
    ],
-   "aliases": []
+   "aliases": [
+    "stop-circle"
+   ]
   },
   {
    "name": "clapperboard",
@@ -17908,7 +18320,9 @@
     "note",
     "quaver"
    ],
-   "aliases": []
+   "aliases": [
+    "music-2"
+   ]
   },
   {
    "name": "eighth-notes",
@@ -17922,7 +18336,9 @@
     "notes",
     "quavers"
    ],
-   "aliases": []
+   "aliases": [
+    "music"
+   ]
   },
   {
    "name": "fast-forward",
@@ -17942,7 +18358,10 @@
    "tags": [
     "headphones"
    ],
-   "aliases": []
+   "aliases": [
+    "file-audio",
+    "file-audio-2"
+   ]
   },
   {
    "name": "file-music",
@@ -17977,7 +18396,9 @@
     "music",
     "volume"
    ],
-   "aliases": []
+   "aliases": [
+    "file-volume-2"
+   ]
   },
   {
    "name": "file-video-camera",
@@ -17987,7 +18408,9 @@
    "tags": [
     "video"
    ],
-   "aliases": []
+   "aliases": [
+    "file-video-2"
+   ]
   },
   {
    "name": "file-volume",
@@ -18048,7 +18471,9 @@
     "quarter",
     "note"
    ],
-   "aliases": []
+   "aliases": [
+    "music-3"
+   ]
   },
   {
    "name": "headphone-off",
@@ -18388,7 +18813,9 @@
     "music",
     "audio"
    ],
-   "aliases": []
+   "aliases": [
+    "pause-octagon"
+   ]
   },
   {
    "name": "pause",
@@ -18553,7 +18980,9 @@
     "notes",
     "semiquavers"
    ],
-   "aliases": []
+   "aliases": [
+    "music-4"
+   ]
   },
   {
    "name": "skip-back",
@@ -18590,7 +19019,9 @@
     "filter",
     "night"
    ],
-   "aliases": []
+   "aliases": [
+    "stars"
+   ]
   },
   {
    "name": "speaker",
@@ -18631,7 +19062,9 @@
     "audio",
     "video"
    ],
-   "aliases": []
+   "aliases": [
+    "play-square"
+   ]
   },
   {
    "name": "square-stop",
@@ -19159,7 +19592,9 @@
    "tags": [
     "wrong"
    ],
-   "aliases": []
+   "aliases": [
+    "clock-alert"
+   ]
   },
   {
    "name": "clock-fading",
@@ -19375,7 +19810,9 @@
     "guarantee",
     "warranty"
    ],
-   "aliases": []
+   "aliases": [
+    "verified"
+   ]
   },
   {
    "name": "badge-minus",
@@ -19475,7 +19912,9 @@
     "unverified",
     "sticker"
    ],
-   "aliases": []
+   "aliases": [
+    "percent-circle"
+   ]
   },
   {
    "name": "diamond-percent",
@@ -19487,7 +19926,9 @@
     "unverified",
     "sticker"
    ],
-   "aliases": []
+   "aliases": [
+    "percent-diamond"
+   ]
   },
   {
    "name": "hand-fist",
@@ -19799,7 +20240,9 @@
     "unverified",
     "sticker"
    ],
-   "aliases": []
+   "aliases": [
+    "percent-square"
+   ]
   },
   {
    "name": "star",
@@ -20375,7 +20818,9 @@
     "measure",
     "level"
    ],
-   "aliases": []
+   "aliases": [
+    "gauge-circle"
+   ]
   },
   {
    "name": "drone",
@@ -20690,7 +21135,9 @@
     "biking",
     "rider"
    ],
-   "aliases": []
+   "aliases": [
+    "bike"
+   ]
   },
   {
    "name": "plane",
@@ -21046,7 +21493,9 @@
     "line",
     "tourism"
    ],
-   "aliases": []
+   "aliases": [
+    "train"
+   ]
   },
   {
    "name": "truck",
@@ -21958,7 +22407,9 @@
     "talk",
     "transmission"
    ],
-   "aliases": []
+   "aliases": [
+    "podcast"
+   ]
   },
   {
    "name": "monitor-activity",
@@ -23111,7 +23562,9 @@
     "median",
     "normal"
    ],
-   "aliases": []
+   "aliases": [
+    "circle-slashed"
+   ]
   },
   {
    "name": "circle-small",
@@ -23831,7 +24284,9 @@
    "outline": "assets/icons/meld/outline/message-circle-question-mark.svg",
    "filled": "assets/icons/meld/filled/message-circle-question-mark.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "message-circle-question"
+   ]
   },
   {
    "name": "message-circle-reply",
@@ -24037,7 +24492,9 @@
    "outline": "assets/icons/meld/outline/send-horizontal.svg",
    "filled": "assets/icons/meld/filled/send-horizontal.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "send-horizonal"
+   ]
   },
   {
    "name": "switch-camera",
@@ -24119,7 +24576,9 @@
    "outline": "assets/icons/meld/outline/chart-area.svg",
    "filled": "assets/icons/meld/filled/chart-area.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "area-chart"
+   ]
   },
   {
    "name": "chart-bar",
@@ -24130,7 +24589,9 @@
     "categorical",
     "comparison"
    ],
-   "aliases": []
+   "aliases": [
+    "bar-chart-horizontal"
+   ]
   },
   {
    "name": "chart-bar-big",
@@ -24138,7 +24599,9 @@
    "outline": "assets/icons/meld/outline/chart-bar-big.svg",
    "filled": "assets/icons/meld/filled/chart-bar-big.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "bar-chart-horizontal-big"
+   ]
   },
   {
    "name": "chart-bar-decreasing",
@@ -24214,7 +24677,9 @@
     "hedge",
     "fund"
    ],
-   "aliases": []
+   "aliases": [
+    "candlestick-chart"
+   ]
   },
   {
    "name": "chart-column",
@@ -24225,7 +24690,9 @@
     "categorical",
     "comparison"
    ],
-   "aliases": []
+   "aliases": [
+    "bar-chart-3"
+   ]
   },
   {
    "name": "chart-column-big",
@@ -24233,7 +24700,9 @@
    "outline": "assets/icons/meld/outline/chart-column-big.svg",
    "filled": "assets/icons/meld/filled/chart-column-big.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "bar-chart-big"
+   ]
   },
   {
    "name": "chart-column-decreasing",
@@ -24255,7 +24724,9 @@
     "trending",
     "up"
    ],
-   "aliases": []
+   "aliases": [
+    "bar-chart-4"
+   ]
   },
   {
    "name": "chart-column-stacked",
@@ -24297,7 +24768,9 @@
    "outline": "assets/icons/meld/outline/chart-line.svg",
    "filled": "assets/icons/meld/filled/chart-line.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "line-chart"
+   ]
   },
   {
    "name": "chart-network",
@@ -24316,7 +24789,9 @@
    "outline": "assets/icons/meld/outline/chart-no-axes-column.svg",
    "filled": "assets/icons/meld/filled/chart-no-axes-column.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "bar-chart-2"
+   ]
   },
   {
    "name": "chart-no-axes-column-decreasing",
@@ -24338,7 +24813,9 @@
     "trending",
     "up"
    ],
-   "aliases": []
+   "aliases": [
+    "bar-chart"
+   ]
   },
   {
    "name": "chart-no-axes-combined",
@@ -24357,7 +24834,9 @@
    "outline": "assets/icons/meld/outline/chart-pie.svg",
    "filled": "assets/icons/meld/filled/chart-pie.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "pie-chart"
+   ]
   },
   {
    "name": "chart-quadrant",
@@ -24407,7 +24886,9 @@
    "outline": "assets/icons/meld/outline/chart-scatter.svg",
    "filled": "assets/icons/meld/filled/chart-scatter.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "scatter-chart"
+   ]
   },
   {
    "name": "chart-spline",
@@ -24459,7 +24940,9 @@
    "outline": "assets/icons/meld/outline/file-chart-column.svg",
    "filled": "assets/icons/meld/filled/file-chart-column.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-bar-chart-2"
+   ]
   },
   {
    "name": "file-chart-column-increasing",
@@ -24470,7 +24953,9 @@
     "trending",
     "up"
    ],
-   "aliases": []
+   "aliases": [
+    "file-bar-chart"
+   ]
   },
   {
    "name": "file-chart-line",
@@ -24478,7 +24963,9 @@
    "outline": "assets/icons/meld/outline/file-chart-line.svg",
    "filled": "assets/icons/meld/filled/file-chart-line.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-line-chart"
+   ]
   },
   {
    "name": "file-chart-pie",
@@ -24486,7 +24973,9 @@
    "outline": "assets/icons/meld/outline/file-chart-pie.svg",
    "filled": "assets/icons/meld/filled/file-chart-pie.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-pie-chart"
+   ]
   },
   {
    "name": "folder-kanban",
@@ -24609,7 +25098,9 @@
     "code",
     "coding"
    ],
-   "aliases": []
+   "aliases": [
+    "kanban-square-dashed"
+   ]
   },
   {
    "name": "square-kanban",
@@ -24634,7 +25125,9 @@
     "toolbar",
     "button"
    ],
-   "aliases": []
+   "aliases": [
+    "kanban-square"
+   ]
   },
   {
    "name": "square-kanban-plus",
@@ -25403,7 +25896,9 @@
     "https",
     "website"
    ],
-   "aliases": []
+   "aliases": [
+    "globe-2"
+   ]
   },
   {
    "name": "ferris-wheel",
@@ -25607,7 +26102,9 @@
    "outline": "assets/icons/meld/outline/map-pin-pen.svg",
    "filled": "assets/icons/meld/filled/map-pin-pen.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "location-edit"
+   ]
   },
   {
    "name": "map-pin-plus",
@@ -25698,7 +26195,9 @@
    "outline": "assets/icons/meld/outline/navigation-vertical.svg",
    "filled": "assets/icons/meld/filled/navigation-vertical.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "navigation-2"
+   ]
   },
   {
    "name": "navigation-vertical-off",
@@ -25706,7 +26205,9 @@
    "outline": "assets/icons/meld/outline/navigation-vertical-off.svg",
    "filled": "assets/icons/meld/filled/navigation-vertical-off.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "navigation-2-off"
+   ]
   },
   {
    "name": "pin",
@@ -26358,7 +26859,9 @@
     "synthesiser",
     "music"
    ],
-   "aliases": []
+   "aliases": [
+    "activity-square"
+   ]
   },
   {
    "name": "tablets",
@@ -26950,7 +27453,9 @@
     "swimming",
     "frequency"
    ],
-   "aliases": []
+   "aliases": [
+    "waves"
+   ]
   },
   {
    "name": "waves-vertical",
@@ -27058,7 +27563,9 @@
     "÷",
     "/"
    ],
-   "aliases": []
+   "aliases": [
+    "divide-circle"
+   ]
   },
   {
    "name": "circle-equal",
@@ -27087,7 +27594,9 @@
     "minimum",
     "downgrade"
    ],
-   "aliases": []
+   "aliases": [
+    "minus-circle"
+   ]
   },
   {
    "name": "circle-plus",
@@ -27111,7 +27620,9 @@
     "code",
     "coding"
    ],
-   "aliases": []
+   "aliases": [
+    "plus-circle"
+   ]
   },
   {
    "name": "circle-x",
@@ -27127,7 +27638,9 @@
     "multiply",
     "multiplication"
    ],
-   "aliases": []
+   "aliases": [
+    "x-circle"
+   ]
   },
   {
    "name": "divide",
@@ -27298,7 +27811,9 @@
     "÷",
     "/"
    ],
-   "aliases": []
+   "aliases": [
+    "divide-square"
+   ]
   },
   {
    "name": "square-equal",
@@ -27309,7 +27824,9 @@
     "calculate",
     "="
    ],
-   "aliases": []
+   "aliases": [
+    "equal-square"
+   ]
   },
   {
    "name": "square-minus",
@@ -27338,7 +27855,9 @@
     "minimum",
     "downgrade"
    ],
-   "aliases": []
+   "aliases": [
+    "minus-square"
+   ]
   },
   {
    "name": "square-plus",
@@ -27360,7 +27879,9 @@
     "code",
     "coding"
    ],
-   "aliases": []
+   "aliases": [
+    "plus-square"
+   ]
   },
   {
    "name": "square-x",
@@ -27671,7 +28192,9 @@
    "outline": "assets/icons/meld/outline/file-key.svg",
    "filled": "assets/icons/meld/filled/file-key.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-key-2"
+   ]
   },
   {
    "name": "file-lock",
@@ -27679,7 +28202,9 @@
    "outline": "assets/icons/meld/outline/file-lock.svg",
    "filled": "assets/icons/meld/filled/file-lock.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "file-lock-2"
+   ]
   },
   {
    "name": "folder-key",
@@ -27785,7 +28310,9 @@
    "outline": "assets/icons/meld/outline/lock-keyhole-open.svg",
    "filled": "assets/icons/meld/filled/lock-keyhole-open.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "unlock-keyhole"
+   ]
   },
   {
    "name": "lock-open",
@@ -27793,7 +28320,9 @@
    "outline": "assets/icons/meld/outline/lock-open.svg",
    "filled": "assets/icons/meld/filled/lock-open.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "unlock"
+   ]
   },
   {
    "name": "message-square-lock",
@@ -28182,7 +28711,9 @@
     "architecture",
     "homepage"
    ],
-   "aliases": []
+   "aliases": [
+    "home"
+   ]
   },
   {
    "name": "house-arrow-left",
@@ -28512,7 +29043,9 @@
     "academy",
     "institute"
    ],
-   "aliases": []
+   "aliases": [
+    "school-2"
+   ]
   },
   {
    "name": "utility-pole",
@@ -28620,7 +29153,9 @@
    "outline": "assets/icons/meld/outline/circle-check.svg",
    "filled": "assets/icons/meld/filled/circle-check.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "check-circle-2"
+   ]
   },
   {
    "name": "circle-check-big",
@@ -28628,7 +29163,9 @@
    "outline": "assets/icons/meld/outline/circle-check-big.svg",
    "filled": "assets/icons/meld/filled/circle-check-big.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "check-circle"
+   ]
   },
   {
    "name": "circle-dashed-check",
@@ -28653,7 +29190,10 @@
    "outline": "assets/icons/meld/outline/circle-exclamation-point.svg",
    "filled": "assets/icons/meld/filled/circle-exclamation-point.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "alert-circle",
+    "circle-alert"
+   ]
   },
   {
    "name": "circle-fading-check",
@@ -28697,7 +29237,9 @@
     "hidden",
     "protected"
    ],
-   "aliases": []
+   "aliases": [
+    "file-warning"
+   ]
   },
   {
    "name": "image-exclamation-point",
@@ -28748,7 +29290,10 @@
     "offense",
     "protected"
    ],
-   "aliases": []
+   "aliases": [
+    "message-circle-alert",
+    "message-circle-warning"
+   ]
   },
   {
    "name": "message-square-dot",
@@ -28771,7 +29316,10 @@
     "offense",
     "protected"
    ],
-   "aliases": []
+   "aliases": [
+    "message-square-alert",
+    "message-square-warning"
+   ]
   },
   {
    "name": "octagon-exclamation-point",
@@ -28779,7 +29327,10 @@
    "outline": "assets/icons/meld/outline/octagon-exclamation-point.svg",
    "filled": "assets/icons/meld/filled/octagon-exclamation-point.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "alert-octagon",
+    "octagon-alert"
+   ]
   },
   {
    "name": "octagon-x",
@@ -28792,7 +29343,9 @@
     "warning",
     "math"
    ],
-   "aliases": []
+   "aliases": [
+    "x-octagon"
+   ]
   },
   {
    "name": "square-check",
@@ -28800,7 +29353,9 @@
    "outline": "assets/icons/meld/outline/square-check.svg",
    "filled": "assets/icons/meld/filled/square-check.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "check-square-2"
+   ]
   },
   {
    "name": "square-check-big",
@@ -28808,7 +29363,9 @@
    "outline": "assets/icons/meld/outline/square-check-big.svg",
    "filled": "assets/icons/meld/filled/square-check-big.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "check-square"
+   ]
   },
   {
    "name": "square-exclamation-point",
@@ -28832,7 +29389,10 @@
    "tags": [
     "linter"
    ],
-   "aliases": []
+   "aliases": [
+    "alert-triangle",
+    "triangle-alert"
+   ]
   },
   {
    "name": "x",
@@ -29190,7 +29750,9 @@
     "photo",
     "book"
    ],
-   "aliases": []
+   "aliases": [
+    "album"
+   ]
   },
   {
    "name": "square-sparkles",
@@ -29247,7 +29809,9 @@
    "outline": "assets/icons/meld/outline/badge-question-mark.svg",
    "filled": "assets/icons/meld/filled/badge-question-mark.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "badge-help"
+   ]
   },
   {
    "name": "captions-off",
@@ -29282,7 +29846,10 @@
    "outline": "assets/icons/meld/outline/circle-question-mark.svg",
    "filled": "assets/icons/meld/filled/circle-question-mark.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "circle-help",
+    "help-circle"
+   ]
   },
   {
    "name": "closed-caption",
@@ -29525,7 +30092,9 @@
     "anatomy",
     "measurements"
    ],
-   "aliases": []
+   "aliases": [
+    "person-standing"
+   ]
   },
   {
    "name": "speech",
@@ -30056,7 +30625,9 @@
    "outline": "assets/icons/meld/outline/test-tube-diagonal.svg",
    "filled": "assets/icons/meld/filled/test-tube-diagonal.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "test-tube-2"
+   ]
   },
   {
    "name": "test-tubes",
@@ -30358,7 +30929,9 @@
     "match",
     "play"
    ],
-   "aliases": []
+   "aliases": [
+    "ice-hockey"
+   ]
   },
   {
    "name": "ice-skate",
@@ -31494,7 +32067,9 @@
     "maker",
     "machine"
    ],
-   "aliases": []
+   "aliases": [
+    "printer-3-d"
+   ]
   },
   {
    "name": "ruler",
@@ -32324,7 +32899,9 @@
     "leisure",
     "island"
    ],
-   "aliases": []
+   "aliases": [
+    "palmtree"
+   ]
   },
   {
    "name": "tree-pine",
@@ -32448,7 +33025,10 @@
     "delivery",
     "error"
    ],
-   "aliases": []
+   "aliases": [
+    "mail-alert",
+    "mail-warning"
+   ]
   },
   {
    "name": "mail-minus",
@@ -32499,7 +33079,9 @@
     "delivery",
     "undelivered"
    ],
-   "aliases": []
+   "aliases": [
+    "mail-question"
+   ]
   },
   {
    "name": "mail-search",
@@ -32657,7 +33239,9 @@
     "irritation",
     "disgust"
    ],
-   "aliases": []
+   "aliases": [
+    "angry"
+   ]
   },
   {
    "name": "face-expressionless",
@@ -32670,7 +33254,9 @@
     "annoyance",
     "frustration"
    ],
-   "aliases": []
+   "aliases": [
+    "annoyed"
+   ]
   },
   {
    "name": "face-grinning",
@@ -32690,7 +33276,9 @@
     "humour",
     "funny"
    ],
-   "aliases": []
+   "aliases": [
+    "laugh"
+   ]
   },
   {
    "name": "face-neutral",
@@ -32708,7 +33296,9 @@
     "concern",
     "deadpan"
    ],
-   "aliases": []
+   "aliases": [
+    "meh"
+   ]
   },
   {
    "name": "face-slightly-frowning",
@@ -32721,7 +33311,9 @@
     "concern",
     "disappointment"
    ],
-   "aliases": []
+   "aliases": [
+    "frown"
+   ]
   },
   {
    "name": "face-slightly-smiling",
@@ -32740,7 +33332,9 @@
     "aggressive",
     "ironic"
    ],
-   "aliases": []
+   "aliases": [
+    "smile"
+   ]
   },
   {
    "name": "face-slightly-smiling-plus",
@@ -32750,7 +33344,9 @@
    "tags": [
     "react"
    ],
-   "aliases": []
+   "aliases": [
+    "smile-plus"
+   ]
   },
   {
    "name": "hand-helping",
@@ -32765,7 +33361,9 @@
     "begging",
     "terms"
    ],
-   "aliases": []
+   "aliases": [
+    "helping-hand"
+   ]
   },
   {
    "name": "hand-metal",
@@ -32898,7 +33496,9 @@
    "tags": [
     "hand"
    ],
-   "aliases": []
+   "aliases": [
+    "grab"
+   ]
   },
   {
    "name": "lasso-select",
@@ -32932,7 +33532,9 @@
    "tags": [
     "circle"
    ],
-   "aliases": []
+   "aliases": [
+    "loader-2"
+   ]
   },
   {
    "name": "loader-pinwheel",
@@ -33069,7 +33671,9 @@
     "dom",
     "node"
    ],
-   "aliases": []
+   "aliases": [
+    "mouse-pointer-square-dashed"
+   ]
   },
   {
    "name": "square-dashed-search",
@@ -33097,7 +33701,9 @@
     "dom",
     "node"
    ],
-   "aliases": []
+   "aliases": [
+    "inspect"
+   ]
   },
   {
    "name": "bath",
@@ -33566,7 +34172,9 @@
     "sports",
     "propulsion"
    ],
-   "aliases": []
+   "aliases": [
+    "accessibility"
+   ]
   },
   {
    "name": "persons-holding-hands",
@@ -33754,7 +34362,9 @@
    "outline": "assets/icons/meld/outline/wand-sparkles.svg",
    "filled": "assets/icons/meld/filled/wand-sparkles.svg",
    "tags": [],
-   "aliases": []
+   "aliases": [
+    "wand-2"
+   ]
   },
   {
    "name": "briefcase-conveyor-belt",
@@ -33922,7 +34532,9 @@
     "music",
     "package"
    ],
-   "aliases": []
+   "aliases": [
+    "library-square"
+   ]
   }
  ]
 }
