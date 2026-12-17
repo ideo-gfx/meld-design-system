@@ -19134,7 +19134,7 @@ body.is-landing .wrap,
 
     <a href="#changelog" class="fluent-util-btn fluent-version-badge" title="View changelog history">
       <span class="v-dot"></span>
-      <span>v1.13.0</span>
+      <span>v1.13.1</span>
     </a>
 
     <!-- Legacy compatibility handles -->
@@ -19864,7 +19864,7 @@ body.is-landing .wrap,
     <div class="f2-footer-inner">
       <div class="f2-footer-brand">
         <span class="f2-footer-mark meld-logo-mark" data-logo-variant="symbol"><svg class="meld-symbol-svg" width="22" height="23.2" viewBox="0 0 180 190" aria-hidden="true"><use href="#meld-mark-light" class="meld-mark-for-light"/><use href="#meld-mark-dark" class="meld-mark-for-dark"/></svg></span>
-        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.13.0</span>
+        <span><strong>Meld</strong> <span style="opacity:0.65">by IDEO</span> &middot; Open-source design system &middot; v1.13.1</span>
       </div>
       <div class="f2-footer-links" aria-label="Meld 11-Module Platform Index">
         <a href="#foundations">01. Foundations</a>
@@ -36578,7 +36578,7 @@ PAT_SPEC['nav-masterdetail'] = {
   whenNotToUse: 'Avoid cramming two rigid panes side-by-side at 390px — transition to mobile detail screen with Back trigger.',
   anatomy: ['Filterable Left Master List (Unread/Category Pills)', 'Right Detail Reader Pane with Deep Anchor Sub-Actions', 'Next/Previous Item Stepper inside Detail Header', 'Mobile "<- Back to Index" Responsive Transition'],
   deps: 'List Item, Card, Badge, Button',
-  layout: 'Left master rail (38%) + right detail view (62%) with Next/Prev item links',
+  layout: 'Left master index (210px; 190px in Compact List) + flexible detail view with Next/Prev item links',
   variants: ['Synchronized Split 2-Pane', 'Compact List + Full Inspector', 'Mobile Drill-Down View'],
   states: ['Item 1 Focused (Global Tokens)', 'Item 3 Focused (Dark Theme)', 'Mobile Detail Drill-In Active', 'Empty / Filter Zero'],
   flow: '1. User clicks item in Master rail -> 2. Detail view renders full documentation & metadata -> 3. Mobile Drill-Down hides Master list cleanly until user clicks Back.',
@@ -58431,6 +58431,36 @@ cdInit();
   const CHANGELOG_FALLBACK = {
     "entries":  [
                     {
+                        "id": "nav-ia-figma-sync-v1131",
+                        "version": "1.13.1",
+                        "date": "2026-12-17",
+                        "timestamp": "11:30:00 IST",
+                        "category": "fix",
+                        "title": "Navigation & IA: Figma pattern sets aligned with the docs spec",
+                        "summary": "The 14 Navigation & IA component sets in the Meld by IDEO Figma file now match the Pattern Explorer specs, and the docs match the corrected Figma file.",
+                        "description": "An audit of the Navigation & IA section of the Figma file against the Pattern Explorer found off-spec viewport widths, rail widths, variant names, demo copy and touch targets. The Figma sets were corrected to the reference. The docs were updated where they disagreed with the reference demos and the corrected Figma file.",
+                        "changes": [
+                            "Figma: all 1,026 Navigation & IA variants now use the 1440 / 768 / 390 px viewport frames from Viewport Simulation, with 16 / 14 px padding.",
+                            "Figma: Side, Nested, Master-Detail and Contextual navigation use the 210 px rail or list column; the collapsed rail is 56 px and the compact master list is 190 px.",
+                            "Figma: variant values renamed to the spec: Tabs 'Tab 1: Overview Active', 'Tab 2: Token Matrix Active', 'Tab 3: Usage Metrics Active'; Step Navigation 'Step 1 (Start)'.",
+                            "Figma: Step Navigation rebuilt per state (1. Scope, 2. Team Roles, 3. Security, 4. Publish; step counter; Free Jump / Strict Linear toggle; locked steps; Previous / Next Step buttons; progress fill).",
+                            "Figma: Tabs badge and label overlap fixed; the panel follows the active tab. Breadcrumb separators now appear only between items. Command Palette labels are single-line.",
+                            "Figma: copy corrected to match the live demos (IDEO Hub, Navigation & IA, Guidelines, San Francisco, Expand All, Workspace API Keys and others).",
+                            "Figma: tablet and mobile buttons and tab items have a minimum height of 40 px.",
+                            "Docs: Master-Detail Navigation layout spec now states the 210 px master index used by the demo and Figma, instead of a 38% / 62% split.",
+                            "Docs: MELD_SOURCE_OF_TRUTH.md now lists the 14 Navigation & IA patterns by the names used in the Pattern Explorer and Figma."
+                        ],
+                        "affectedAreas": [
+                            "03. Patterns (Navigation & IA)",
+                            "Figma Blueprints",
+                            "Documentation"
+                        ],
+                        "commitMessage": "fix(patterns): align Navigation & IA specs with Figma component sets",
+                        "commitRef": null,
+                        "breaking": false,
+                        "author": "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "meld-icons-v1-library-v1130",
                         "version":  "1.13.0",
                         "date":  "2026-12-16",
@@ -60040,7 +60070,7 @@ cdInit();
       <!-- Floating Footer: Full Metadata in Expanded | Compact GitHub Icon in Collapsed -->
       <div class="side-footer fluent-sidebar-footer">
         <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-footer-gh-link f2-footer-expanded-only">
-          <span>Meld by IDEO &middot; v1.13.0</span>
+          <span>Meld by IDEO &middot; v1.13.1</span>
           <span class="f2-footer-ext">GitHub &#8599;</span>
         </a>
         <a href="https://github.com/ideo-gfx/meld-design-system" target="_blank" rel="noopener noreferrer" class="f2-rail-gh-btn f2-rail-tip-target" data-tip="GitHub Repository (v1.13.0)" aria-label="GitHub Repository">
