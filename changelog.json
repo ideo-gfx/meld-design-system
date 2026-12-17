@@ -1,6 +1,36 @@
 ﻿{
     "entries":  [
                     {
+                        "id": "nav-ia-figma-sync-v1131",
+                        "version": "1.13.1",
+                        "date": "2026-12-17",
+                        "timestamp": "11:30:00 IST",
+                        "category": "fix",
+                        "title": "Navigation & IA: Figma pattern sets aligned with the docs spec",
+                        "summary": "The 14 Navigation & IA component sets in the Meld by IDEO Figma file now match the Pattern Explorer specs, and the docs match the corrected Figma file.",
+                        "description": "An audit of the Navigation & IA section of the Figma file against the Pattern Explorer found off-spec viewport widths, rail widths, variant names, demo copy and touch targets. The Figma sets were corrected to the reference. The docs were updated where they disagreed with the reference demos and the corrected Figma file.",
+                        "changes": [
+                            "Figma: all 1,026 Navigation & IA variants now use the 1440 / 768 / 390 px viewport frames from Viewport Simulation, with 16 / 14 px padding.",
+                            "Figma: Side, Nested, Master-Detail and Contextual navigation use the 210 px rail or list column; the collapsed rail is 56 px and the compact master list is 190 px.",
+                            "Figma: variant values renamed to the spec: Tabs 'Tab 1: Overview Active', 'Tab 2: Token Matrix Active', 'Tab 3: Usage Metrics Active'; Step Navigation 'Step 1 (Start)'.",
+                            "Figma: Step Navigation rebuilt per state (1. Scope, 2. Team Roles, 3. Security, 4. Publish; step counter; Free Jump / Strict Linear toggle; locked steps; Previous / Next Step buttons; progress fill).",
+                            "Figma: Tabs badge and label overlap fixed; the panel follows the active tab. Breadcrumb separators now appear only between items. Command Palette labels are single-line.",
+                            "Figma: copy corrected to match the live demos (IDEO Hub, Navigation & IA, Guidelines, San Francisco, Expand All, Workspace API Keys and others).",
+                            "Figma: tablet and mobile buttons and tab items have a minimum height of 40 px.",
+                            "Docs: Master-Detail Navigation layout spec now states the 210 px master index used by the demo and Figma, instead of a 38% / 62% split.",
+                            "Docs: MELD_SOURCE_OF_TRUTH.md now lists the 14 Navigation & IA patterns by the names used in the Pattern Explorer and Figma."
+                        ],
+                        "affectedAreas": [
+                            "03. Patterns (Navigation & IA)",
+                            "Figma Blueprints",
+                            "Documentation"
+                        ],
+                        "commitMessage": "fix(patterns): align Navigation & IA specs with Figma component sets",
+                        "commitRef": null,
+                        "breaking": false,
+                        "author": "IDEO Design Engineering Team"
+                    },
+                    {
                         "id":  "meld-icons-v1-library-v1130",
                         "version":  "1.13.0",
                         "date":  "2026-12-16",
